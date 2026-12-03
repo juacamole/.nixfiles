@@ -23,11 +23,22 @@
   Fn+F-key sends the plain F-key. Hyprland can therefore bind the XF86
   symbols directly:
 
-  | Keys  | Keysym          | Action                                      |
-  | ----- | --------------- | ------------------------------------------- |
-  | Fn+F3 | `XF86LaunchA`   | toggle disable-while-typing                 |
-  | Fn+F4 | `XF86Search`    | enable or disable the trackpad              |
-  | Fn+F7 | `XF86AudioPrev` | toggle Ctrl+click = right click             |
+  | Keys        | Keysym        | Action                                          |
+  | ----------- | ------------- | ----------------------------------------------- |
+  | Fn+F3       | `XF86LaunchA` | input panel in the bar (both looks)             |
+  | Fn+F4       | `XF86Search`  | trackpad on/off; off also hides the cursor      |
+  | Fn+F6       | `XF86Sleep`   | do-not-disturb (calm only)                      |
+  | Super+Fn+F6 | `XF86Sleep`   | notification history                            |
+
+  The input panel lists trackpad, disable-while-typing and Ctrl+click = right
+  click with their state; keys 1-3 toggle, Esc or Fn+F3 closes. It and Fn+F4
+  call `input-toggles` (`modules/home/hyprland/binds.nix`). The panel's QML,
+  `InputPanel.qml`, exists once per look and the two copies are identical.
+- F6 sends `KEY_SLEEP`, which logind would act on by suspending; logind
+  ignores it (`HandleSuspendKey`) and Hyprland binds it instead.
+- With the trackpad off and no external mouse, the cursor is hidden: it could
+  not move anyway. A Hyprland reload brings it back while the trackpad stays
+  off, and plugging in a mouse does not unhide it; Fn+F4 twice does.
 
 - The power button is the Touch ID key next to F12 and easy to hit, so logind
   ignores it. `hardware.nix` runs a small evdev daemon instead: Fn+Power held

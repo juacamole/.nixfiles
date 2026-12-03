@@ -1,0 +1,24 @@
+module kuan
+singleton Theme 1.0 Theme.qml
+singleton BatterySaver 1.0 BatterySaver.qml
+singleton IdleLock 1.0 IdleLock.qml
+singleton Allam 1.0 Allam.qml
+singleton Dnd 1.0 Dnd.qml
+Slab 1.0 Slab.qml
+Glyph 1.0 Glyph.qml
+StatusItem 1.0 StatusItem.qml
+Bar 1.0 Bar.qml
+Workspaces 1.0 Workspaces.qml
+AllamWidget 1.0 AllamWidget.qml
+IdleLockToggle 1.0 IdleLockToggle.qml
+DndToggle 1.0 DndToggle.qml
+ThemeToggle 1.0 ThemeToggle.qml
+Memory 1.0 Memory.qml
+Clock 1.0 Clock.qml
+Battery 1.0 Battery.qml
+Volume 1.0 Volume.qml
+Network 1.0 Network.qml
+OSD 1.0 OSD.qml
+Launcher 1.0 Launcher.qml
+Notifications 1.0 Notifications.qml
+InputPanel 1.0 InputPanel.qml

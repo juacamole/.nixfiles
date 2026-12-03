@@ -1,16 +1,18 @@
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
   p = (import ../../palette.nix).inkCream;
+  # The calm look sets its own in calm/nvim.nix.
+  classic = config.kuan.look == "classic";
 in {
   programs.nixvim = {
-    colorscheme = "ashen";
+    colorscheme = lib.mkIf classic "ashen";
 
     # snacks.image converts non-PNG images with magick.
     extraPackages = [
       pkgs.imagemagick
     ];
 
-    extraPlugins = [
+    extraPlugins = lib.mkIf classic [
       (pkgs.vimUtils.buildVimPlugin {
         name = "ashen";
         src = pkgs.fetchFromGitHub {
@@ -22,7 +24,7 @@ in {
       })
     ];
 
-    extraConfigLua = ''
+    extraConfigLua = lib.mkIf classic ''
       -- Ashen's slots keep their names but carry the ink & cream palette, so
       -- e.g. red_glowing is the string green and orange_blaze the type blue.
       require("ashen").setup({
@@ -149,7 +151,7 @@ in {
       lualine = {
         enable = true;
         settings = {
-          options.theme = "ashen";
+          options.theme = lib.mkIf classic "ashen";
           sections = {
             lualine_a = [ { __unkeyed-1 = "mode"; icon = ""; } ];
             lualine_y = [ "progress" ];

@@ -1,0 +1,35 @@
+import QtQuick
+import Quickshell.Services.Pipewire
+import Quickshell.Io
+import "."
+
+StatusItem {
+    id: root
+    readonly property var sink: Pipewire.defaultAudioSink
+    readonly property real volume: sink && sink.audio ? sink.audio.volume : 0
+    readonly property bool muted: sink && sink.audio ? sink.audio.muted : false
+
+    label: muted ? "muted" : Math.round(volume * 100) + "%"
+    sample: "muted"
+    onClicked: muteToggle.running = true
+    onWheel: event => {
+        const step = event.angleDelta.y > 0 ? "5%+" : "5%-"
+        wpVol.command = ["wpctl", "set-volume", "-l", "1", "@DEFAULT_AUDIO_SINK@", step]
+        wpVol.running = true
+    }
+
+    PwObjectTracker { objects: [ root.sink ] }
+
+    Glyph {
+        anchors.centerIn: parent
+        kind: "speaker"
+        on: !root.muted
+        slashed: root.muted
+        color: root.muted ? Theme.red
+             : root.volume <= 0.005 ? Theme.muted
+             : Theme.text
+    }
+
+    Process { id: muteToggle; command: ["wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle"] }
+    Process { id: wpVol }
+}

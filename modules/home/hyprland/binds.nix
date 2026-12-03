@@ -6,43 +6,65 @@ let
   menu = "qsctl launcher toggle";
   notify = "${pkgs.libnotify}/bin/notify-send -t 1500";
 
-  # Kernel-level inhibit. Hyprland's per-device `enabled` leaves the physical
-  # click held, which then swallows mouse clicks.
+  # Fn+F4 and the Fn+F3 panel in the bar both go through this. `status` prints
+  # one line, e.g. "touchpad=1 dwt=1 ctrlclick=0" (1 = on).
+  inputToggles = pkgs.writeShellScriptBin "input-toggles" ''
+    dwt=input:touchpad:disable_while_typing
+    # Read by the ctrl-click daemon (hardware.nix).
+    ctrl=/var/lib/ctrl-click/on
+
+    # Kernel-level inhibit. Hyprland's per-device `enabled` leaves the physical
+    # click held, which then swallows mouse clicks.
+    tp_flag() {
+      for d in /sys/class/input/input*; do
+        [ "$(cat "$d/name")" = "Apple SPI Trackpad" ] && echo "$d/inhibited" && return
+      done
+      return 1
+    }
+    tp_on()   { [ "$(cat "$(tp_flag)")" = 0 ]; }
+    dwt_on()  { hyprctl getoption "$dwt" -j | grep -q '"int": 1'; }
+    ctrl_on() { [ -e "$ctrl" ]; }
+    bit()     { if "$@"; then echo 1; else echo 0; fi; }
+
+    case "''${1:-}" in
+      status)
+        echo "touchpad=$(bit tp_on) dwt=$(bit dwt_on) ctrlclick=$(bit ctrl_on)"
+        ;;
+      touchpad)
+        flag=$(tp_flag) || exit 1
+        if tp_on; then
+          echo 1 > "$flag"
+          # With no external mouse the cursor could not move anyway, so it is
+          # hidden. The trackpad and ctrl-click's two virtual devices do not count.
+          external=$(hyprctl devices -j | ${pkgs.jq}/bin/jq -r '.mice[].name' \
+            | grep -v -x -e 'apple-spi-trackpad' -e 'apple-spi-trackpad-(ctrl-click)' -e 'ctrl-click-right-button')
+          [ -z "$external" ] && hyprctl keyword cursor:invisible true >/dev/null
+        else
+          echo 0 > "$flag"
+          hyprctl keyword cursor:invisible false >/dev/null
+        fi
+        ;;
+      # Lasts until the next config reload.
+      dwt)
+        if dwt_on; then hyprctl keyword "$dwt" false; else hyprctl keyword "$dwt" true; fi >/dev/null
+        ;;
+      ctrlclick)
+        if ctrl_on; then rm "$ctrl"; else touch "$ctrl"; fi
+        ;;
+      *) echo "usage: input-toggles {status|touchpad|dwt|ctrlclick}" >&2; exit 2 ;;
+    esac
+  '';
+
+  # Fn+F4 has no panel to show the result, so it says it.
   toggleTouchpad = pkgs.writeShellScript "toggle-touchpad" ''
-    for d in /sys/class/input/input*; do
-      [ "$(cat "$d/name")" = "Apple SPI Trackpad" ] && flag="$d/inhibited" && break
-    done
-    [ -n "$flag" ] || exit 1
-    if [ "$(cat "$flag")" = 1 ]; then
-      echo 0 > "$flag"
-      ${notify} "Touchpad" "enabled"
+    t=${inputToggles}/bin/input-toggles
+    $t touchpad || exit 1
+    if $t status | grep -q touchpad=1; then
+      ${notify} "Touchpad" "on"
+    elif hyprctl getoption cursor:invisible -j | grep -q '"int": 1'; then
+      ${notify} "Touchpad" "off, cursor hidden"
     else
-      echo 1 > "$flag"
-      ${notify} "Touchpad" "disabled"
-    fi
-  '';
-
-  # Lasts until the next config reload.
-  toggleDwt = pkgs.writeShellScript "toggle-dwt" ''
-    opt=input:touchpad:disable_while_typing
-    if hyprctl getoption "$opt" -j | grep -q '"int": 1'; then
-      hyprctl keyword "$opt" false >/dev/null
-      ${notify} "Disable while typing" "off"
-    else
-      hyprctl keyword "$opt" true >/dev/null
-      ${notify} "Disable while typing" "on"
-    fi
-  '';
-
-  # Flag read by the ctrl-click daemon (hosts/salz/ctrl-click.nix).
-  toggleCtrlClick = pkgs.writeShellScript "toggle-ctrl-click" ''
-    flag=/var/lib/ctrl-click/on
-    if [ -e "$flag" ]; then
-      rm "$flag"
-      ${notify} "Ctrl+click" "normal"
-    else
-      touch "$flag" || exit 1
-      ${notify} "Ctrl+click" "right click"
+      ${notify} "Touchpad" "off"
     fi
   '';
 
@@ -68,6 +90,9 @@ let
     ]
   ) 10);
 in {
+  # The bar's input panel calls it by name.
+  home.packages = [ inputToggles ];
+
   wayland.windowManager.hyprland.settings = {
     bind = [
       "${mainMod}, RETURN, exec, ${terminal}"
@@ -83,10 +108,10 @@ in {
       "${mainMod}, I, layoutmsg, togglesplit"
       "${mainMod}, Tab, changegroupactive, f"
 
-      # Apple Fn row: Fn+F4, Fn+F3, Fn+F7.
+      # Apple Fn row: Fn+F4 touchpad, Fn+F3 the input panel (bar), Super+Fn+F6.
       ", XF86Search, exec, ${toggleTouchpad}"
-      ", XF86LaunchA, exec, ${toggleDwt}"
-      ", XF86AudioPrev, exec, ${toggleCtrlClick}"
+      ", XF86LaunchA, exec, qsctl input toggle"
+      "${mainMod}, XF86Sleep, exec, qsctl notifications toggle"
 
       "${mainMod} SHIFT, S, exec, ${screenshot}"
 

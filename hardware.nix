@@ -170,6 +170,9 @@ let
     services.logind.settings.Login = {
       HandlePowerKey = "ignore";
       HandlePowerKeyLongPress = "ignore";
+      # F6 (the moon key) arrives as KEY_SLEEP and would suspend.
+      HandleSuspendKey = "ignore";
+      HandleSuspendKeyLongPress = "ignore";
     };
 
     systemd.services.fn-power = {
@@ -248,6 +251,7 @@ in {
     ];
 
     services.battery-warn.device = "macsmc-battery";
+    kuan.zenProfile = "zaxr8uqr.Default Profile";
 
     wayland.windowManager.hyprland.settings = {
       monitor = [

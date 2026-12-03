@@ -73,6 +73,14 @@ in {
         extraGroups = [ "networkmanager" "wheel" "video" "render" "docker" ];
         shell = pkgs.zsh;
       };
+
+      # The calm desktop look, built next to classic by every switch.
+      # `rice-swap` moves between them; nh keeps the active one through
+      # /etc/specialisation. docs/looks.md.
+      specialisation.calm.configuration = {
+        environment.etc.specialisation.text = "calm";
+        home-manager.users.${username}.kuan.look = "calm";
+      };
       systemd.tmpfiles.rules = [
         "D! ${config.users.users.${username}.home}/temp 0755 ${username} users -"
       ];

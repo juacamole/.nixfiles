@@ -1,0 +1,169 @@
+/* The calm look for Zen: flat, square, one surface colour and 1px rules, no
+   workspace gradient or grain. Colours mirror calm/palette.nix. Zen follows
+   the system colour scheme, which `theme` flips, so both modes live here. */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --calm-base: #131518;
+    --calm-surface: #17191d;
+    --calm-raised: #222529;
+    --calm-line: #2c3035;
+    --calm-text: #9c988f;
+    --calm-bright: #ddd6c6;
+    --calm-muted: #5c5f65;
+    --calm-accent: #8ea5a6;
+  }
+}
+
+/* IntelliJ's default Light: white field, #f7f8fa chrome, blue accent. */
+@media (prefers-color-scheme: light) {
+  :root {
+    --calm-base: #ffffff;
+    --calm-surface: #f7f8fa;
+    --calm-raised: #dfe1e5;
+    --calm-line: #ebecf0;
+    --calm-text: #6c707e;
+    --calm-bright: #080808;
+    --calm-muted: #a8adbd;
+    --calm-accent: #3574f0;
+  }
+}
+
+:root {
+  --zen-primary-color: var(--calm-accent) !important;
+  --zen-colors-primary: var(--calm-raised) !important;
+  --zen-colors-secondary: var(--calm-raised) !important;
+  --zen-colors-tertiary: var(--calm-surface) !important;
+  --zen-colors-border: var(--calm-line) !important;
+  --zen-colors-border-contrast: var(--calm-line) !important;
+  --zen-main-browser-background: var(--calm-surface) !important;
+  --zen-main-browser-background-toolbar: var(--calm-surface) !important;
+  --zen-themed-toolbar-bg: var(--calm-surface) !important;
+  --zen-themed-toolbar-bg-transparent: var(--calm-surface) !important;
+  --zen-dialog-background: var(--calm-surface) !important;
+  --zen-urlbar-background: var(--calm-base) !important;
+  --zen-toolbar-element-bg: var(--calm-base) !important;
+  --zen-grainy-background-opacity: 0 !important;
+
+  --toolbar-bgcolor: var(--calm-surface) !important;
+  --toolbar-color: var(--calm-bright) !important;
+  --toolbar-field-background-color: var(--calm-base) !important;
+  --toolbar-field-focus-background-color: var(--calm-base) !important;
+  --toolbar-field-color: var(--calm-bright) !important;
+  --toolbar-field-focus-color: var(--calm-bright) !important;
+  --toolbar-field-border-color: var(--calm-line) !important;
+  --toolbar-field-focus-border-color: var(--calm-accent) !important;
+  --arrowpanel-background: var(--calm-surface) !important;
+  --arrowpanel-color: var(--calm-bright) !important;
+  --arrowpanel-border-color: var(--calm-line) !important;
+  --panel-separator-color: var(--calm-line) !important;
+  --focus-outline-color: var(--calm-accent) !important;
+  --tab-selected-bgcolor: var(--calm-raised) !important;
+  --tab-selected-textcolor: var(--calm-bright) !important;
+  --sidebar-background-color: var(--calm-surface) !important;
+  --sidebar-text-color: var(--calm-bright) !important;
+}
+
+/* Zen re-sets its radii on inner elements too, so square them everywhere. */
+:root,
+:root * {
+  --zen-border-radius: 0px !important;
+  --zen-native-inner-radius: 0px !important;
+  --zen-webview-border-radius: 0px !important;
+  --tab-border-radius: 0px !important;
+  --toolbarbutton-border-radius: 0px !important;
+  --arrowpanel-border-radius: 0px !important;
+  --border-radius-small: 0px !important;
+  --border-radius-medium: 0px !important;
+  --urlbar-icon-border-radius: 0px !important;
+  --urlbar-inner-border-radius: 0px !important;
+}
+
+#browser,
+#navigator-toolbox,
+#zen-main-app-wrapper,
+#zen-appcontent-wrapper {
+  background: var(--calm-surface) !important;
+}
+
+/* The page sits flat under a 1px rule instead of a floating rounded card. */
+#tabbrowser-tabbox,
+#tabbrowser-tabpanels,
+.browserSidebarContainer,
+.browserStack,
+.browserStack > browser {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.browserSidebarContainer {
+  outline: 1px solid var(--calm-line) !important;
+  outline-offset: 0 !important;
+}
+
+/* Tabs: plain text, the selected one on a raised row, no pills or shadows. */
+.tabbrowser-tab .tab-background {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.tabbrowser-tab:hover .tab-background {
+  background: color-mix(in srgb, var(--calm-raised) 50%, transparent) !important;
+}
+.tabbrowser-tab[selected] .tab-background,
+.tabbrowser-tab[multiselected] .tab-background {
+  background: var(--calm-raised) !important;
+}
+.tabbrowser-tab .tab-label {
+  color: var(--calm-text) !important;
+}
+.tabbrowser-tab[selected] .tab-label {
+  color: var(--calm-bright) !important;
+}
+.tab-context-line {
+  display: none !important;
+}
+
+/* URL bar and popups: square, one rule, no glow or drop shadow. */
+#urlbar,
+#urlbar .urlbar-background,
+#urlbar-container,
+#searchbar,
+#identity-icon-box,
+#notification-popup-box,
+#tracking-protection-icon-container {
+  border-radius: 0 !important;
+}
+#urlbar .urlbar-background,
+#searchbar {
+  outline: 1px solid var(--calm-line) !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+#urlbar:not([breakout-extend]) .urlbar-background {
+  background: var(--calm-base) !important;
+}
+#urlbar[breakout-extend] .urlbar-background {
+  background-color: var(--calm-surface) !important;
+}
+#urlbar[focused] .urlbar-background {
+  outline-color: var(--calm-accent) !important;
+}
+panel,
+menupopup,
+.panel-arrowcontent,
+.urlbarView {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+toolbarbutton,
+.toolbarbutton-icon,
+.toolbarbutton-badge-stack,
+#zen-essentials-container .tabbrowser-tab .tab-background,
+.zen-essentials-container .tabbrowser-tab .tab-background,
+#zen-workspaces-button,
+.zen-workspace-button {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}

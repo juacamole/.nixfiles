@@ -20,6 +20,8 @@ steam-muvm.nix               Steam through muvm + FEX
 modules/home/                Home Manager modules, one file or folder per program
   default.nix                user entry point
   palette.nix                the colours, defined once
+  look.nix                   `kuan.look` (classic | calm) and `rice-swap`
+  calm/                      the calm look, a specialisation of the same system
 templates/                   `nix flake init` dev shells (rust, c, cpp, java, python, generic)
 docs/                        the reasoning behind non-obvious settings
 ```
@@ -93,3 +95,4 @@ nix flake update nixpkgs-claude    # bump only claude-code
 - [docs/llm.md](docs/llm.md): local inference, with every measurement and rejected idea.
 - [docs/steam-muvm.md](docs/steam-muvm.md): what each Steam workaround fixes.
 - [docs/shell.md](docs/shell.md): Quickshell structure, flicker rules, the state scripts.
+- [docs/looks.md](docs/looks.md): the two looks, `rice-swap`, how the modules split.

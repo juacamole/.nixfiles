@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
   # `awww img` does nothing until the daemon's socket is up.
   setWallpaper = pkgs.writeShellScript "set-wallpaper" ''
@@ -24,8 +24,7 @@ in {
       # quickshell and hypridle are systemd user units, not exec-once.
       exec-once = [
         "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
-        "${setWallpaper}"
-      ];
+      ] ++ lib.optional (config.kuan.look == "classic") "${setWallpaper}";
 
       env = [
         "XDG_SESSION_TYPE, wayland"

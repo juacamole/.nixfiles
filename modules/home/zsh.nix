@@ -83,7 +83,8 @@ in {
     enableGitIntegration = true;
   };
 
-  programs.starship = {
+  # The calm look has its own prompt in calm/starship.nix.
+  programs.starship = lib.mkIf (config.kuan.look == "classic") {
     enable = true;
     settings = {
       format = lib.concatStrings [

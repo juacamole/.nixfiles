@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }:
+{ config, inputs, lib, pkgs, ... }:
 let
   p = (import ./palette.nix).inkCream;
 in {
@@ -15,12 +15,14 @@ in {
 
   # Gazelle reads only these four keys. `red` is its focus colour, set to
   # yellow so focus looks the same as everywhere else.
-  xdg.configFile."gazelle/theme.toml".text = ''
-    [colors.primary]
-    foreground = "${p.bright}"
-    background = "${p.base}"
-    [colors.normal]
-    red = "${p.yellow}"
-    yellow = "${p.yellow}"
-  '';
+  xdg.configFile."gazelle/theme.toml" = lib.mkIf (config.kuan.look == "classic") {
+    text = ''
+      [colors.primary]
+      foreground = "${p.bright}"
+      background = "${p.base}"
+      [colors.normal]
+      red = "${p.yellow}"
+      yellow = "${p.yellow}"
+    '';
+  };
 }

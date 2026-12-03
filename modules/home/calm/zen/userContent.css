@@ -1,0 +1,10 @@
+/* The "Dark Mode" extension (force-dark-mode@stuff7.github.io) darkens the
+   sites in its list by inverting <html> from a <style id="dark-mode-style">,
+   then inverting media back. In light mode this cancels both, so the list
+   only applies in dark. User-origin !important beats the extension's. */
+@media (prefers-color-scheme: light) {
+  html:has(> style#dark-mode-style),
+  html:has(> style#dark-mode-style) :is(img, picture, video, [style*="background-image"]) {
+    filter: none !important;
+  }
+}

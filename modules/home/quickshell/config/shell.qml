@@ -13,6 +13,7 @@ ShellRoot {
     Launcher      { id: launcher }
     Notifications { id: notifications }
     OSD           { id: osd }
+    InputPanel    { id: inputPanel }
 
     IpcHandler {
         target: "launcher"
@@ -24,6 +25,11 @@ ShellRoot {
     IpcHandler {
         target: "notifications"
         function toggle(): void { notifications.toggle() }
+    }
+
+    IpcHandler {
+        target: "input"
+        function toggle(): void { inputPanel.toggle() }
     }
 
     IpcHandler {

@@ -18,3 +18,4 @@ Network 1.0 Network.qml
 OSD 1.0 OSD.qml
 Launcher 1.0 Launcher.qml
 Notifications 1.0 Notifications.qml
+InputPanel 1.0 InputPanel.qml

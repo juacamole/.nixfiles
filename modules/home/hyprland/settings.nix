@@ -1,9 +1,10 @@
-{ lib, ... }:
+{ config, lib, ... }:
 let
   p = (import ../palette.nix).inkCream;
   rgba = hex: "rgba(${lib.removePrefix "#" hex}ff)";
+  classic = config.kuan.look == "classic";
 in {
-  wayland.windowManager.hyprland.settings = {
+  wayland.windowManager.hyprland.settings = lib.mkMerge [ {
     input = {
       kb_layout = "ch";
       kb_variant = "de";
@@ -22,17 +23,22 @@ in {
     # A hardware cursor keeps moving while inference saturates the GPU.
     cursor.no_hardware_cursors = false;
 
+    general.layout = "dwindle";
+
+    dwindle.preserve_split = true;
+    misc.disable_hyprland_logo = true;
+
+  }
+
+  # The calm look sets its own in calm/hyprland.nix.
+  (lib.mkIf classic {
     general = {
-      layout = "dwindle";
       gaps_in = 4;
       gaps_out = 8;
       border_size = 2;
       "col.active_border" = rgba p.muted;
       "col.inactive_border" = rgba p.ink;
     };
-
-    dwindle.preserve_split = true;
-    misc.disable_hyprland_logo = true;
 
     decoration = {
       rounding = 10;
@@ -57,5 +63,5 @@ in {
         "workspacesOut, 1, 2, default, slidefade 80%"
       ];
     };
-  };
+  }) ];
 }

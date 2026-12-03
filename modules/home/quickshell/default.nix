@@ -1,5 +1,9 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
+  calm = config.kuan.look == "calm";
+  # The calm look has its own bar; docs/looks.md.
+  shellDir = if calm then ../calm/quickshell else ./config;
+
   qsctl = pkgs.writeShellScriptBin "qsctl" ''
     exec ${pkgs.quickshell}/bin/qs -c kuan ipc call "$@"
   '';
@@ -24,7 +28,7 @@ in {
   home.packages = with pkgs; [
     quickshell
     qsctl
-    shellFonts
+  ] ++ lib.optional (!calm) shellFonts ++ [
     # Called by the widgets: nmcli, wpctl, notify-send.
     networkmanager
     wireplumber
@@ -32,7 +36,7 @@ in {
   ];
 
   # The QML ships in the store, so there is no hot reload: edit, then nix-switch.
-  xdg.configFile."quickshell/kuan".source = ./config;
+  xdg.configFile."quickshell/kuan".source = shellDir;
 
   # A user service so that a switch restarts the shell when ./config changes.
   systemd.user.services.quickshell = {
@@ -40,7 +44,7 @@ in {
       Description = "Quickshell (kuan bar, launcher, notifications, OSD)";
       PartOf = [ "graphical-session.target" ];
       After = [ "graphical-session.target" ];
-      X-Restart-Triggers = [ "${./config}" ];
+      X-Restart-Triggers = [ "${shellDir}" ];
     };
     Service = {
       # Kills a bar left over from the old exec-once autostart.

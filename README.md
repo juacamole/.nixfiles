@@ -10,12 +10,12 @@ Quickshell desktop shell, nixvim, zsh and kitty, on a MacBook (Asahi).
 ## Layout
 
 ```
-flake.nix          inputs and the two hosts
-hosts/<name>/      what belongs to one machine
-  configuration.nix    system
-  home.nix             user
-modules/system/    shared NixOS modules
-modules/home/      shared Home Manager modules, one per program
+flake.nix                    inputs and the salz system
+hardware.nix                 everything tied to this machine
+hardware-configuration.nix   generated
+system.nix                   the rest of the NixOS config
+llm/  steam-muvm.nix         local LLMs, Steam
+modules/home/                Home Manager modules, one per program
 templates/         dev-shell flakes: rust, cpp, generic
 docs/              why the non-obvious settings are what they are
 ```
@@ -36,8 +36,8 @@ salz, where the Asahi firmware is read from `/boot`.
 ```bash
 git clone https://github.com/juacamole/.nixfiles ~/.nixfiles
 cd ~/.nixfiles
-nixos-generate-config --show-hardware-config > hosts/<name>/hardware-configuration.nix
-sudo nixos-rebuild switch --impure --flake .#<name>
+nixos-generate-config --show-hardware-config > hardware-configuration.nix
+sudo nixos-rebuild switch --impure --flake .#salz
 ```
 
 ## Update

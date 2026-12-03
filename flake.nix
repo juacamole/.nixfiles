@@ -31,11 +31,11 @@
   outputs = { self, nixpkgs, home-manager, ... }@inputs:
     let
       username = "kuan";
-
-      mkHost = hostname: nixpkgs.lib.nixosSystem {
+    in {
+      nixosConfigurations.salz = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs username; };
         modules = [
-          ./hosts/${hostname}/configuration.nix
+          ./hardware.nix
           home-manager.nixosModules.home-manager
           {
             home-manager = {
@@ -43,15 +43,11 @@
               useUserPackages = true;
               backupFileExtension = "backup";
               extraSpecialArgs = { inherit inputs username; };
-              users.${username} = import ./hosts/${hostname}/home.nix;
+              users.${username}.imports = [ ./modules/home ];
             };
           }
         ];
       };
-
-      hosts = nixpkgs.lib.genAttrs [ "salz" ] mkHost;
-    in {
-      nixosConfigurations = hosts;
 
       templates = {
         rust = { path = ./templates/rust; description = "Rust dev shell"; };

@@ -1,4 +1,6 @@
 {
+  programs.nixvim.plugins.friendly-snippets.enable = true;
+
   programs.nixvim.plugins.blink-cmp = {
     enable = true;
     settings = {

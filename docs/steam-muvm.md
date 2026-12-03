@@ -1,4 +1,4 @@
-# Steam on Asahi (`hosts/salz/steam-muvm.nix`)
+# Steam on Asahi (`steam-muvm.nix`)
 
 `steam-muvm` boots a libkrun microVM with muvm. The guest mounts the host
 root over virtiofs, bridges Wayland, X11, PipeWire and input, and passes the

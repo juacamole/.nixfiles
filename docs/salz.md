@@ -12,7 +12,7 @@
   and then fails with a misleading "firmware location appears incorrect".
 - U-Boot chainloads systemd-boot from the EFI partition.
   `canTouchEfiVariables` stays false.
-- `asahi-nvram.nix` mutes the boot chime through the `system:StartupMute`
+- `hardware.nix` mutes the boot chime through the `system:StartupMute`
   NVRAM key. It reads before it writes, because the tool rewrites the entry
   on every write and NVRAM is NOR flash with a finite number of erase cycles.
 - NetworkManager uses the iwd backend, which handles the Broadcom chip's WPA3.
@@ -30,7 +30,7 @@
   | Fn+F7 | `XF86AudioPrev` | toggle Ctrl+click = right click             |
 
 - The power button is the Touch ID key next to F12 and easy to hit, so logind
-  ignores it. `fn-power.nix` runs a small evdev daemon instead: Fn+Power held
+  ignores it. `hardware.nix` runs a small evdev daemon instead: Fn+Power held
   for 3 seconds powers off, Power alone types Space. A compositor bind cannot
   do this, because Fn and Power are on two different evdev devices (the SPI
   keyboard and the SMC). The daemon watches the SMC device and reads the
@@ -42,8 +42,8 @@
 - **Disabling it (Fn+F4)** writes the kernel `inhibited` flag of the input
   device. Hyprland's per-device `enabled = false` only detached the pointer:
   the physical click still counted as held and swallowed mouse clicks. A udev
-  rule in `configuration.nix` gives the user write access to the flag.
-- **Ctrl+click = right click** (`ctrl-click.nix`), like macOS, off by
+  rule in `hardware.nix` gives the user write access to the flag.
+- **Ctrl+click = right click** (`ctrlClick` in `hardware.nix`), like macOS, off by
   default. Only a physical click of the built-in trackpad is affected. Taps
   are synthesised by libinput and produce no button event to catch, and
   external mice are untouched.
@@ -66,7 +66,7 @@
 ## Bluetooth
 
 - The controller (bcm4377) and its firmware come from the Asahi side;
-  `modules/system/bluetooth.nix` only adds BlueZ.
+  `system.nix` only adds BlueZ.
 - `Experimental = true` turns on the BlueZ battery provider. Without it
   UPower sees no charge level for headphones or mice.
 - `FastConnectable` keeps the adapter listening for AirPods, which drop the
@@ -75,6 +75,12 @@
   has no system tray. The NixOS module does not autostart the tray applet.
 - `adwaita-icon-theme` is installed because Blueman asks for freedesktop
   device icons that the bare `hicolor` theme does not have.
+
+## Battery
+
+- A udev rule caps charging at 90% through `charge_control_end_threshold`
+  on `macsmc-battery`. The laptop mostly runs on the charger, and the cap
+  slows battery wear.
 
 ## Other
 

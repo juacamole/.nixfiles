@@ -84,11 +84,12 @@ nix flake update nixpkgs-claude    # bump only claude-code
 - **Module order is load-bearing.** List options merge in a fixed order based
   on import depth. That is why `hardware.nix` imports its pieces as `let`-bound
   modules, and why `flake.nix` uses `users.kuan.imports = [ ./modules/home ]`.
-  Keep `drvPath` unchanged when restructuring.
+  Keep `drvPath` unchanged when restructuring. Details: docs/system.md.
 
 ## Notes by topic
 
-- [docs/salz.md](docs/salz.md): Asahi hardware, keyboard and trackpad daemons, Bluetooth.
+- [docs/salz.md](docs/salz.md): Asahi hardware, keyboard and trackpad daemons, battery, Bluetooth.
+- [docs/system.md](docs/system.md): base, desktop and audio settings; why module order matters.
 - [docs/llm.md](docs/llm.md): local inference, with every measurement and rejected idea.
 - [docs/steam-muvm.md](docs/steam-muvm.md): what each Steam workaround fixes.
 - [docs/shell.md](docs/shell.md): Quickshell structure, flicker rules, the state scripts.

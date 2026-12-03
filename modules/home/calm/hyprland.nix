@@ -48,7 +48,6 @@ in {
       };
 
       bind = [
-        "SUPER SHIFT, T, exec, theme toggle"
         ", XF86Sleep, exec, qsctl notifications dnd"
       ];
     };

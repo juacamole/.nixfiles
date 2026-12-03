@@ -61,7 +61,8 @@ boot entry; EFI variables stay untouched), so run `rice-swap calm` after it.
   is always dark anyway.
   userContent.css cancels the "Dark Mode" extension (force-dark-mode@stuff7)
   while the system is light, so its per-site list only applies in dark.
-- Binds: Super+Shift+T light/dark, Fn+F6 do-not-disturb (docs/salz.md).
+- Light/dark: the toggle in the bar (no key bind). Fn+F6 is do-not-disturb
+  (docs/salz.md).
 
 ## classic details
 

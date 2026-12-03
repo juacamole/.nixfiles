@@ -1,6 +1,9 @@
 result
 result-*
 
-# Asahi peripheral firmware is per-machine; this repo is public.
-hosts/salz/firmware/
-/boot/asahi
+# Asahi firmware and installer blobs are per-machine; this repo is public.
+vendorfw/
+firmware.cpio
+firmware.tar
+all_firmware.tar.gz
+kernelcache.*

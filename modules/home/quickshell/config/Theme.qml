@@ -43,7 +43,7 @@ QtObject {
     readonly property int fontSize:   13
     readonly property int fontSizeSm: 12
     readonly property int barFontSize: 17
-    readonly property int iconSize:   35
+    readonly property int iconSize:   28
     // Drawn glyphs (RAM ring, battery) are authored for a 20px icon.
     readonly property real glyphScale: iconSize / 20
 

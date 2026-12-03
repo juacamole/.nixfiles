@@ -51,8 +51,9 @@ let
     dir="$HOME/Pictures/Screenshots"
     mkdir -p "$dir"
     file="$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
-    ${pkgs.hyprshot}/bin/hyprshot -m region --raw > "$file"
-    [ -s "$file" ] || { rm -f "$file"; exit 0; }
+    # Not hyprshot: it exits before its background grim has written the file.
+    geom=$(${pkgs.slurp}/bin/slurp -d) || exit 0
+    ${pkgs.grim}/bin/grim -g "$geom" "$file" || { rm -f "$file"; exit 1; }
     ${pkgs.wl-clipboard}/bin/wl-copy --type image/png < "$file"
     ls -1t "$dir"/????-??-??_??-??-??.png | tail -n +6 | xargs -r rm --
   '';

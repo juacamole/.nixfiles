@@ -6,6 +6,7 @@
     ./boot.nix
     ./asahi-nvram.nix
     ./fn-power.nix
+    ./charge-limit.nix
     ./ctrl-click.nix
     ./steam-muvm.nix
     ./llm

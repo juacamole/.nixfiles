@@ -51,7 +51,9 @@
 
       templates = {
         rust = { path = ./templates/rust; description = "Rust dev shell"; };
+        c = { path = ./templates/c; description = "C dev shell"; };
         cpp = { path = ./templates/cpp; description = "C++ dev shell"; };
+        java = { path = ./templates/java; description = "Java dev shell"; };
         python = { path = ./templates/python; description = "Python dev shell with numpy"; };
         generic = { path = ./templates/generic; description = "Generic dev shell"; };
         default = self.templates.generic;

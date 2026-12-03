@@ -20,7 +20,7 @@ steam-muvm.nix               Steam through muvm + FEX
 modules/home/                Home Manager modules, one file or folder per program
   default.nix                user entry point
   palette.nix                the colours, defined once
-templates/                   `nix flake init` dev shells (rust, cpp, generic)
+templates/                   `nix flake init` dev shells (rust, c, cpp, java, python, generic)
 docs/                        the reasoning behind non-obvious settings
 ```
 

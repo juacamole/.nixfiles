@@ -25,6 +25,7 @@ in {
       nix-init = "printf 'use flake' > .envrc && direnv allow";
       claude-local = claudeLocal;
       gemini = "npx https://github.com/google-gemini/gemini-cli";
+      e = "nvim";
       vim = "nvim";
       vi = "nvim";
       ff = "fastfetch";
@@ -48,7 +49,7 @@ in {
 
       template() {
         if [ -z "$1" ]; then
-          echo "usage: template <rust|cpp|generic> [dir]"; return 1
+          echo "usage: template <rust|c|cpp|java|python|generic> [dir]"; return 1
         fi
         local dir="''${2:-.}"
         mkdir -p "$dir" || return

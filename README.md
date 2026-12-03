@@ -16,8 +16,8 @@ hardware-configuration.nix   generated
 system.nix                   the rest of the NixOS config
 llm/  steam-muvm.nix         local LLMs, Steam
 modules/home/                Home Manager modules, one per program
-templates/         dev-shell flakes: rust, cpp, generic
-docs/              why the non-obvious settings are what they are
+templates/                   dev-shell flakes: rust, c, cpp, java, python, generic
+docs/                        why the non-obvious settings are what they are
 ```
 
 [AGENTS.md](AGENTS.md) describes the structure and its rules in more detail.
@@ -52,5 +52,5 @@ Update inputs one at a time. `nixpkgs` is held back on purpose, and
 ## Dev-shell templates
 
 ```bash
-template rust my-project     # or: cpp, generic
+template rust my-project     # or: c, cpp, java, python, generic
 ```

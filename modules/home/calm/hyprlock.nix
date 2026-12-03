@@ -3,7 +3,6 @@ let
   rgb = hex: "rgb(${lib.removePrefix "#" hex})";
 in {
   config = lib.mkIf (config.kuan.look == "calm") {
-    # Colour variables for the lock screen, swapped by `theme`.
     kuan.theme.files."hyprlock.conf" = p: ''
       $bg = ${rgb p.base}
       $fg = ${rgb p.bright}

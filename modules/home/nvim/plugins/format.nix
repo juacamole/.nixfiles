@@ -1,5 +1,4 @@
 { pkgs, ... }: {
-  # clang-format comes from clang-tools on PATH, rustfmt from the rustup toolchain.
   programs.nixvim = {
     extraPackages = [
       pkgs.nixfmt
@@ -32,7 +31,6 @@
           markdown = [ "prettier" ];
           yaml = [ "prettier" ];
         };
-        # ruff refuses to parse mixed tab/space indentation, so expand tabs first.
         formatters.leading_tabs_to_spaces.format.__raw = ''
           function(_, ctx, lines, callback)
             local ts = vim.bo[ctx.buf].tabstop

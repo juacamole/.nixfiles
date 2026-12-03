@@ -41,7 +41,6 @@ PanelWindow {
             AllamWidget {}
         }
 
-        // Anchored to the centre, not laid out, so the side clusters cannot push it.
         Clock {
             anchors.horizontalCenter: parent.horizontalCenter
             y: 0
@@ -64,7 +63,7 @@ PanelWindow {
                 Memory {}
                 Volume {}
                 Network {}
-                Battery {} // self-hides when no battery
+                Battery {}
             }
         }
     }

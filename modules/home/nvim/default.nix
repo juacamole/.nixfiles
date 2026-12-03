@@ -16,7 +16,6 @@
 
   programs.nixvim = {
     enable = true;
-    # Same nixpkgs the flake input follows; stating it silences nixvim's warning.
     nixpkgs.source = inputs.nixpkgs;
     defaultEditor = true;
     withNodeJs = true;

@@ -49,9 +49,8 @@ nix flake update nixpkgs-claude    # bump only claude-code
 
 ## Conventions
 
-- Few comments. A comment states a reason the code cannot show, in one or
-  two lines. Longer reasoning, measurements and history go in `docs/`, with a
-  pointer from the code when it helps.
+- No comments in code. A reason the code cannot show (a workaround, a
+  measurement, a constraint, history) goes in the matching file in `docs/`.
 - Nix: two-space indent, no tabs, one list item per line.
 - Do not change behaviour as part of a cleanup or refactor. Ask first.
 - Many values look arbitrary and are measured. Before changing a number in
@@ -96,3 +95,4 @@ nix flake update nixpkgs-claude    # bump only claude-code
 - [docs/steam-muvm.md](docs/steam-muvm.md): what each Steam workaround fixes.
 - [docs/shell.md](docs/shell.md): Quickshell structure, flicker rules, the state scripts.
 - [docs/looks.md](docs/looks.md): the two looks, `rice-swap`, how the modules split.
+- [docs/nvim.md](docs/nvim.md): nixvim setup, language tooling, terminal and sessions.

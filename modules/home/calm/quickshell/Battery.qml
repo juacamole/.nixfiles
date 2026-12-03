@@ -1,4 +1,3 @@
-// Reads sysfs, and hides itself on machines without a battery.
 import QtQuick
 import Quickshell.Io
 import "."
@@ -50,7 +49,6 @@ StatusItem {
         }
     }
 
-    // Battery saver: a dot beside the battery, like allam's running dot.
     Rectangle {
         x: Math.round(28 * Theme.glyphScale)
         anchors.verticalCenter: parent.verticalCenter

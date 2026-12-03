@@ -4,6 +4,9 @@
 
 - `inputs.apple-silicon` provides the Asahi kernel, Mesa and firmware
   handling. It sets `boot.kernelPackages` itself.
+  It has no `inputs.nixpkgs.follows`: upstream pins the nixpkgs its prebuilt
+  kernel cache was built from, and overriding it means compiling the kernel
+  locally for hours.
 - Wi-Fi and Bluetooth calibration firmware is per-machine data that the Asahi
   installer left in `/boot/vendorfw`. It is read at build time and never
   committed (the repo is public), so every build needs `--impure`.
@@ -36,9 +39,18 @@
   `InputPanel.qml`, exists once per look and the two copies are identical.
 - F6 sends `KEY_SLEEP`, which logind would act on by suspending; logind
   ignores it (`HandleSuspendKey`) and Hyprland binds it instead.
+  A switch does not restart logind, so a change to its settings takes
+  effect only after `sudo systemctl kill -s HUP systemd-logind` or a reboot.
 - With the trackpad off and no external mouse, the cursor is hidden: it could
   not move anyway. A Hyprland reload brings it back while the trackpad stays
   off, and plugging in a mouse does not unhide it; Fn+F4 twice does.
+  The trackpad's ctrl-click clone (`apple-spi-trackpad-(ctrl-click)`) and
+  `ctrl-click-right-button` do not count as an external mouse.
+- `input-toggles status` prints one line such as
+  `touchpad=1 dwt=1 ctrlclick=0` (1 = on), which the panel parses. The
+  panel calls the script by name, so it is in `home.packages`.
+  Disable-while-typing is set with `hyprctl keyword` and lasts until the next
+  config reload. Fn+F4 has no panel, so it reports with a short notification.
 
 - The power button is the Touch ID key next to F12 and easy to hit, so logind
   ignores it. `hardware.nix` runs a small evdev daemon instead: Fn+Power held

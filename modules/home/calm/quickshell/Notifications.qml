@@ -9,10 +9,9 @@ import "."
 Scope {
     id: root
 
-    property var live: []      // currently-popping
-    property var history: []   // last N retained
+    property var live: []
+    property var history: []
     readonly property int historyLimit: 50
-    // The one card that animates in. Rebinding `live` recreates every delegate.
     property var lastAdded: null
 
     function toggle(): void { centerWin.visible = !centerWin.visible }
@@ -22,8 +21,6 @@ Scope {
         function onHistoryRequested() { root.toggle() }
     }
 
-    // Must run before the Notification is destroyed: a dead QObject in a
-    // JS-array model crashes Qt.
     function forget(notif): void {
         root.live = root.live.filter(n => n && n !== notif)
         root.history = root.history.filter(n => n && n !== notif)
@@ -46,7 +43,6 @@ Scope {
             kept.slice(root.historyLimit).forEach(n => { n.tracked = false })
             root.history = kept.slice(0, root.historyLimit)
 
-            // Do-not-disturb keeps it in the history only. Critical still shows.
             if (Dnd.active && notif.urgency !== NotificationUrgency.Critical) {
                 root.lastAdded = null
                 root.live = root.live.filter(n => n !== notif)
@@ -54,7 +50,6 @@ Scope {
                 return
             }
 
-            // Critical stays up until dismissed; battery-warn relies on that.
             if (notif.urgency === NotificationUrgency.Critical) return
             const ms = notif.expireTimeout > 0 ? notif.expireTimeout : 5000
             expireTimerComponent.createObject(root, { notif: notif, interval: ms })
@@ -125,7 +120,6 @@ Scope {
         }
     }
 
-    // A plain Column inside: ColumnLayout collapses the wrapped Text to zero height.
     component NotificationCard: Rectangle {
         id: card
         required property var modelData
@@ -260,7 +254,6 @@ Scope {
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
                             onClicked: {
-                                // Handled here: most senders exit before the invoke signal reaches them.
                                 if (action.identifier === "toggle-saver") {
                                     saverToggle.running = true
                                 } else if (action.invoke) {

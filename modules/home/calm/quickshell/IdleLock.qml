@@ -1,4 +1,3 @@
-// The `idle-lock` script owns the state; this only calls it and re-reads `status`.
 pragma Singleton
 import QtQuick
 import Quickshell.Io

@@ -20,7 +20,6 @@ in {
       sensitivity = -0.5;
     }];
 
-    # A hardware cursor keeps moving while inference saturates the GPU.
     cursor.no_hardware_cursors = false;
 
     general.layout = "dwindle";
@@ -30,7 +29,6 @@ in {
 
   }
 
-  # The calm look sets its own in calm/hyprland.nix.
   (lib.mkIf classic {
     general = {
       gaps_in = 4;
@@ -44,7 +42,6 @@ in {
       rounding = 10;
       active_opacity = 1.0;
       inactive_opacity = 1.0;
-      # Only kitty is translucent; one pass keeps the GPU cost low.
       blur = {
         enabled = true;
         size = 6;

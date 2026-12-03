@@ -1,4 +1,3 @@
-// Do-not-disturb. Notifications reads it; the bell and `qsctl notifications dnd` flip it.
 pragma Singleton
 import QtQuick
 

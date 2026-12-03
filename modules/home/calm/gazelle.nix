@@ -1,7 +1,6 @@
 { config, lib, ... }:
 {
   config = lib.mkIf (config.kuan.look == "calm") {
-    # Gazelle reads only these four keys. `red` is its focus colour.
     kuan.theme.files."gazelle.toml" = p: ''
       [colors.primary]
       foreground = "${p.bright}"

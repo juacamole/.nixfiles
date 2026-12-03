@@ -1,5 +1,4 @@
 { pkgs, config, ... }: {
-  # pass, with tessen as the picker: fuzzel is its menu, wtype does the autotype.
   programs.password-store = {
     enable = true;
     package = pkgs.pass-wayland.withExtensions (exts: [ exts.pass-otp ]);
@@ -9,7 +8,6 @@
   programs.gpg.enable = true;
   services.gpg-agent = {
     enable = true;
-    # Opens its own window; the default falls back to curses without GNOME.
     pinentry.package = pkgs.pinentry-qt;
     defaultCacheTtl = 1800;
     maxCacheTtl = 7200;

@@ -1,6 +1,3 @@
-// Colours are kitty's ANSI slots: yellow, and 90 (bright black) for the gray.
-// Icons are Nerd Font glyphs from Maple Mono NF.
-// The right border is an absolute column: logo width + key width + widest value.
 {
   "logo": { "source": "nixos", "color": { "1": "yellow", "2": "90" }, "padding": { "left": 1, "right": 3 } },
   "display": {

@@ -1,4 +1,3 @@
-// A tabler glyph: pass one of the Theme.i* codepoints as `text`.
 import QtQuick
 import "."
 

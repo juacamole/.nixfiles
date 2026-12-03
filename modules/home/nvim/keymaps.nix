@@ -5,7 +5,6 @@ let
     options.desc = desc;
   };
 in {
-  # Plugin keymaps live with their plugin (plugins/*.nix).
   programs.nixvim.keymaps = [
     (map "gd" "<cmd>lua vim.lsp.buf.definition()<CR>" "Goto Definition")
     (map "gr" "<cmd>lua vim.lsp.buf.references()<CR>" "Goto References")
@@ -23,7 +22,6 @@ in {
       options = { desc = "Code Actions"; silent = true; };
     }
 
-    # Snacks.bufdelete keeps the window; :bdelete closes it and neo-tree fills the screen.
     (map "<leader>bd" "<cmd>lua Snacks.bufdelete()<cr>" "Delete Buffer")
     (map "<leader>ba" "<cmd>lua Snacks.bufdelete.other()<cr>" "Close Others")
     (map "<S-h>" "<cmd>bprevious<cr>" "Prev Buffer")

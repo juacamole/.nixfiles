@@ -116,7 +116,6 @@ Scope {
     }
 
     Process {
-        // brightnessctl -m prints "device,class,current,percent%,max".
         id: brightnessQuery
         command: ["brightnessctl", "-m"]
         stdout: SplitParser {

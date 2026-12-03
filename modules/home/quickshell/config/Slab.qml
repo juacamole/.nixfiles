@@ -1,5 +1,3 @@
-// The one surface style. The shadow is drawn outside the item's bounds, so
-// layouts size by the face alone.
 import QtQuick
 import "."
 

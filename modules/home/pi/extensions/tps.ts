@@ -1,27 +1,12 @@
-/**
- * Tokens per second in pi's footer stats line, for slow local models (salz llama.cpp router):
- *
- *   ↑8.9k ↓533 R5.8k CH41.9% 8.6t/s pp64 3.7%/262k (auto)
- *
- *   while reading the prompt:  "pp…"
- *   while generating:          "~8.4t/s"   (live estimate: one stream delta ~ one token)
- *   after each response:       "8.6t/s pp64"
- *     gen = usage.output / time from first streamed token to end
- *     pp  = usage.input (uncached prompt tokens) / time from request to first token
- *
- * Works by wrapping pi's built-in FooterComponent (ctx.ui.setFooter) and inserting the
- * text before the context percentage, so everything else in the footer stays stock.
- */
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { FooterComponent } from "@earendil-works/pi-coding-agent";
 import { truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 
-// Context percentage in the stats line, possibly preceded by colour codes: "3.7%/262k", "?/262k".
 const CTX_RE = /(?:\x1b\[[0-9;]*m)*(?:\d+(?:\.\d+)?%|\?)\/\d/;
 
 export default function (pi: ExtensionAPI) {
-	let tReq = 0; // request sent
-	let tFirst = 0; // first streamed token
+	let tReq = 0;
+	let tFirst = 0;
 	let deltas = 0;
 	let lastPaint = 0;
 	let text = "t/s–";
@@ -37,7 +22,6 @@ export default function (pi: ExtensionAPI) {
 		if (!ctx.hasUI) return;
 		ctx.ui.setFooter((tui, theme, footerData) => {
 			requestRender = () => tui.requestRender();
-			// The built-in footer only needs these parts of the agent session.
 			const session = {
 				get state() {
 					return { model: ctx.model, thinkingLevel: pi.getThinkingLevel() };
@@ -62,7 +46,6 @@ export default function (pi: ExtensionAPI) {
 					if (i < 0) return lines;
 					const add = text + " ";
 					let line = lines[i].replace(CTX_RE, (m) => theme.fg("dim", add) + m);
-					// Take the added width back out of the padding before the model name.
 					const n = visibleWidth(add);
 					line = line.replace(new RegExp(` {${n}}(?= {2,})`), "");
 					lines[i] = visibleWidth(line) > width ? truncateToWidth(line, width, "") : line;

@@ -50,6 +50,18 @@ The full measurement log is `~/llm/RESULTS.md`.
 Vulkan and a local patch. Compared with the nixpkgs version it generates
 about 7.5% faster and has `--spec-draft-p-min` and `--reasoning-effort`.
 
+Build details in `llama-cpp.nix`:
+
+- The source is fetched with `leaveDotGit = true`; `postFetch` writes
+  `git rev-parse --short HEAD` to `COMMIT` and deletes `.git`. The build
+  reads `COMMIT` for its version string.
+- The web UI moved from `tools/ui` into the `ui/` monorepo (2026-11). The chat
+  app builds from its own lockfile and imports `ui/lib` by path, so
+  `npmRoot = "ui/apps/chat"`. `npmDepsHash` belongs to the pinned commit and
+  changes with `rev`.
+- `llama-inkling2-ubatch-cap.patch` (2026-11-22) keeps Inkling 2's dense
+  attention bias under the 2 GiB Vulkan buffer limit.
+
 The server is not a systemd unit. [allam](https://github.com/juacamole/allam)
 starts and manages it (`~/.config/allam/allam.conf`, presets in
 `~/models/models.ini`, launcher `~/models/serve.sh`), and the bar's brain
@@ -184,3 +196,17 @@ earlier.
 - Local models are slow, so the provider timeout is 30 minutes.
 - `skills/caveman` and `extensions/tps.ts` (tokens per second in the footer)
   are linked into `~/.pi/agent`.
+- `thinkingLevelMap` in `pi/default.nix` exists because that model's chat
+  template knows only the levels low, high and xhigh.
+- `extensions/allam-models.ts` registers the models allam serves that
+  `models.json` does not list, under a separate `salz-auto` provider:
+  `registerProvider` replaces every model of the provider it names, which
+  would drop the tuned `salz` entries. Its context size is the preset's
+  `ctx-size` (what the router serves), not the model's `context_length`.
+- `extensions/tps.ts` shows, before the context percentage: `pp…` while the
+  prompt is read, `~8.4t/s` while generating (one stream delta counted as
+  one token), and `8.6t/s pp64` after each response. Generation speed is
+  `usage.output` over first streamed token to end; `pp` is `usage.input`
+  (uncached prompt tokens) over request to first token. It wraps pi's
+  `FooterComponent` via `ctx.ui.setFooter` and takes its added width from
+  the padding before the model name, so the rest of the footer stays stock.

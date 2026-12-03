@@ -8,7 +8,6 @@ Row {
     height: Theme.barHeight
     readonly property int focusedId: Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.id : -1
 
-    // All ten slots always exist and dead ones collapse, so delegates are never recreated.
     Repeater {
         model: 10
         delegate: Item {
@@ -34,7 +33,6 @@ Row {
                 Behavior on color { ColorAnimation { duration: Theme.durFast } }
             }
 
-            // The focused workspace is marked by a rule under its number.
             Rectangle {
                 anchors.bottom: parent.bottom
                 anchors.horizontalCenter: parent.horizontalCenter

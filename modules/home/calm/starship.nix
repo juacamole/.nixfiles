@@ -1,7 +1,6 @@
 { config, lib, ... }:
 {
   config = lib.mkIf (config.kuan.look == "calm") {
-    # Uses the terminal's ANSI colours, so it follows `theme` through kitty.
     programs.starship = {
       enable = true;
       settings = {

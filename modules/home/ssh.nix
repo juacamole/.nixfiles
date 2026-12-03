@@ -3,7 +3,6 @@
     enable = true;
     enableDefaultConfig = false;
     settings = {
-      # The values Home Manager used to set by default, kept as they were.
       "*" = {
         AddKeysToAgent = "yes";
         ForwardAgent = false;

@@ -17,8 +17,6 @@ in {
       };
     };
 
-    # Dark mode reaches apps three ways: the GTK3 theme, the dconf color-scheme
-    # key (GTK4, browsers, Electron, portals) and the Qt style.
     gtk = {
       enable = true;
       theme = {

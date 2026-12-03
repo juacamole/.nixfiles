@@ -1,6 +1,5 @@
 { pkgs, lib, inputs, ... }: {
   home.packages = with pkgs; [
-    # Desktop apps
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     firefox
     nautilus
@@ -10,7 +9,6 @@
     projectlibre
     ani-cli
 
-    # Session tools
     awww
     brightnessctl
     hyprshot
@@ -21,11 +19,9 @@
     impala
     iwd
 
-    # Wacom
     xf86_input_wacom
     libwacom
 
-    # CLI
     tree
     yazi
     glow
@@ -40,7 +36,6 @@
     watchexec
     nix-output-monitor
 
-    # Dev
     git
     git-lfs
     lazygit
@@ -58,7 +53,6 @@
     gradle
     godot
 
-    # C / C++
     (lib.hiPrio gcc)
     clang_18
     clang-tools

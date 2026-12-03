@@ -24,8 +24,6 @@ let
     id=0
     [ -f "$id_file" ] && id=$(cat "$id_file")
 
-    # Close and re-send rather than replaces_id: quickshell updates a
-    # replaced notification in place without popping it again.
     close_prev() {
       [ "$id" = "0" ] && return 0
       $gdbus call --session \
@@ -42,16 +40,12 @@ let
       exit 0
     fi
 
-    # In fullscreen the low warning waits; critical always gets through.
     fullscreen=0
     if command -v hyprctl >/dev/null 2>&1; then
       fs=$(hyprctl activewindow -j 2>/dev/null | ${pkgs.jq}/bin/jq -r '.fullscreen // 0' 2>/dev/null || echo 0)
       [ "$fs" != "0" ] && [ "$fs" != "null" ] && [ "$fs" != "false" ] && fullscreen=1
     fi
 
-    # gdbus, not notify-send: with --action that blocks until the toast
-    # closes, and critical toasts never close on their own.
-    # $1 = urgency byte (1 normal, 2 critical), $2 = summary, $3 = body.
     notify() {
       actions="[]"
       if command -v battery-saver >/dev/null 2>&1 \

@@ -1,7 +1,3 @@
-// Fn+F3: trackpad, disable-while-typing and Ctrl+click in one place, with
-// their state. Keys 1-3 toggle, Esc closes; it works without a pointer. The
-// `input-toggles` script owns the state. Both looks ship this file; keep the
-// two copies identical (it uses only Theme properties both define).
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -82,7 +78,6 @@ Scope {
             opacity: win.shown ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: Theme.durMed; easing.type: Theme.easeInOut } }
 
-            // Clicks on the card must not reach the close-on-click backdrop.
             MouseArea { anchors.fill: parent }
 
             ColumnLayout {

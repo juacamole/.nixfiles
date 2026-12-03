@@ -1,7 +1,3 @@
-/* The calm look for Zen: flat, square, one surface colour and 1px rules, no
-   workspace gradient or grain. Colours mirror calm/palette.nix. Zen follows
-   the system colour scheme, which `theme` flips, so both modes live here. */
-
 @media (prefers-color-scheme: dark) {
   :root {
     --calm-base: #131518;
@@ -15,7 +11,6 @@
   }
 }
 
-/* IntelliJ's default Light: white field, #f7f8fa chrome, blue accent. */
 @media (prefers-color-scheme: light) {
   :root {
     --calm-base: #ffffff;
@@ -64,7 +59,6 @@
   --sidebar-text-color: var(--calm-bright) !important;
 }
 
-/* Zen re-sets its radii on inner elements too, so square them everywhere. */
 :root,
 :root * {
   --zen-border-radius: 0px !important;
@@ -86,7 +80,6 @@
   background: var(--calm-surface) !important;
 }
 
-/* The page sits flat under a 1px rule instead of a floating rounded card. */
 #tabbrowser-tabbox,
 #tabbrowser-tabpanels,
 .browserSidebarContainer,
@@ -100,7 +93,6 @@
   outline-offset: 0 !important;
 }
 
-/* Tabs: plain text, the selected one on a raised row, no pills or shadows. */
 .tabbrowser-tab .tab-background {
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -123,7 +115,6 @@
   display: none !important;
 }
 
-/* URL bar and popups: square, one rule, no glow or drop shadow. */
 #urlbar,
 #urlbar .urlbar-background,
 #urlbar-container,

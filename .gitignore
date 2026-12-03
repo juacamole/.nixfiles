@@ -1,7 +1,6 @@
 result
 result-*
 
-# Asahi firmware and installer blobs are per-machine; this repo is public.
 vendorfw/
 firmware.cpio
 firmware.tar

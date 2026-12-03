@@ -1,4 +1,3 @@
-// The one surface style: a flat face with a 1px rule.
 import QtQuick
 import "."
 

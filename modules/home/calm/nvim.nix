@@ -1,9 +1,6 @@
 { config, lib, pkgs, ... }:
 {
   config.programs.nixvim = lib.mkIf (config.kuan.look == "calm") {
-    # Zenwritten for the UI, IntelliJ's editor colours for syntax (Dark on
-    # ink, Light on white). Background is left to
-    # kitty, so it follows `theme`.
     colorscheme = "zenwritten";
     globals = {
       zenbones_compat = 0;
@@ -17,9 +14,6 @@
     ];
 
     extraConfigLua = ''
-      -- IntelliJ's default editor colours (New UI): Dark on ink, Light on
-      -- white, laid over zenwritten. Plain code keeps the terminal's text
-      -- colour, so bone on ink and ink on white.
       local intellij = {
         dark = {
           keyword = "#cf8e6d", string = "#6aab73", escape = "#cf8e6d",
@@ -93,8 +87,6 @@
         end
       end
 
-      -- Reads the mode `theme` wrote; `theme` calls this again in every
-      -- running nvim when the scheme flips.
       function KuanTheme()
         local f = io.open("${config.kuan.theme.stateDir}/mode")
         local mode = f and f:read("*l") or "dark"
@@ -108,9 +100,6 @@
         }) do
           vim.api.nvim_set_hl(0, group, { bg = "none", ctermbg = "none" })
         end
-        -- Directories and file names use the terminal's own text colour (bone or
-        -- ink): no blue folders, no per-filetype icon colours, git state only
-        -- as a dimmer tone. The loop above already cleared Normal's fg.
         local dim = vim.api.nvim_get_hl(0, { name = "Comment" }).fg
         vim.api.nvim_set_hl(0, "Directory", { bold = true })
         for _, g in ipairs({

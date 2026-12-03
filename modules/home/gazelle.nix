@@ -13,8 +13,6 @@ in {
     settings.theme = "user-theme";
   };
 
-  # Gazelle reads only these four keys. `red` is its focus colour, set to
-  # yellow so focus looks the same as everywhere else.
   xdg.configFile."gazelle/theme.toml" = lib.mkIf (config.kuan.look == "classic") {
     text = ''
       [colors.primary]

@@ -10,7 +10,6 @@ let
     inherit key;
     action.__raw = "require('smart-splits').move_cursor_${direction}";
   };
-  # Mouse on: nvim's own scrollback is useless once tmux owns the screen.
   tmuxConf = pkgs.writeText "nvim-tmux.conf" ''
     set -g status off
     set -g mouse on
@@ -35,13 +34,9 @@ in {
         };
       };
 
-      # <C-hjkl> across nvim splits and, at the edge, into the next kitty window.
       smart-splits.enable = true;
     };
 
-    # Needs kitty's remote control socket (kitty.nix).
-    # The terminal runs inside tmux (own socket, one session per cwd) so its
-    # processes outlive nvim; reopening it reattaches.
     extraConfigLua = ''
       function _G.tmux_terminal()
         local cwd = vim.fn.getcwd()

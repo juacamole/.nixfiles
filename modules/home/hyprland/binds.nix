@@ -6,15 +6,10 @@ let
   menu = "qsctl launcher toggle";
   notify = "${pkgs.libnotify}/bin/notify-send -t 1500";
 
-  # Fn+F4 and the Fn+F3 panel in the bar both go through this. `status` prints
-  # one line, e.g. "touchpad=1 dwt=1 ctrlclick=0" (1 = on).
   inputToggles = pkgs.writeShellScriptBin "input-toggles" ''
     dwt=input:touchpad:disable_while_typing
-    # Read by the ctrl-click daemon (hardware.nix).
     ctrl=/var/lib/ctrl-click/on
 
-    # Kernel-level inhibit. Hyprland's per-device `enabled` leaves the physical
-    # click held, which then swallows mouse clicks.
     tp_flag() {
       for d in /sys/class/input/input*; do
         [ "$(cat "$d/name")" = "Apple SPI Trackpad" ] && echo "$d/inhibited" && return
@@ -34,8 +29,6 @@ let
         flag=$(tp_flag) || exit 1
         if tp_on; then
           echo 1 > "$flag"
-          # With no external mouse the cursor could not move anyway, so it is
-          # hidden. The trackpad and ctrl-click's two virtual devices do not count.
           external=$(hyprctl devices -j | ${pkgs.jq}/bin/jq -r '.mice[].name' \
             | grep -v -x -e 'apple-spi-trackpad' -e 'apple-spi-trackpad-(ctrl-click)' -e 'ctrl-click-right-button')
           [ -z "$external" ] && hyprctl keyword cursor:invisible true >/dev/null
@@ -44,7 +37,6 @@ let
           hyprctl keyword cursor:invisible false >/dev/null
         fi
         ;;
-      # Lasts until the next config reload.
       dwt)
         if dwt_on; then hyprctl keyword "$dwt" false; else hyprctl keyword "$dwt" true; fi >/dev/null
         ;;
@@ -55,7 +47,6 @@ let
     esac
   '';
 
-  # Fn+F4 has no panel to show the result, so it says it.
   toggleTouchpad = pkgs.writeShellScript "toggle-touchpad" ''
     t=${inputToggles}/bin/input-toggles
     $t touchpad || exit 1
@@ -68,12 +59,10 @@ let
     fi
   '';
 
-  # Region straight to the clipboard; only the 5 newest shots are kept.
   screenshot = pkgs.writeShellScript "screenshot" ''
     dir="$HOME/Pictures/Screenshots"
     mkdir -p "$dir"
     file="$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
-    # Not hyprshot: it exits before its background grim has written the file.
     geom=$(${pkgs.slurp}/bin/slurp -d) || exit 0
     ${pkgs.grim}/bin/grim -g "$geom" "$file" || { rm -f "$file"; exit 1; }
     ${pkgs.wl-clipboard}/bin/wl-copy --type image/png < "$file"
@@ -90,7 +79,6 @@ let
     ]
   ) 10);
 in {
-  # The bar's input panel calls it by name.
   home.packages = [ inputToggles ];
 
   wayland.windowManager.hyprland.settings = {
@@ -108,7 +96,6 @@ in {
       "${mainMod}, I, layoutmsg, togglesplit"
       "${mainMod}, Tab, changegroupactive, f"
 
-      # Apple Fn row: Fn+F4 touchpad, Fn+F3 the input panel (bar), Super+Fn+F6.
       ", XF86Search, exec, ${toggleTouchpad}"
       ", XF86LaunchA, exec, qsctl input toggle"
       "${mainMod}, XF86Sleep, exec, qsctl notifications toggle"
@@ -132,11 +119,9 @@ in {
     bindm = [
       "${mainMod}, mouse:272, movewindow"
       "${mainMod}, mouse:273, resizewindow"
-      # A ctrl-click right click still has Ctrl held.
       "${mainMod} CTRL, mouse:273, resizewindow"
     ];
 
-    # Each adjust also pops the quickshell OSD.
     bindel = [
       ", XF86AudioRaiseVolume, exec, wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ && qsctl osd volume"
       ", XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && qsctl osd volume"

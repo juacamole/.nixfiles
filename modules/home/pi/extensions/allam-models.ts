@@ -1,8 +1,3 @@
-/**
- * Registers the models allam serves that models.json does not list, as the
- * "salz-auto" provider. A separate provider because registerProvider replaces
- * every model of the provider it names, which would drop the tuned salz entries.
- */
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { execFile } from "node:child_process";
 import { readFile } from "node:fs/promises";
@@ -28,7 +23,6 @@ async function knownIds(): Promise<Set<string>> {
   }
 }
 
-// context_length is the training context; the preset's ctx-size is what the router serves.
 async function routerInfo(): Promise<Map<string, { ctx: number; image: boolean }>> {
   const info = new Map();
   try {

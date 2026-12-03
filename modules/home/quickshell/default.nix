@@ -1,15 +1,12 @@
 { config, lib, pkgs, ... }:
 let
   calm = config.kuan.look == "calm";
-  # The calm look has its own bar; docs/looks.md.
   shellDir = if calm then ../calm/quickshell else ./config;
 
   qsctl = pkgs.writeShellScriptBin "qsctl" ''
     exec ${pkgs.quickshell}/bin/qs -c kuan ipc call "$@"
   '';
 
-  # Neither font is in nixpkgs. The icon codepoints in Theme.qml belong to
-  # this exact tabler version.
   shellFonts = pkgs.runCommand "kuan-shell-fonts" {
     fredoka = pkgs.fetchurl {
       name = "Fredoka.ttf";
@@ -29,16 +26,13 @@ in {
     quickshell
     qsctl
   ] ++ lib.optional (!calm) shellFonts ++ [
-    # Called by the widgets: nmcli, wpctl, notify-send.
     networkmanager
     wireplumber
     libnotify
   ];
 
-  # The QML ships in the store, so there is no hot reload: edit, then nix-switch.
   xdg.configFile."quickshell/kuan".source = shellDir;
 
-  # A user service so that a switch restarts the shell when ./config changes.
   systemd.user.services.quickshell = {
     Unit = {
       Description = "Quickshell (kuan bar, launcher, notifications, OSD)";
@@ -47,13 +41,10 @@ in {
       X-Restart-Triggers = [ "${shellDir}" ];
     };
     Service = {
-      # Kills a bar left over from the old exec-once autostart.
       ExecStartPre = "-${pkgs.procps}/bin/pkill -f -- '-c kuan -d$'";
       ExecStart = "${pkgs.quickshell}/bin/qs -c kuan";
       Restart = "on-failure";
       RestartSec = 2;
-      # Widgets shell out to tools in the profiles, which the user manager's
-      # PATH does not include.
       Environment = [
         "PATH=${config.home.profileDirectory}/bin:/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin"
       ];

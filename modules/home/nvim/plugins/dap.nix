@@ -47,13 +47,11 @@ in {
         };
       };
 
-      # Runs the python3 on PATH, so a dev shell's packages are importable.
       dap-python.enable = true;
       dap-ui.enable = true;
       dap-virtual-text.enable = true;
     };
 
-    # The dap-ui panels open and close with the debug session.
     extraConfigLua = ''
       do
         local dap, dapui = require("dap"), require("dapui")

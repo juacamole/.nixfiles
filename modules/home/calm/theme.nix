@@ -6,8 +6,6 @@ let
   cfg = config.kuan.theme;
   palettes = import ./palette.nix;
 
-  # One directory per scheme holding every program's themed file. `theme`
-  # points `current` at one of them.
   schemeDir = mode:
     let p = palettes.${mode} // { inherit mode; };
     in pkgs.runCommand "kuan-theme-${mode}" { } (''
@@ -36,8 +34,6 @@ let
         ln -sfn "$dir" "$STATE/current"
       }
 
-      # Live programs pick the scheme up without a restart. The bar watches
-      # the mode file itself.
       reload() {
         local mode="$1" dir="$STATE/current"
         pkill -USR1 -x 'kitty|\.kitty-wrapped' || true
@@ -52,7 +48,6 @@ let
           dconf write /org/gnome/desktop/interface/gtk-theme "'adw-gtk3-dark'" || true
         fi
         dconf write /org/gnome/desktop/interface/accent-color "'$(cat "$dir/gtk-accent")'" || true
-        # Keywords, not `hyprctl reload`: a reload would undo battery-saver's modes.
         if [ -n "''${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
           hyprctl --batch "$(sed -n 's/^\([^ ]*\) = \(.*\)$/keyword \1 \2;/p' "$dir/hyprland.conf")" >/dev/null || true
           awww clear "$(cat "$dir/wallpaper")" >/dev/null 2>&1 || true
@@ -101,11 +96,9 @@ in {
       maple-mono.NF
     ];
 
-    # The desktop is a flat colour; awww reads it from here.
     kuan.theme.files.wallpaper = p: lib.removePrefix "#" p.base;
     kuan.theme.files.gtk-accent = p: p.gtkAccent;
 
-    # Runs before the onChange hooks, so a reloaded program finds the new files.
     home.activation.kuanTheme = lib.hm.dag.entryBetween [ "onFilesChange" ] [ "linkGeneration" ] ''
       run ${theme}/bin/theme link
     '';
@@ -126,8 +119,6 @@ in {
       };
     };
 
-    # Light and dark reach apps through the dconf keys `theme` writes:
-    # color-scheme (GTK4, browsers, Electron, portals) and gtk-theme (GTK3).
     gtk = {
       enable = true;
       theme = {
@@ -138,7 +129,6 @@ in {
         name = sans;
         size = 11;
       };
-      # A GTK4 theme is imported as user CSS and would pin libadwaita to dark.
       gtk4.theme = null;
     };
 
@@ -146,12 +136,10 @@ in {
       font-name = "${sans} 11";
       document-font-name = "${sans} 11";
       monospace-font-name = "${mono} 11";
-      # Stillness: no cursor blink, no overlay-scrollbar flashing.
       cursor-blink = false;
       enable-animations = false;
     };
 
-    # Qt has no light/dark switch through these; the few Qt apps stay dark.
     qt = {
       enable = true;
       platformTheme.name = "adwaita";

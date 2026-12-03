@@ -29,7 +29,6 @@
     };
 
     autoCmd = [
-      # Overrides filetype plugins that set expandtab. Python keeps spaces to match ruff.
       {
         event = [ "FileType" ];
         pattern = [ "*" ];

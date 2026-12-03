@@ -3,7 +3,6 @@ let
   cfg = config.programs.pi-coding-agent;
   json = pkgs.formats.json { };
 
-  # pi talks to the local llama.cpp router on :8080, which allam manages.
   settings = {
     defaultProvider = "salz";
     defaultModel = "qwen3.8-flash-next";
@@ -36,7 +35,6 @@ let
         input = [ "text" ];
         contextWindow = 262144;
         maxTokens = 32768;
-        # This model's template only knows low, high and xhigh.
         thinkingLevelMap = {
           minimal = null;
           low = "low";
@@ -71,9 +69,6 @@ let
 in {
   programs.pi-coding-agent.enable = true;
 
-  # Written as real files, not store symlinks: pi saves its own changes into
-  # settings.json. On each switch these settings are merged over the existing
-  # file, and models.json is replaced.
   home.activation.piConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     dir="${cfg.configDir}"
     run mkdir -p "$dir"

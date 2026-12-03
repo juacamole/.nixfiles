@@ -3,8 +3,6 @@ let
   rgb = hex: "rgb(${lib.removePrefix "#" hex})";
 in {
   config = lib.mkIf (config.kuan.look == "calm") {
-    # Colours come from the theme's file set; `theme` replays these lines as
-    # `hyprctl keyword`s when the scheme flips.
     kuan.theme.files."hyprland.conf" = p: ''
       general:col.active_border = ${rgb p.accent}
       general:col.inactive_border = ${rgb p.line}
@@ -16,7 +14,6 @@ in {
     wayland.windowManager.hyprland.settings = {
       source = [ "${config.kuan.theme.stateDir}/current/hyprland.conf" ];
 
-      # No wallpaper: the theme sets a flat background colour.
       exec-once = [ "theme apply" ];
 
       general = {
@@ -27,8 +24,6 @@ in {
 
       misc.disable_splash_rendering = true;
 
-      # Flat: square corners, no blur, no shadow. Unfocused windows recede a
-      # little so the one you work in stands out.
       decoration = {
         rounding = 0;
         active_opacity = 1.0;
@@ -39,7 +34,6 @@ in {
         dim_strength = 0.06;
       };
 
-      # Short fades only; nothing slides or bounces.
       animations = {
         enabled = true;
         animation = [
@@ -53,10 +47,8 @@ in {
         ];
       };
 
-      # Focus: light/dark, do-not-disturb.
       bind = [
         "SUPER SHIFT, T, exec, theme toggle"
-        # Fn+F6, the moon key. Super+Fn+F6 opens the history (hyprland/binds.nix).
         ", XF86Sleep, exec, qsctl notifications dnd"
       ];
     };

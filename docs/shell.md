@@ -14,7 +14,9 @@ volume/brightness OSD.
   not include the profiles.
 - `qsctl <target> <function>` is the IPC entry point used by the Hyprland
   binds. Targets are declared in `shell.qml`: `launcher`, `notifications`,
-  `osd`, `battery-saver`.
+  `osd`, `battery-saver`, `input`.
+- `ExecStartPre` kills any bar left over from the old `exec-once` autostart
+  (`pkill -f -- '-c kuan -d$'`), so a switch never leaves two bars running.
 
 ## Files
 
@@ -27,7 +29,7 @@ volume/brightness OSD.
 | `Bar.qml` | Three clusters: workspaces + allam, clock, status pill. |
 | `Workspaces`, `Clock`, `Memory`, `Volume`, `Network`, `Battery`, `IdleLockToggle`, `AllamWidget` | Bar widgets. |
 | `BatterySaver`, `IdleLock`, `Allam` | Singletons that mirror state owned by a script or daemon. |
-| `Launcher`, `Notifications`, `OSD` | Overlays. |
+| `Launcher`, `Notifications`, `OSD`, `InputPanel` | Overlays. `InputPanel` is identical in both looks. |
 
 A new component must be added to `qmldir`.
 
@@ -41,6 +43,19 @@ version and are invisible in most tools; do not retype those lines.
 
 The colours come from the wallpaper and are duplicated in
 `modules/home/palette.nix` (`night`) for the lock screen.
+
+Colour roles in `Theme.qml`: `base` overlay backdrop; `surface` pills, cards,
+panels; `raised` workspace dots, chips; `track` slider and ring tracks; `sep`
+row separators; `ink` outlines and hard shadows; `text` labels and icons at
+rest; `bright` values and emphasis; `muted` off/disabled; `accent` focus,
+"on", in progress; `green` running, charging; `red` muted, low battery,
+errors. `shadow` is the pill shadow, `cardShadow` the card shadow;
+`pillGap` separates icons inside a pill, `widgetGap` separates pills.
+
+`Slab.qml` draws its shadow outside the item's bounds, so layouts size by
+the face alone. The drawn glyphs (RAM ring, battery) are authored for a 20px
+icon and scaled by `glyphScale = iconSize / 20`. The tabler codepoints are
+for webfont 3.42.0.
 
 ## Flicker rules for the bar
 
@@ -90,6 +105,9 @@ login. The QML singleton only calls the script and re-reads `status`, with a
   suspends. Off (the default): hypridle is stopped and the `lid-awake` unit
   holds a lid-switch inhibitor, so closing the lid does nothing. hypridle
   must never be started from `exec-once`, or the toggle cannot see it.
+  The `hypridle` and `lid-awake` units have no `Install` section on purpose:
+  only the `idle-lock` script starts and stops them, and enabling either at
+  login would bypass the toggle.
 
 ## battery-warn (`modules/home/battery.nix`)
 
@@ -104,3 +122,16 @@ A timer checks the battery every minute and warns at 20, 10 and 5 percent.
 - When battery-saver exists and is off, the toast offers a button for it.
 - The battery's sysfs name differs per machine, so each host sets
   `services.battery-warn.device` (default `BAT1`, salz `macsmc-battery`).
+
+## Allam and the OSD
+
+- `Allam.qml` mirrors the allam daemon through its CLI, one JSON line per
+  command. No JSON line means the daemon is not running, and the singleton
+  resets to `phase: "off"`, `modelState: "unloaded"`. `phase` is off |
+  starting | running | restarting | stopping; `modelState` is unloaded |
+  loading | loaded | sleeping; `models` is a list of `{ index, id, status }`;
+  `refusedSlider` is "" | "ubatch" | "batch".
+- Only allam's fit check can be forced, so a refused change is offered as an
+  override only when the error mentions `force`.
+- `OSD.qml` parses `brightnessctl -m`, which prints
+  `device,class,current,percent%,max`.

@@ -1,7 +1,6 @@
 import QtQuick
 import "."
 
-// Click for the date and seconds.
 Item {
     id: root
     property bool detailed: false
@@ -29,7 +28,6 @@ Item {
     }
     onDetailedChanged: _now = new Date()
 
-    // A monospace face keeps every width fixed, so the row never jitters.
     Row {
         id: row
         anchors.centerIn: parent

@@ -12,7 +12,6 @@
         enable = true;
         settings.basedpyright.analysis.typeCheckingMode = "standard";
       };
-      # Lints and fixes only; hover comes from basedpyright.
       ruff = {
         enable = true;
         onAttach.function = "client.server_capabilities.hoverProvider = false";
@@ -24,17 +23,13 @@
       };
       clangd = {
         enable = true;
-        # Uses the clangd that clang-tools already puts on PATH.
         package = null;
-        # --query-driver lets clangd ask the Nix compiler wrapper for its
-        # include paths, which are injected at build time.
         cmd = [
           "clangd"
           "--background-index"
           "--clang-tidy"
           "--query-driver=/nix/store/*/bin/*,/etc/profiles/per-user/*/bin/*,/run/current-system/sw/bin/*"
         ];
-        # Without compile_commands.json, use the dev shell's flags.
         extraOptions.init_options.fallbackFlags.__raw = ''
           vim.split(vim.env.NIX_CFLAGS_COMPILE or "", "%s+", { trimempty = true })
         '';
@@ -42,8 +37,6 @@
     };
   };
 
-  # clangd never notices a header created after it cached a file's includes.
-  # Reopening every attached buffer when a file is created makes it look again.
   programs.nixvim.extraConfigLua = ''
     function _G.clangd_refresh(skip_buf)
       for _, client in ipairs(vim.lsp.get_clients({ name = "clangd" })) do
@@ -82,7 +75,6 @@
 
   programs.nixvim.plugins.clangd-extensions.enable = true;
 
-  # Only in buffers clangd is attached to; the commands do not exist elsewhere.
   programs.nixvim.autoCmd = [{
     event = [ "LspAttach" ];
     callback.__raw = ''
@@ -106,7 +98,6 @@
     underline = true;
   };
 
-  # Makes every CMake configure write compile_commands.json for clangd.
   home.sessionVariables.CMAKE_EXPORT_COMPILE_COMMANDS = "1";
 
   home.packages = with pkgs; [
@@ -115,7 +106,6 @@
     lua-language-server
     stylua
     tree-sitter
-    # nvim's LSP file watcher is disabled on Linux without inotifywait.
     inotify-tools
   ];
 }

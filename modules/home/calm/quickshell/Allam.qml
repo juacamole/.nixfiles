@@ -1,4 +1,3 @@
-// Mirror of the allam daemon, read through its CLI (one JSON line per command).
 pragma Singleton
 import QtQuick
 import Quickshell
@@ -7,18 +6,17 @@ import Quickshell.Io
 Item {
     id: root
 
-    // off | starting | running | restarting | stopping
     property string phase: "off"
     property string model: ""
-    property string modelState: "unloaded"   // unloaded | loading | loaded | sleeping
+    property string modelState: "unloaded"
     property real kvMib: -1
     property int ubatch: 512
     property int batch: 512
     property int pendingUbatch: 0
     property int pendingBatch: 0
-    property var models: []                  // [{ index, id, status }]
+    property var models: []
 
-    property string refusedSlider: ""        // "" | "ubatch" | "batch"
+    property string refusedSlider: ""
     property int refusedUbatch: 0
     property int refusedBatch: 0
     property string refusedReason: ""
@@ -77,7 +75,6 @@ Item {
                 } catch (e) {}
             }
         }
-        // No JSON line means the daemon is not running.
         onExited: if (!got) { root.put("phase", "off"); root.put("model", ""); root.put("modelState", "unloaded") }
     }
 
@@ -115,7 +112,6 @@ Item {
                     try {
                         const j = JSON.parse(line)
                         if (j.ok) { root.applyStatus(j); return }
-                        // Only the fit check can be forced.
                         if ((j.error || "").indexOf("force") >= 0) {
                             root.refusedUbatch = bp.ub
                             root.refusedBatch = bp.b

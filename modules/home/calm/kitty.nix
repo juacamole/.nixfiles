@@ -1,8 +1,6 @@
 { config, lib, ... }:
 {
   config = lib.mkIf (config.kuan.look == "calm") {
-    # Colours live in the theme's file set so `theme` can swap them; kitty
-    # re-reads its config on SIGUSR1.
     kuan.theme.files."kitty.conf" = p: ''
       background ${p.base}
       foreground ${p.bright}
@@ -45,7 +43,6 @@
         visual_bell_duration = 0;
         window_padding_width = 8;
         background_opacity = "1.0";
-        # Nothing on screen moves unless you move it.
         cursor_blink_interval = 0;
         cursor_trail = 0;
         tab_bar_style = "separator";

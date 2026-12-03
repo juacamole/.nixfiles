@@ -1,7 +1,5 @@
 { pkgs, ... }:
 let
-  # Saver mode forces every monitor to 60 Hz. The state file is the source of
-  # truth; quickshell only calls this script and re-reads `status`.
   batterySaver = pkgs.writeShellApplication {
     name = "battery-saver";
     runtimeInputs = with pkgs; [ jq coreutils ];
@@ -18,7 +16,6 @@ let
         printf '%s\n' "$1" > "$STATE_FILE"
       }
 
-      # Explicit mode strings: hyprland's "preferred" takes no @refresh override.
       apply_saver() {
         if ! command -v hyprctl >/dev/null 2>&1; then
           echo "battery-saver: hyprctl not on PATH; nothing to apply" >&2
@@ -31,7 +28,6 @@ let
             done
       }
 
-      # A reload restores the monitor settings from the generated config.
       restore_normal() {
         if ! command -v hyprctl >/dev/null 2>&1; then return 0; fi
         hyprctl reload >/dev/null || true

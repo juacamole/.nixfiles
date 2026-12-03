@@ -1,5 +1,3 @@
-// Bell: do-not-disturb holds back every popup except critical ones and
-// counts what was held. Right-click opens the history.
 import QtQuick
 import "."
 

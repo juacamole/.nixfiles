@@ -1,14 +1,8 @@
-# Smaller programs that follow the calm look. Most use the terminal's ANSI
-# colours, so they follow `theme` through kitty with no file swap. Where a
-# program already has your own config (lazygit, btop), the calm settings sit
-# in a separate file that an alias layers on top, so nothing of yours is
-# replaced.
 { config, lib, ... }:
 let
   hex = c: lib.removePrefix "#" c;
 in {
   config = lib.mkIf (config.kuan.look == "calm") {
-    # fuzzel (the pass picker) reads colours from the active scheme.
     kuan.theme.files."fuzzel.ini" = p: ''
       [colors]
       background=${hex p.surface}ff
@@ -57,10 +51,8 @@ in {
       gutter = "-1";
     };
 
-    # delta tells light from dark by itself; ansi follows the terminal.
     programs.delta.options.syntax-theme = "ansi";
 
-    # Plain names, bold directories, one accent for the cursor row.
     xdg.configFile."yazi/theme.toml".text = ''
       [mgr]
       cwd = { fg = "white" }
@@ -101,8 +93,6 @@ in {
           defaultFgColor: [default]
     '';
 
-    # btop's TTY theme is the terminal's colours. Your own two settings are
-    # repeated here, since --config replaces btop.conf rather than adding to it.
     xdg.configFile."btop/calm.conf".text = ''
       color_theme = "TTY"
       theme_background = false

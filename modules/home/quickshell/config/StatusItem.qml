@@ -1,4 +1,3 @@
-// A glyph in the status pill. Hovering unfolds `label` beside it.
 import QtQuick
 import "."
 

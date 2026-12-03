@@ -7,7 +7,6 @@ Row {
     id: root
     readonly property int focusedId: Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.id : -1
 
-    // All ten slots always exist and dead ones collapse, so delegates are never recreated.
     Repeater {
         model: 10
         delegate: Item {

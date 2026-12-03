@@ -1,7 +1,3 @@
-# Two palettes are live. `inkCream` colours the terminal side: kitty,
-# starship, nvim, gazelle and the window borders. `night` is the shell's
-# wallpaper palette; it mirrors quickshell/config/Theme.qml, which cannot
-# import from here, so change both together.
 {
   inkCream = {
     base = "#1d1c24";

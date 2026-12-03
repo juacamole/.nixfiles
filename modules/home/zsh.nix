@@ -2,8 +2,6 @@
 let
   p = (import ./palette.nix).inkCream;
 
-  # Claude Code against local ollama. The token is a dummy but has to be set,
-  # or the CLI silently bills the real account. Background: docs/llm.md.
   claudeLocal = lib.concatStringsSep " " [
     "BUN_CONFIG_HTTP_IDLE_TIMEOUT=3600"
     "CLAUDE_CODE_MAX_OUTPUT_TOKENS=16384"
@@ -66,7 +64,6 @@ in {
   programs.zoxide.enable = true;
   programs.nix-index.enable = true;
 
-  # Atuin owns Ctrl-R; the up arrow stays plain zsh history.
   programs.atuin = {
     enable = true;
     flags = [ "--disable-up-arrow" ];
@@ -83,7 +80,6 @@ in {
     enableGitIntegration = true;
   };
 
-  # The calm look has its own prompt in calm/starship.nix.
   programs.starship = lib.mkIf (config.kuan.look == "classic") {
     enable = true;
     settings = {

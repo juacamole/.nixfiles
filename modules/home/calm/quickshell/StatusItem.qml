@@ -1,14 +1,10 @@
-// A glyph in the status row with its value beside it, always visible.
 import QtQuick
 import "."
 
 Item {
     id: root
     property string label: ""
-    // The widest label this item shows; fixes the width so values never
-    // shift their neighbours.
     property string sample: ""
-    // Caps free text such as an SSID.
     property int maxLabelWidth: 120
     property int glyphWidth: Theme.iconSize
     property color labelColor: hovered ? Theme.bright : Theme.text

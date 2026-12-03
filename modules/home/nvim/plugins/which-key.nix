@@ -1,5 +1,4 @@
 {
-  # Plugins add their own groups next to their keymaps.
   programs.nixvim.plugins.which-key = {
     enable = true;
     settings.delay = 0;

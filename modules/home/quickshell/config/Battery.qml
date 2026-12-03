@@ -1,4 +1,3 @@
-// Reads sysfs, and hides itself on machines without a battery.
 import QtQuick
 import Quickshell.Io
 import "."

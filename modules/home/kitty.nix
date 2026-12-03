@@ -1,7 +1,6 @@
 { config, lib, ... }:
 let
   p = (import ./palette.nix).inkCream;
-  # One step darker than the desktop base.
   background = "#15141a";
 in {
   programs.kitty = {
@@ -16,7 +15,6 @@ in {
       "shift+ctrl+h" = "previous_tab";
       "shift+ctrl+o" = "launch --type=overlay orbitty";
       "shift+ctrl+enter" = "launch --location=split --cwd=current";
-      # Plain ctrl+hjkl stays with the shell and with nvim's smart-splits.
       "ctrl+alt+h" = "neighboring_window left";
       "ctrl+alt+j" = "neighboring_window down";
       "ctrl+alt+k" = "neighboring_window up";
@@ -32,7 +30,6 @@ in {
         hide_window_decorations = "yes";
         enabled_layouts = "splits,stack";
 
-        # nvim drives kitty through this socket (smart-splits, <leader>tv/th).
         allow_remote_control = "socket-only";
         listen_on = "unix:\${XDG_RUNTIME_DIR}/kitty-{kitty_pid}";
 
@@ -43,9 +40,7 @@ in {
         cursor_shape = "beam";
       }
 
-      # The calm look's colours are in calm/kitty.nix.
       (lib.mkIf (config.kuan.look == "classic") {
-        # Hyprland blurs whatever shows through.
         background_opacity = "0.88";
         background_blur = 0;
         dynamic_background_opacity = "no";

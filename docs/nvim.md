@@ -1,0 +1,45 @@
+# nvim (`modules/home/nvim/`)
+
+nixvim, configured in Nix. The look lives in `plugins/ui.nix` (classic) and
+`modules/home/calm/nvim.nix` (calm); see [looks.md](looks.md).
+
+## Setup
+
+- `nixpkgs.source = inputs.nixpkgs` in `default.nix`: the same nixpkgs the
+  flake input follows; stating it silences nixvim's warning.
+- `<leader>bd` uses `Snacks.bufdelete()`, which keeps the window. `:bdelete`
+  closes it and neo-tree then fills the screen.
+- imagemagick is in `extraPackages` because snacks.image converts non-PNG
+  images with `magick`.
+
+## Languages
+
+- Python: ruff only lints and fixes; hover comes from basedpyright. The
+  `leading_tabs_to_spaces` formatter runs before ruff, which refuses to parse
+  mixed tab/space indentation. The tab autocmd in `options.nix` overrides
+  filetype plugins that set `expandtab`; Python keeps spaces to match ruff.
+  dap-python runs the `python3` on PATH, so a dev shell's packages import.
+- clangd uses `package = null`: the binary from clang-tools on PATH.
+  `--query-driver` lets clangd ask the Nix compiler wrapper for the include
+  paths it injects. Without `compile_commands.json`, `fallbackFlags` take the
+  dev shell's flags; `CMAKE_EXPORT_COMPILE_COMMANDS=1` makes every CMake
+  configure write that file. clangd never notices a header created after it
+  cached a file's includes, so on file creation every buffer clangd is
+  attached to is reopened. Its keymaps are set only in those buffers, since
+  the commands exist nowhere else.
+- `inotify-tools` is installed because nvim's LSP file watcher is disabled
+  on Linux without `inotifywait`.
+- conform's clang-format comes from clang-tools on PATH and rustfmt from the
+  rustup toolchain, not from nixvim packages.
+
+## Terminal and sessions
+
+- The terminal (`plugins/terminal.nix`) runs inside tmux on its own socket
+  (`-L nvim`), one session per cwd, so its processes outlive nvim and
+  reopening reattaches. tmux turns the mouse on, because nvim's scrollback
+  is useless once tmux owns the screen.
+- `kitty_split` and smart-splits' move into the next kitty window need
+  kitty's remote control socket (`kitty.nix`).
+- persistence keeps one session per directory and git branch, saved on exit
+  and restored when nvim starts without file arguments. Explorer and
+  terminal windows close before saving; they would return as empty splits.

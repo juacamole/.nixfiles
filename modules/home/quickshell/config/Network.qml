@@ -4,7 +4,7 @@ import "."
 
 StatusItem {
     id: root
-    property string state: "disconnected"   // "wifi:<ssid>" | "wired" | "disconnected"
+    property string state: "disconnected"
     property string ssid: ""
 
     label: state.startsWith("wifi") ? ssid : state === "wired" ? "wired" : "offline"
@@ -34,7 +34,6 @@ StatusItem {
     Process {
         id: poll
         command: ["nmcli", "-t", "-f", "TYPE,STATE,CONNECTION", "device"]
-        // Collected per poll and committed once on exit, so the icon never flashes "disconnected".
         property string _pendingState: "disconnected"
         property string _pendingSsid: ""
         stdout: SplitParser {

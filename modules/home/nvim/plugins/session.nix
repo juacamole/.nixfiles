@@ -8,13 +8,10 @@ let
 in {
   programs.nixvim = {
     plugins = {
-      # One session per directory (and git branch), saved on exit.
       persistence.enable = true;
       undotree.enable = true;
     };
 
-    # Restores the session when nvim starts without file arguments. Explorer and
-    # terminal windows are closed before saving; they come back as empty splits.
     extraConfigLua = ''
       vim.api.nvim_create_autocmd("StdinReadPre", {
         callback = function() vim.g.started_with_stdin = true end,

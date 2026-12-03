@@ -1,4 +1,3 @@
-// Coffee cup: bright while the laptop is kept awake (idle-lock off).
 import QtQuick
 import "."
 

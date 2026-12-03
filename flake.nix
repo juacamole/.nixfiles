@@ -3,9 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    # Only claude-code is taken from here, so it can be bumped alone.
     nixpkgs-claude.url = "github:nixos/nixpkgs/master";
-    # No nixpkgs.follows: upstream pins the nixpkgs its Asahi kernel cache was built from.
     apple-silicon.url = "github:nix-community/nixos-apple-silicon";
 
     home-manager = {

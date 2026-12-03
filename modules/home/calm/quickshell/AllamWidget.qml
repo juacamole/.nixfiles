@@ -18,7 +18,6 @@ Item {
         color: mouse.containsMouse || popup.open ? Theme.hover : "transparent"
         borderColor: "transparent"
 
-        // A chip: hollow when off, filled when a model can run; green when running.
         Item {
             id: row
             anchors.centerIn: parent

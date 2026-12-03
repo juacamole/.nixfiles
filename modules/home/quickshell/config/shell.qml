@@ -1,4 +1,3 @@
-// Entry point: one Bar per screen, the overlays, and the IPC targets behind `qsctl`.
 import QtQuick
 import Quickshell
 import Quickshell.Io

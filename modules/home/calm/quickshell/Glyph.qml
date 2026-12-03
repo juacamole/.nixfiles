@@ -1,6 +1,3 @@
-// A line icon in a 14px box: one outline, an optional fill for "on", an
-// optional slash for "off". Drawn, not a font, so every icon shares one
-// stroke weight.
 import QtQuick
 import QtQuick.Shapes
 import "."

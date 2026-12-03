@@ -1,5 +1,3 @@
-// One flat strip: workspaces and allam left, clock centred, toggles and
-// status right.
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -41,7 +39,6 @@ PanelWindow {
             AllamWidget {}
         }
 
-        // Anchored to the centre, not laid out, so the side clusters cannot push it.
         Clock { anchors.centerIn: parent }
 
         Row {
@@ -49,16 +46,14 @@ PanelWindow {
             height: parent.height
             spacing: Theme.pillGap
 
-            // What you switch: focus aids first.
             DndToggle {}
             IdleLockToggle {}
             ThemeToggle {}
             Rule {}
-            // What you read.
             Memory {}
             Volume {}
             Network {}
-            Battery {} // self-hides when no battery
+            Battery {}
         }
     }
 

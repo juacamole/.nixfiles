@@ -170,7 +170,6 @@ let
     services.logind.settings.Login = {
       HandlePowerKey = "ignore";
       HandlePowerKeyLongPress = "ignore";
-      # F6 (the moon key) arrives as KEY_SLEEP and would suspend.
       HandleSuspendKey = "ignore";
       HandleSuspendKeyLongPress = "ignore";
     };

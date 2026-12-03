@@ -1,7 +1,5 @@
 { lib, pkgs, ... }:
 let
-  # Swaps between the two looks without a rebuild: both are built by every
-  # switch (classic is the system, calm its specialisation). docs/looks.md.
   riceSwap = pkgs.writeShellApplication {
     name = "rice-swap";
     runtimeInputs = with pkgs; [ coreutils procps awww hyprland dconf ];
@@ -47,7 +45,6 @@ let
         status)  current; exit 0 ;;
         *) echo "usage: rice-swap [calm|classic|status]   (no argument: toggle)" >&2; exit 2 ;;
       esac
-      # The reload above restores the configured refresh rates; re-apply saver.
       [ -x "$profile/battery-saver" ] && "$profile/battery-saver" apply >/dev/null 2>&1 || true
       echo "look: $target"
     '';

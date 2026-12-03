@@ -12,7 +12,6 @@ Item {
     readonly property string dateText: Qt.formatDateTime(_now, "dd.MM")
     readonly property string secText: Qt.formatDateTime(_now, "HH:mm:ss")
 
-    // Fixed widths: Fredoka's proportional digits would otherwise resize the pill.
     TextMetrics { id: mDay;  font.family: Theme.font; font.pixelSize: Theme.barFontSize; text: "We 00" }
     TextMetrics { id: mTime; font.family: Theme.font; font.pixelSize: Theme.barFontSize; text: "00:00" }
     TextMetrics { id: mDate; font.family: Theme.font; font.pixelSize: Theme.barFontSize; text: "00.00" }

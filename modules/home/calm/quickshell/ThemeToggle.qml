@@ -1,4 +1,3 @@
-// Half-filled circle: flips light and dark.
 import QtQuick
 import "."
 

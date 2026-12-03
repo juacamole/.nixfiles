@@ -2,9 +2,6 @@
 let
   idleTimeoutMinutes = 10;
 
-  # Idle-lock is the bar's coffee toggle. On: hypridle runs and locks after
-  # the timeout, and the lid suspends. Off: hypridle is stopped and lid-awake
-  # holds a lid-switch inhibitor. The state file persists the choice.
   idleLock = pkgs.writeShellApplication {
     name = "idle-lock";
     runtimeInputs = with pkgs; [ coreutils systemd ];
@@ -53,8 +50,6 @@ in {
     }
   '';
 
-  # hypridle and lid-awake have no Install section on purpose: only
-  # `idle-lock` starts them.
   systemd.user.services.hypridle = {
     Unit = sessionUnit "Hyprland's idle daemon (idle-lock)";
     Service = {

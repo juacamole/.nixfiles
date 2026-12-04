@@ -9,6 +9,7 @@ let
   inputToggles = pkgs.writeShellScriptBin "input-toggles" ''
     dwt=input:touchpad:disable_while_typing
     ctrl=/var/lib/ctrl-click/on
+    paste=misc:middle_click_paste
 
     tp_flag() {
       for d in /sys/class/input/input*; do
@@ -19,11 +20,12 @@ let
     tp_on()   { [ "$(cat "$(tp_flag)")" = 0 ]; }
     dwt_on()  { hyprctl getoption "$dwt" -j | grep -q '"int": 1'; }
     ctrl_on() { [ -e "$ctrl" ]; }
+    paste_on() { hyprctl getoption "$paste" -j | grep -q '"int": 1'; }
     bit()     { if "$@"; then echo 1; else echo 0; fi; }
 
     case "''${1:-}" in
       status)
-        echo "touchpad=$(bit tp_on) dwt=$(bit dwt_on) ctrlclick=$(bit ctrl_on)"
+        echo "touchpad=$(bit tp_on) dwt=$(bit dwt_on) ctrlclick=$(bit ctrl_on) paste=$(bit paste_on)"
         ;;
       touchpad)
         flag=$(tp_flag) || exit 1
@@ -43,7 +45,10 @@ let
       ctrlclick)
         if ctrl_on; then rm "$ctrl"; else touch "$ctrl"; fi
         ;;
-      *) echo "usage: input-toggles {status|touchpad|dwt|ctrlclick}" >&2; exit 2 ;;
+      paste)
+        if paste_on; then hyprctl keyword "$paste" false; else hyprctl keyword "$paste" true; fi >/dev/null
+        ;;
+      *) echo "usage: input-toggles {status|touchpad|dwt|ctrlclick|paste}" >&2; exit 2 ;;
     esac
   '';
 

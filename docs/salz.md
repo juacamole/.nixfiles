@@ -33,9 +33,10 @@
   | Fn+F6       | `XF86Sleep`   | do-not-disturb (calm only)                      |
   | Super+Fn+F6 | `XF86Sleep`   | notification history                            |
 
-  The input panel lists trackpad, disable-while-typing and Ctrl+click = right
-  click with their state; keys 1-3 toggle, Esc or Fn+F3 closes. It and Fn+F4
-  call `input-toggles` (`modules/home/hyprland/binds.nix`). The panel's QML,
+  The input panel lists trackpad, disable-while-typing, Ctrl+click = right
+  click and three-finger-tap paste with their state; keys 1-4 toggle, Esc or
+  Fn+F3 closes. It and Fn+F4 call `input-toggles`
+  (`modules/home/hyprland/binds.nix`). The panel's QML,
   `InputPanel.qml`, exists once per look and the two copies are identical.
 - F6 sends `KEY_SLEEP`, which logind would act on by suspending; logind
   ignores it (`HandleSuspendKey`) and Hyprland binds it instead.
@@ -47,10 +48,11 @@
   The trackpad's ctrl-click clone (`apple-spi-trackpad-(ctrl-click)`) and
   `ctrl-click-right-button` do not count as an external mouse.
 - `input-toggles status` prints one line such as
-  `touchpad=1 dwt=1 ctrlclick=0` (1 = on), which the panel parses. The
+  `touchpad=1 dwt=1 ctrlclick=0 paste=0` (1 = on), which the panel parses. The
   panel calls the script by name, so it is in `home.packages`.
-  Disable-while-typing is set with `hyprctl keyword` and lasts until the next
-  config reload. Fn+F4 has no panel, so it reports with a short notification.
+  Disable-while-typing and the paste toggle are set with `hyprctl keyword` and
+  last until the next config reload. Fn+F4 has no panel, so it reports with a
+  short notification.
 
 - The power button is the Touch ID key next to F12 and easy to hit, so logind
   ignores it. `hardware.nix` runs a small evdev daemon instead: Fn+Power held

@@ -8,11 +8,12 @@ import "."
 Scope {
     id: root
 
-    property var on: ({ touchpad: false, dwt: false, ctrlclick: false })
+    property var on: ({ touchpad: false, dwt: false, ctrlclick: false, paste: false })
     readonly property var rows: [
         { key: "touchpad",  label: "Trackpad",                   note: "Fn+F4" },
         { key: "dwt",       label: "Disable while typing",       note: "" },
-        { key: "ctrlclick", label: "Ctrl+click is right click",  note: "" }
+        { key: "ctrlclick", label: "Ctrl+click is right click",  note: "" },
+        { key: "paste",     label: "Three-finger tap pastes",    note: "" }
     ]
 
     function open(): void   { statusProc.running = true; win.shown = true; keys.forceActiveFocus() }
@@ -62,7 +63,7 @@ Scope {
             focus: true
             Keys.onPressed: event => {
                 if (event.key === Qt.Key_Escape) root.close()
-                else if (event.key >= Qt.Key_1 && event.key <= Qt.Key_3) root.flip(event.key - Qt.Key_1)
+                else if (event.key >= Qt.Key_1 && event.key <= Qt.Key_4) root.flip(event.key - Qt.Key_1)
                 else return
                 event.accepted = true
             }
@@ -171,7 +172,7 @@ Scope {
                 Text {
                     Layout.topMargin: 6
                     Layout.leftMargin: 8
-                    text: "1-3 toggle · Esc close"
+                    text: "1-4 toggle · Esc close"
                     color: Theme.muted
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSizeSm

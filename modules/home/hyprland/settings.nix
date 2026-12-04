@@ -26,6 +26,7 @@ in {
 
     dwindle.preserve_split = true;
     misc.disable_hyprland_logo = true;
+    misc.middle_click_paste = false;
 
   }
 

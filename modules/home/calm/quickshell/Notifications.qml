@@ -26,6 +26,13 @@ Scope {
         root.history = root.history.filter(n => n && n !== notif)
     }
 
+    function clearAll(): void {
+        const all = root.history.slice()
+        root.live = []
+        root.history = []
+        all.forEach(n => { if (n && n.dismiss) n.dismiss() })
+    }
+
     NotificationServer {
         id: server
         actionsSupported: true
@@ -109,13 +116,56 @@ Scope {
             border.color: Theme.line
             border.width: Theme.stroke
 
-            ListView {
-                anchors.fill: parent
+            Item {
+                id: header
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
                 anchors.margins: 14
+                height: 24
+
+                Text {
+                    anchors.left: parent.left
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: root.history.length > 0 ? "notifications · " + root.history.length : "no notifications"
+                    color: Theme.muted
+                    font.family: Theme.font
+                    font.pixelSize: Theme.fontSizeSm
+                    renderType: Text.NativeRendering
+                }
+
+                Text {
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: root.history.length > 0
+                    text: "clear all"
+                    color: clearMouse.containsMouse ? Theme.bright : Theme.text
+                    font.family: Theme.font
+                    font.pixelSize: Theme.fontSizeSm
+                    renderType: Text.NativeRendering
+
+                    MouseArea {
+                        id: clearMouse
+                        anchors.fill: parent
+                        anchors.margins: -6
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.clearAll()
+                    }
+                }
+            }
+
+            ListView {
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: header.bottom
+                anchors.bottom: parent.bottom
+                anchors.margins: 14
+                anchors.topMargin: 10
                 spacing: 8
                 clip: true
                 model: root.history
-                delegate: NotificationCard {}
+                delegate: NotificationCard { width: ListView.view.width }
             }
         }
     }

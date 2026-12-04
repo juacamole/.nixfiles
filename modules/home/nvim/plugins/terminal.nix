@@ -65,6 +65,8 @@ in {
       (map "n" "<leader>gg" "function() Snacks.lazygit() end" "Lazygit")
       (map "n" "<leader>gf" "function() Snacks.lazygit.log_file() end" "Lazygit File History")
       (map "n" "<leader>gl" "function() Snacks.lazygit.log() end" "Lazygit Log")
+      (map "n" "<leader>gd" "function() Snacks.terminal({ 'git', 'diff' }, { cwd = vim.fn.getcwd() }) end" "Git Diff")
+      (map "n" "<leader>gD" "function() Snacks.terminal({ 'git', 'diff', '--staged' }, { cwd = vim.fn.getcwd() }) end" "Git Diff Staged")
 
       (map [ "n" "t" ] "<C-t>" "function() tmux_terminal() end" "Toggle Terminal")
       (map "n" "<leader>tt" "function() tmux_terminal() end" "Toggle Terminal")

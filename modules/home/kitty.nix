@@ -21,6 +21,10 @@ in {
       "ctrl+alt+l" = "neighboring_window right";
     };
 
+    extraConfig = ''
+      mouse_map middle release ungrabbed discard_event
+    '';
+
     settings = lib.mkMerge [
       {
         shell = "zsh";

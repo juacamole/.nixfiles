@@ -57,6 +57,10 @@ modules. When restructuring, compare `drvPath` before and after.
   stays with the shell and nvim's smart-splits. `allow_remote_control =
   "socket-only"` with a per-instance `listen_on` socket lets nvim drive kitty
   (smart-splits, `<leader>tv`/`<leader>th`).
+- kitty ignores a plain middle click (three-finger tap), so it does not paste
+  its own selection. Hyprland's `misc:middle_click_paste` only blocks pastes
+  between apps; kitty pastes its own selection without the compositor.
+  Shift+middle still pastes in apps that grab the mouse.
 - `pass.nix` uses `pinentry-qt`, which opens its own window; the default
   pinentry falls back to curses outside GNOME. tessen is the picker, with
   fuzzel as menu and wtype for autotype.

@@ -48,8 +48,9 @@ boot entry; EFI variables stay untouched), so run `rice-swap calm` after it.
 - The bar draws its icons (`Glyph.qml`) instead of using an icon font:
   filled means on, a slash means off. Do-not-disturb (`Dnd.qml`) holds
   back all but critical notifications and counts them.
-- nvim: zenwritten for the UI with IntelliJ's editor colours (New UI Dark on ink,
-  Light on white) in `calm/nvim.nix`.
+- nvim: zenwritten for the UI with IntelliJ's New UI Dark editor colours on ink, in
+  `calm/nvim.nix`. Light mode uses a more saturated set on white, and also colours
+  types, constructors and calls.
 - `calm/apps.nix`: fuzzel (per-scheme colours), fzf, delta, yazi (ANSI, so
   they follow kitty), lazygit and btop (a separate calm config layered on by
   an alias; your own `config.yml` and `btop.conf` stay untouched), and the

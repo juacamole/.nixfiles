@@ -25,10 +25,11 @@
           warn = "#e0bb65",
         },
         light = {
-          keyword = "#0033b3", string = "#067d17", escape = "#0037a6",
-          number = "#1750eb", fn = "#00627a", field = "#871094",
-          comment = "#8c8c8c", annotation = "#9e880d", tag = "#0033b3",
-          attr = "#174ad4", cursorline = "#fffae3", visual = "#a6d2ff",
+          keyword = "#0036ff", string = "#00a01e", escape = "#ff0080",
+          number = "#ff5000", fn = "#009ad6", field = "#d600d6",
+          type = "#8a00ff", call = "#0080b0", const = "#f08c00",
+          comment = "#8c8c8c", annotation = "#c8a800", tag = "#0036ff",
+          attr = "#009ad6", cursorline = "#fffae3", visual = "#a6d2ff",
           search = "#f2c55c", match = "#93d9d9", linenr = "#aeb3c2",
           linenrCur = "#767a8a", split = "#ebecf0", error = "#db3b4b",
           warn = "#c27d04",
@@ -42,7 +43,9 @@
         local field = { fg = c.field }
         local str = { fg = c.string }
         local num = { fg = c.number }
-        local const = { fg = c.field, italic = true }
+        local const = { fg = c.const or c.field, italic = true }
+        local typ = { fg = c.type }
+        local call = { fg = c.call }
         local plain = {}
         for g, v in pairs({
           Comment = { fg = c.comment, italic = true },
@@ -56,14 +59,14 @@
           ["@keyword.exception"] = keyword, ["@keyword.modifier"] = keyword,
           ["@keyword.operator"] = keyword, ["@keyword.type"] = keyword,
           ["@boolean"] = keyword, ["@constant.builtin"] = keyword,
-          ["@variable.builtin"] = keyword, ["@type.builtin"] = keyword,
+          ["@variable.builtin"] = keyword, ["@type.builtin"] = c.type and typ or keyword,
           String = str, ["@string"] = str, Character = str,
           ["@string.escape"] = { fg = c.escape }, ["@string.special"] = { fg = c.escape },
           Number = num, Float = num, ["@number"] = num, ["@number.float"] = num,
           Function = fn, ["@function"] = fn, ["@function.method"] = fn,
-          ["@function.builtin"] = fn, ["@constructor"] = plain,
-          ["@function.call"] = plain, ["@function.method.call"] = plain,
-          Type = plain, ["@type"] = plain, Identifier = plain, ["@variable"] = plain,
+          ["@function.builtin"] = fn, ["@constructor"] = typ,
+          ["@function.call"] = call, ["@function.method.call"] = call,
+          Type = typ, ["@type"] = typ, Identifier = plain, ["@variable"] = plain,
           ["@variable.parameter"] = plain, ["@module"] = plain,
           ["@property"] = field, ["@variable.member"] = field, ["@field"] = field,
           Constant = const, ["@constant"] = const,

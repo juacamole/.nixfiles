@@ -43,3 +43,7 @@ nixvim, configured in Nix. The look lives in
 - persistence keeps one session per directory and git branch, saved on exit
   and restored when nvim starts without file arguments. Explorer and
   terminal windows close before saving; they would return as empty splits.
+- `<leader>gd` / `<leader>gD` open `git diff` (through delta) in a Snacks
+  float with a single border. The calm look clears float backgrounds, and
+  Snacks skips its dimming backdrop when the background is transparent, so
+  without a border the diff runs into the windows behind it.

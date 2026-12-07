@@ -1,6 +1,6 @@
 { config, lib, ... }:
 {
-  config = lib.mkIf (config.kuan.look == "calm") {
+  config = {
     kuan.theme.files."kitty.conf" = p: ''
       background ${p.base}
       foreground ${p.bright}

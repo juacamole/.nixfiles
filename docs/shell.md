@@ -23,39 +23,34 @@ volume/brightness OSD.
 | File | Role |
 | --- | --- |
 | `shell.qml` | Entry point and IPC handlers. |
-| `Theme.qml` | Colours, sizes, fonts, icon codepoints, animation timings. |
-| `Slab.qml` | The one surface style: flat face, ink outline, hard shadow. |
-| `StatusItem.qml`, `Icon.qml` | Building blocks for the status pill. |
-| `Bar.qml` | Three clusters: workspaces + allam, clock, status pill. |
-| `Workspaces`, `Clock`, `Memory`, `Volume`, `Network`, `Battery`, `IdleLockToggle`, `AllamWidget` | Bar widgets. |
-| `BatterySaver`, `IdleLock`, `Allam` | Singletons that mirror state owned by a script or daemon. |
-| `Launcher`, `Notifications`, `OSD`, `InputPanel` | Overlays. `InputPanel` is identical in both looks. |
+| `Theme.qml` | Colours (dark and light), sizes, fonts, animation timings. |
+| `Slab.qml` | The one surface style: flat face with a 1px line. |
+| `StatusItem.qml`, `Glyph.qml` | Building blocks for the status row; `Glyph` draws the icons. |
+| `Bar.qml` | Three clusters: workspaces + allam, clock, status row. |
+| `Workspaces`, `Clock`, `Memory`, `Volume`, `Network`, `Battery`, `IdleLockToggle`, `DndToggle`, `ThemeToggle`, `AllamWidget` | Bar widgets. |
+| `BatterySaver`, `IdleLock`, `Allam`, `Dnd` | Singletons that mirror state owned by a script, daemon or the bar. |
+| `Launcher`, `Notifications`, `OSD`, `InputPanel` | Overlays. |
 
 A new component must be added to `qmldir`.
 
 ## Look
 
-Flat and opaque: solid surfaces, near-black outlines, hard offset shadows,
-no blur or translucency. Fredoka is the only text face and tabler-icons
-supplies the glyphs. Neither is in nixpkgs, so `default.nix` fetches pinned
-files. The icon codepoints in `Theme.qml` belong to that exact tabler
-version and are invisible in most tools; do not retype those lines.
+Flat, square and quiet: solid surfaces, 1px lines, no shadows, rounding,
+blur or translucency. Inter is the text face, and `Glyph.qml` draws the
+icons, so no icon font is needed. `Theme.qml` mirrors
+`modules/home/calm/palette.nix` and follows the `theme` mode file (dark or
+light); see [look.md](look.md).
 
-The colours come from the wallpaper and are duplicated in
-`modules/home/palette.nix` (`night`) for the lock screen.
+Colour roles in `Theme.qml`: `base` overlay backdrop; `surface` bar, cards,
+panels; `raised` workspace dots, chips, highlight; `track` and `sep` slider
+tracks and separators; `ink` and `line` outlines; `text` labels and icons
+at rest; `bright` values and emphasis; `muted` off/disabled; `accent`
+focus, "on", in progress; `green` running, charging; `red` muted, low
+battery, errors. `pillGap` separates icons inside a group, `widgetGap`
+separates groups.
 
-Colour roles in `Theme.qml`: `base` overlay backdrop; `surface` pills, cards,
-panels; `raised` workspace dots, chips; `track` slider and ring tracks; `sep`
-row separators; `ink` outlines and hard shadows; `text` labels and icons at
-rest; `bright` values and emphasis; `muted` off/disabled; `accent` focus,
-"on", in progress; `green` running, charging; `red` muted, low battery,
-errors. `shadow` is the pill shadow, `cardShadow` the card shadow;
-`pillGap` separates icons inside a pill, `widgetGap` separates pills.
-
-`Slab.qml` draws its shadow outside the item's bounds, so layouts size by
-the face alone. The drawn glyphs (RAM ring, battery) are authored for a 20px
-icon and scaled by `glyphScale = iconSize / 20`. The tabler codepoints are
-for webfont 3.42.0.
+The drawn glyphs are authored for a 20px icon and scaled by
+`glyphScale = iconSize / 20`.
 
 ## Flicker rules for the bar
 
@@ -143,8 +138,8 @@ ssh key passphrases ask through a popup in the active look.
 
 - It is a separate Quickshell config run once per prompt (`qs -p`), not part
   of the bar, so a prompt works even when the bar is down. Its store
-  directory copies `Theme.qml` and `Slab.qml` from the active look's bar, so
-  the popup follows classic and calm without a QML tree of its own.
+  directory copies `Theme.qml` and `Slab.qml` from the bar, so the popup
+  follows light and dark without a QML tree of its own.
 - The script's parent is the program asking (sudo, ssh, ssh-add). Its
   `/proc/$PPID/cmdline` is shown in the popup, so you see exactly which
   command the password approves.

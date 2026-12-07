@@ -2,7 +2,7 @@
 let
   hex = c: lib.removePrefix "#" c;
 in {
-  config = lib.mkIf (config.kuan.look == "calm") {
+  config = {
     kuan.theme.files."fuzzel.ini" = p: ''
       [colors]
       background=${hex p.surface}ff

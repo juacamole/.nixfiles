@@ -1,10 +1,5 @@
-{ config, lib, ... }:
-let
-  p = (import ../palette.nix).inkCream;
-  rgba = hex: "rgba(${lib.removePrefix "#" hex}ff)";
-  classic = config.kuan.look == "classic";
-in {
-  wayland.windowManager.hyprland.settings = lib.mkMerge [ {
+{ ... }: {
+  wayland.windowManager.hyprland.settings = {
     input = {
       kb_layout = "ch";
       kb_variant = "de";
@@ -27,39 +22,5 @@ in {
     dwindle.preserve_split = true;
     misc.disable_hyprland_logo = true;
     misc.middle_click_paste = false;
-
-  }
-
-  (lib.mkIf classic {
-    general = {
-      gaps_in = 4;
-      gaps_out = 8;
-      border_size = 2;
-      "col.active_border" = rgba p.muted;
-      "col.inactive_border" = rgba p.ink;
-    };
-
-    decoration = {
-      rounding = 10;
-      active_opacity = 1.0;
-      inactive_opacity = 1.0;
-      blur = {
-        enabled = true;
-        size = 6;
-        passes = 1;
-      };
-    };
-
-    animations = {
-      enabled = true;
-      bezier = [ "overshot, 0.13, 0.99, 0.29, 1.1" ];
-      animation = [
-        "windowsIn, 1, 2, default, slidefade 100%"
-        "windowsOut, 1, 1, default, popin 80%"
-        "border, 1, 1, default"
-        "workspacesIn, 1, 2, default, slide"
-        "workspacesOut, 1, 2, default, slidefade 80%"
-      ];
-    };
-  }) ];
+  };
 }

@@ -2,7 +2,7 @@
 let
   rgb = hex: "rgb(${lib.removePrefix "#" hex})";
 in {
-  config = lib.mkIf (config.kuan.look == "calm") {
+  config = {
     kuan.theme.files."hyprland.conf" = p: ''
       general:col.active_border = ${rgb p.accent}
       general:col.inactive_border = ${rgb p.line}

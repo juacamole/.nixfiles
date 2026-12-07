@@ -43,13 +43,9 @@ modules. When restructuring, compare `drvPath` before and after.
 
 - `configType = "hyprlang"`: Home Manager's default Hyprland generator is now
   Lua, and this config is written for hyprlang.
-- `setWallpaper` (classic) loops on `awww query` before `awww img`, which does
-  nothing until the daemon's socket is up.
 - The `screenshot` script calls slurp, grim and wl-copy directly. hyprshot
   exits before its background grim has written the file. Shots go to the
   clipboard and `~/Pictures/Screenshots`, which keeps the 5 newest.
-- Blur (classic) runs a single pass: kitty is the only translucent window,
-  and one pass keeps the GPU cost low.
 
 ## Terminal and tools
 

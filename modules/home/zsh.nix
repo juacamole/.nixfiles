@@ -1,7 +1,5 @@
 { config, lib, osConfig, ... }:
 let
-  p = (import ./palette.nix).inkCream;
-
   claudeLocal = lib.concatStringsSep " " [
     "BUN_CONFIG_HTTP_IDLE_TIMEOUT=3600"
     "CLAUDE_CODE_MAX_OUTPUT_TOKENS=16384"
@@ -78,97 +76,5 @@ in {
   programs.delta = {
     enable = true;
     enableGitIntegration = true;
-  };
-
-  programs.starship = lib.mkIf (config.kuan.look == "classic") {
-    enable = true;
-    settings = {
-      format = lib.concatStrings [
-        "[╭─](${p.track})"
-        "$os"
-        "$directory"
-        "$git_branch"
-        "$git_status"
-        "$fill"
-        "$cmd_duration"
-        "$nix_shell"
-        "$nodejs"
-        "$python"
-        "$time"
-        "[─╮](${p.track})"
-        "$line_break"
-        "[╰─](${p.track})"
-        "$character"
-      ];
-      palette = "ink_cream";
-      palettes.ink_cream = {
-        text_col = p.text;
-        muted = p.muted;
-        bright = p.bright;
-        green_ok = p.green;
-        red_err = p.red;
-        ornament_col = p.track;
-      };
-      os = {
-        disabled = false;
-        style = "fg:muted";
-      };
-      directory = {
-        style = "bold fg:bright";
-        truncation_length = 3;
-        truncation_symbol = "…/";
-        truncate_to_repo = true;
-      };
-      git_branch = {
-        format = "[$symbol$branch(:$remote_branch)]($style) ";
-        style = "fg:green_ok";
-        symbol = " ";
-      };
-      git_status = {
-        format = "[$all_status$ahead_behind]($style)";
-        style = "fg:text_col";
-        modified = "!";
-        staged = "+";
-        untracked = "?";
-        conflicted = "~";
-        ahead = "⇡$count";
-        behind = "⇣$count";
-        stashed = "*$count";
-      };
-      fill = {
-        symbol = "·";
-        style = "fg:ornament_col";
-      };
-      character = {
-        success_symbol = "[❯](fg:green_ok)";
-        error_symbol = "[❯](fg:red_err)";
-        vimcmd_symbol = "[❮](fg:text_col)";
-      };
-      cmd_duration = {
-        min_time = 3000;
-        format = "[$duration]($style) ";
-        style = "fg:muted";
-      };
-      nix_shell = {
-        format = "[$symbol$state]($style) ";
-        style = "fg:text_col";
-        symbol = " ";
-      };
-      nodejs = {
-        format = "[$symbol$version]($style) ";
-        style = "fg:bright";
-        detect_files = [ "package.json" ];
-      };
-      python = {
-        format = "[$symbol$virtualenv]($style) ";
-        style = "fg:bright";
-      };
-      time = {
-        disabled = false;
-        format = "[$time]($style)";
-        style = "fg:muted";
-        time_format = "%H:%M:%S";
-      };
-    };
   };
 }

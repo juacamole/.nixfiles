@@ -1,6 +1,6 @@
 { config, lib, pkgs, ... }:
 {
-  config.programs.nixvim = lib.mkIf (config.kuan.look == "calm") {
+  config.programs.nixvim = {
     colorscheme = "zenwritten";
     globals = {
       zenbones_compat = 0;

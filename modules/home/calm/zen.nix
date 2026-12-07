@@ -13,7 +13,7 @@ in {
     '';
   };
 
-  config = lib.mkIf (config.kuan.look == "calm" && profile != null) {
+  config = lib.mkIf (profile != null) {
     home.file."${dir}/chrome/userChrome.css".source = ./zen/userChrome.css;
     home.file."${dir}/chrome/userContent.css".source = ./zen/userContent.css;
 

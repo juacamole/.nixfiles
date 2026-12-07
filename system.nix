@@ -78,10 +78,6 @@ in {
         shell = pkgs.zsh;
       };
 
-      specialisation.calm.configuration = {
-        environment.etc.specialisation.text = "calm";
-        home-manager.users.${username}.kuan.look = "calm";
-      };
       systemd.tmpfiles.rules = [
         "D! ${config.users.users.${username}.home}/temp 0755 ${username} users -"
       ];

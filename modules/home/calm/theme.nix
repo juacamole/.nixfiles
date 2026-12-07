@@ -89,7 +89,7 @@ in {
     };
   };
 
-  config = lib.mkIf (config.kuan.look == "calm") {
+  config = {
     home.packages = with pkgs; [
       theme
       inter

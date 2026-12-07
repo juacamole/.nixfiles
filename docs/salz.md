@@ -28,16 +28,16 @@
 
   | Keys        | Keysym        | Action                                          |
   | ----------- | ------------- | ----------------------------------------------- |
-  | Fn+F3       | `XF86LaunchA` | input panel in the bar (both looks)             |
+  | Fn+F3       | `XF86LaunchA` | input panel in the bar                          |
   | Fn+F4       | `XF86Search`  | trackpad on/off; off also hides the cursor      |
-  | Fn+F6       | `XF86Sleep`   | do-not-disturb (calm only)                      |
+  | Fn+F6       | `XF86Sleep`   | do-not-disturb                                  |
   | Super+Fn+F6 | `XF86Sleep`   | notification history                            |
 
   The input panel lists trackpad, disable-while-typing, Ctrl+click = right
   click and three-finger-tap paste with their state; keys 1-4 toggle, Esc or
   Fn+F3 closes. It and Fn+F4 call `input-toggles`
-  (`modules/home/hyprland/binds.nix`). The panel's QML,
-  `InputPanel.qml`, exists once per look and the two copies are identical.
+  (`modules/home/hyprland/binds.nix`). The panel's QML is
+  `calm/quickshell/InputPanel.qml`.
 - F6 sends `KEY_SLEEP`, which logind would act on by suspending; logind
   ignores it (`HandleSuspendKey`) and Hyprland binds it instead.
   A switch does not restart logind, so a change to its settings takes

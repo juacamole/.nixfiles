@@ -1,6 +1,6 @@
 { config, lib, ... }:
 {
-  config = lib.mkIf (config.kuan.look == "calm") {
+  config = {
     kuan.theme.files."gazelle.toml" = p: ''
       [colors.primary]
       foreground = "${p.bright}"

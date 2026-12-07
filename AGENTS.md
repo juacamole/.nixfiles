@@ -19,9 +19,7 @@ llm/                         local inference (ollama, llama.cpp + patches)
 steam-muvm.nix               Steam through muvm + FEX
 modules/home/                Home Manager modules, one file or folder per program
   default.nix                user entry point
-  palette.nix                the colours, defined once
-  look.nix                   `kuan.look` (classic | calm) and `rice-swap`
-  calm/                      the calm look, a specialisation of the same system
+  calm/                      the look: palette, `theme` (light/dark), bar, app styling
 templates/                   `nix flake init` dev shells (rust, c, cpp, java, python, generic)
 docs/                        the reasoning behind non-obvious settings
 ```
@@ -56,8 +54,8 @@ nix flake update nixpkgs-claude    # bump only claude-code
 - Many values look arbitrary and are measured. Before changing a number in
   `llm/` or a workaround in `steam-muvm.nix`, read the
   matching file in `docs/`.
-- Three files contain icon-font glyphs from the Unicode private-use area that
-  most tools render as nothing: `modules/home/quickshell/config/Theme.qml`,
+- Two files contain icon-font glyphs from the Unicode private-use area that
+  most tools render as nothing:
   `modules/home/fastfetch/config.jsonc` and
   `modules/home/nvim/plugins/ui.nix`. Edit those lines surgically; never
   retype or rewrite the file from what you see.
@@ -77,8 +75,8 @@ nix flake update nixpkgs-claude    # bump only claude-code
 - **Quickshell has no hot reload.** The QML is copied into the store; edit,
   then switch. The shell is a systemd user unit, not a Hyprland `exec-once`,
   and so is hypridle.
-- **Two palettes.** `inkCream` for terminal-side programs, `night` for the
-  shell and lock screen. `night` is duplicated in `Theme.qml`, which cannot
+- **One palette, mirrored.** `calm/palette.nix` holds the dark and light
+  schemes. They are duplicated in `calm/quickshell/Theme.qml`, which cannot
   import Nix; change both.
 - **Machine-specific Hyprland settings** (monitors, `monitors.conf`)
   are set in `hardware.nix`, not in `modules/home/hyprland/`.
@@ -94,5 +92,5 @@ nix flake update nixpkgs-claude    # bump only claude-code
 - [docs/llm.md](docs/llm.md): local inference, with every measurement and rejected idea.
 - [docs/steam-muvm.md](docs/steam-muvm.md): what each Steam workaround fixes.
 - [docs/shell.md](docs/shell.md): Quickshell structure, flicker rules, the state scripts.
-- [docs/looks.md](docs/looks.md): the two looks, `rice-swap`, how the modules split.
+- [docs/look.md](docs/look.md): the calm look, light/dark via `theme`, how the modules split.
 - [docs/nvim.md](docs/nvim.md): nixvim setup, language tooling, terminal and sessions.

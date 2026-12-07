@@ -1,6 +1,6 @@
 { config, lib, ... }:
 {
-  config = lib.mkIf (config.kuan.look == "calm") {
+  config = {
     programs.starship = {
       enable = true;
       settings = {

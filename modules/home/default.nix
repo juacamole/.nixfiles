@@ -17,9 +17,7 @@ in {
     ./hypridle.nix
     ./quickshell
     ./battery.nix
-    ./theme.nix
     ./cursor.nix
-    ./look.nix
     ./calm
   ];
 

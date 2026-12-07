@@ -76,9 +76,16 @@
   the physical click still counted as held and swallowed mouse clicks. A udev
   rule in `hardware.nix` gives the user write access to the flag.
 - **Ctrl+click = right click** (`ctrlClick` in `hardware.nix`), like macOS, off by
-  default. Only a physical click of the built-in trackpad is affected. Taps
-  are synthesised by libinput and produce no button event to catch, and
-  external mice are untouched.
+  default. Only the built-in trackpad is affected; external mice are
+  untouched.
+  - A Ctrl+tap is a right click too. libinput synthesises taps from the
+    clone, so there is no button event to swap: the daemon detects the tap
+    itself. While Ctrl is held, a one-finger touch is held back from the
+    clone. Lifted within 180 ms (libinput's tap timeout), it becomes a right
+    click and the clone never sees it. Moving more than 1.5 mm or adding a
+    finger replays the held frames, so Ctrl+drag and Ctrl+two-finger zoom
+    still work, at the cost of a tiny delay before a Ctrl+drag starts. A
+    longer stationary touch is dropped, so it cannot turn into a late tap.
   - To swallow the left click the daemon has to grab the trackpad, so it
     replays everything through a uinput clone. The clone keeps the bus type
     and vendor/product IDs, so libinput still applies its Apple touchpad

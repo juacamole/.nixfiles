@@ -112,26 +112,90 @@ let
     )
 
 
+    TAP_SECONDS = 0.18
+    TAP_MM = 1.5
+    MORE_FINGERS = {
+        ecodes.BTN_TOOL_DOUBLETAP,
+        ecodes.BTN_TOOL_TRIPLETAP,
+        ecodes.BTN_TOOL_QUADTAP,
+        ecodes.BTN_TOOL_QUINTTAP,
+    }
+
+    xinfo = pad.absinfo(ecodes.ABS_X)
+    if xinfo.resolution:
+        slop = TAP_MM * xinfo.resolution
+    else:
+        slop = (xinfo.max - xinfo.min) / 100
+
+
     def right(value):
         rbutton.write(ecodes.EV_KEY, ecodes.BTN_RIGHT, value)
         rbutton.syn()
 
 
+    def armed():
+        return (CTRL & set(keyboard.active_keys())
+                and os.path.exists(ON_FLAG))
+
+
+    def has(events, etype, codes, value):
+        return any(e.type == etype and e.code in codes and e.value == value
+                   for e in events)
+
+
+    def write(events):
+        for e in events:
+            clone.write_event(e)
+
+
     pad.grab()
     remapped = False
+    frame = []
+    held = None
     try:
         for ev in pad.read_loop():
             if ev.type == ecodes.EV_KEY and ev.code == ecodes.BTN_LEFT:
-                if (ev.value == 1 and CTRL & set(keyboard.active_keys())
-                        and os.path.exists(ON_FLAG)):
+                if ev.value == 1 and armed():
                     remapped = True
+                    clicked = True
                     right(1)
                     continue
                 if ev.value == 0 and remapped:
                     remapped = False
                     right(0)
                     continue
-            clone.write_event(ev)
+            frame.append(ev)
+            if ev.type != ecodes.EV_SYN or ev.code != ecodes.SYN_REPORT:
+                continue
+            events, frame = frame, []
+            if held is None:
+                if (has(events, ecodes.EV_KEY, {ecodes.BTN_TOUCH}, 1)
+                        and not has(events, ecodes.EV_KEY, MORE_FINGERS, 1)
+                        and armed()):
+                    held = []
+                    start = ev.timestamp()
+                    origin = {}
+                    moved = False
+                    clicked = False
+                else:
+                    write(events)
+                    continue
+            held.append(events)
+            for e in events:
+                if e.type == ecodes.EV_ABS and e.code in (ecodes.ABS_X,
+                                                          ecodes.ABS_Y):
+                    origin.setdefault(e.code, e.value)
+                    if abs(e.value - origin[e.code]) > slop:
+                        moved = True
+            if has(events, ecodes.EV_KEY, {ecodes.BTN_TOUCH}, 0):
+                if not clicked and ev.timestamp() - start < TAP_SECONDS:
+                    right(1)
+                    right(0)
+                held = None
+            elif moved or has(events, ecodes.EV_KEY, MORE_FINGERS, 1):
+                for f in held:
+                    write(f)
+                held = None
     finally:
         if remapped:
             right(0)

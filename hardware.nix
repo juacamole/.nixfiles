@@ -193,6 +193,19 @@ let
     '';
   };
 
+  kbdBacklight = {
+    systemd.services.kbd-backlight-default = {
+      description = "Keyboard backlight at 1% on boot";
+      wantedBy = [ "multi-user.target" ];
+      after = [ "systemd-backlight@leds:kbd_backlight.service" ];
+      serviceConfig.Type = "oneshot";
+      script = ''
+        f=/sys/class/leds/kbd_backlight/brightness
+        [ -e "$f" ] && echo 3 > "$f"
+      '';
+    };
+  };
+
   ctrlClickRemap = {
     hardware.uinput.enable = true;
 
@@ -217,6 +230,7 @@ in {
     asahiNvram
     fnPowerKey
     chargeLimit
+    kbdBacklight
     ctrlClickRemap
     ./steam-muvm.nix
     ./llm

@@ -35,7 +35,14 @@
 
   The input panel lists trackpad, disable-while-typing, Ctrl+click = right
   click and three-finger-tap paste with their state; keys 1-4 toggle, Esc or
-  Fn+F3 closes. It and Fn+F4 call `input-toggles`
+  Fn+F3 closes. Below the toggles is a keyboard backlight slider (drag, or
+  Left/Right in 10% steps). It runs `brightnessctl -d kbd_backlight`, which
+  writes the LED through logind and so needs no root. While one write is
+  still running, only the newest value is kept, so dragging does not queue up
+  processes. Every boot starts the backlight at 1% (`kbdBacklight` in
+  `hardware.nix`): `systemd-backlight` would otherwise restore the level saved
+  at shutdown, so the service runs after it and writes 3 of 255, which
+  `brightnessctl` reports as 1%. The toggles and Fn+F4 call `input-toggles`
   (`modules/home/hyprland/binds.nix`). The panel's QML is
   `calm/quickshell/InputPanel.qml`.
 - F6 sends `KEY_SLEEP`, which logind would act on by suspending; logind

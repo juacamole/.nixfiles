@@ -14,6 +14,9 @@ let
     services.gvfs.enable = true;
     services.upower.enable = true;
     services.tailscale.enable = true;
+    environment.systemPackages = [ pkgs.jocalsend ];
+    networking.firewall.allowedTCPPorts = [ 53317 ];
+    networking.firewall.allowedUDPPorts = [ 53317 ];
 
     fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
   };

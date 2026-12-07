@@ -1,0 +1,11 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -118,7 +118,7 @@
+     ) -> crate::error::Result<(Self, UnboundedReceiver<JocalEvent>)> {
+         let (tx, rx) = mpsc::unbounded_channel();
+         let addr = SocketAddrV4::new(config.local_ip_addr, DEFAULT_PORT);
+-        let socket = UdpSocket::bind(addr).await?;
++        let socket = UdpSocket::bind(SocketAddrV4::new(Ipv4Addr::UNSPECIFIED, DEFAULT_PORT)).await?;
+         socket.set_multicast_loop_v4(false)?;
+         socket.set_multicast_ttl_v4(1)?; // local subnet only
+         socket.join_multicast_v4(MULTICAST_IP, *addr.ip())?;

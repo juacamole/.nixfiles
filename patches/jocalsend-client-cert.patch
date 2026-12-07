@@ -1,0 +1,29 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -30,7 +30,7 @@
+ ratatui = "0.29"
+ ratatui-explorer = "0.2"
+ rcgen = "0.14"
+-reqwest = { version = "0.12", features = ["json"] }
++reqwest = { version = "0.12", features = ["json", "native-tls"] }
+ rustix = { version = "1", default-features = false, features = ["system"] }
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -123,9 +123,15 @@
+         socket.set_multicast_ttl_v4(1)?; // local subnet only
+         socket.join_multicast_v4(MULTICAST_IP, *addr.ip())?;
+ 
++        let (key_path, cert_path) = config.ssl();
++        let identity = reqwest::Identity::from_pkcs8_pem(
++            &std::fs::read(cert_path)?,
++            &std::fs::read(key_path)?,
++        )?;
+         let client = reqwest::ClientBuilder::new()
+             // localsend certs are self-signed
+             .danger_accept_invalid_certs(true)
++            .identity(identity)
+             .build()?;
+ 
+         Ok((

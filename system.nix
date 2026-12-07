@@ -15,7 +15,16 @@ let
     services.upower.enable = true;
     services.tailscale.enable = true;
     programs.ssh.enableAskPassword = false;
-    environment.systemPackages = [ pkgs.jocalsend ];
+    environment.systemPackages = [
+      (pkgs.jocalsend.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [
+          ./patches/jocalsend-multicast-bind.patch
+          ./patches/jocalsend-client-cert.patch
+          ./patches/jocalsend-cert-fingerprint.patch
+          ./patches/jocalsend-register-response.patch
+        ];
+      }))
+    ];
     networking.firewall.allowedTCPPorts = [ 53317 ];
     networking.firewall.allowedUDPPorts = [ 53317 ];
 

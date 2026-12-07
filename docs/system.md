@@ -65,3 +65,34 @@ modules. When restructuring, compare `drvPath` before and after.
 - fastfetch colours use kitty's ANSI slots (yellow, and 90 for gray) and
   Maple Mono NF glyphs. The right border is an absolute column (logo width +
   key width + widest value): adjust it when any of those change.
+
+## LocalSend (`jocalsend`)
+
+File exchange with the phone uses jocalsend, a terminal LocalSend client.
+The GUI app was dropped: both bind port 53317, and neither runs a daemon,
+so only one can be open at a time. `system.nix` opens 53317 (TCP and UDP).
+Received files land in `~/jocalsend-downloads`; an incoming transfer waits
+on the Receive screen (`r`) until it is accepted (`a`).
+
+jocalsend 1.618033988 needs four patches (`patches/jocalsend-*.patch`) to
+work with LocalSend 2.2 on iOS:
+
+- `multicast-bind`: the discovery socket was bound to the Wi-Fi address.
+  On Linux such a socket never receives multicast, so jocalsend never heard
+  the phone's announcements. It now binds `0.0.0.0`.
+- `client-cert`: LocalSend 2.2 requires a client certificate (mutual TLS;
+  the phone answers `tlsv13 alert certificate required`). Requests now
+  present jocalsend's own certificate, which needs reqwest's `native-tls`
+  feature named explicitly; every crate it pulls in is already in
+  `Cargo.lock`.
+- `cert-fingerprint`: the fingerprint was `sha256` of the key PEM text, and
+  the value saved in `~/.config/jocalsend.toml` overrode it. LocalSend
+  checks it against `sha256` of the certificate DER and aborts the TLS
+  handshake on a mismatch. It is now computed from the certificate on every
+  start, and the saved value is ignored.
+- `register-response`: `/register` echoed the caller's device back instead
+  of jocalsend's own, so the phone saw its own fingerprint and never listed
+  the laptop.
+
+Diagnosed with `tcpdump -ni wlan0 port 53317` and `curl -k --cert/--key`
+against the phone's `/api/localsend/v2/info`.

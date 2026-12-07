@@ -1,0 +1,11 @@
+--- a/src/discovery.rs
++++ b/src/discovery.rs
+@@ -111,7 +111,7 @@
+         .write()
+         .await
+         .insert(device.fingerprint.clone(), (addr, device.clone()));
+-    Json(device).into_response()
++    Json(service.config.device.clone()).into_response()
+ }
+ 
+ //-************************************************************************

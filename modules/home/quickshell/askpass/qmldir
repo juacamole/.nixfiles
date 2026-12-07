@@ -1,0 +1,3 @@
+module kuan
+singleton Theme 1.0 Theme.qml
+Slab 1.0 Slab.qml

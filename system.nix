@@ -14,6 +14,7 @@ let
     services.gvfs.enable = true;
     services.upower.enable = true;
     services.tailscale.enable = true;
+    programs.ssh.enableAskPassword = false;
     environment.systemPackages = [ pkgs.jocalsend ];
     networking.firewall.allowedTCPPorts = [ 53317 ];
     networking.firewall.allowedUDPPorts = [ 53317 ];

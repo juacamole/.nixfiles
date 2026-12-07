@@ -135,3 +135,31 @@ A timer checks the battery every minute and warns at 20, 10 and 5 percent.
   override only when the error mentions `force`.
 - `OSD.qml` parses `brightnessctl -m`, which prints
   `device,class,current,percent%,max`.
+
+## askpass (`quickshell/askpass/`)
+
+`kuan-askpass` is both `SUDO_ASKPASS` and `SSH_ASKPASS`, so `sudo -A` and
+ssh key passphrases ask through a popup in the active look.
+
+- It is a separate Quickshell config run once per prompt (`qs -p`), not part
+  of the bar, so a prompt works even when the bar is down. Its store
+  directory copies `Theme.qml` and `Slab.qml` from the active look's bar, so
+  the popup follows classic and calm without a QML tree of its own.
+- The script's parent is the program asking (sudo, ssh, ssh-add). Its
+  `/proc/$PPID/cmdline` is shown in the popup, so you see exactly which
+  command the password approves.
+- The reply goes to a file in a fresh `0700` directory under
+  `$XDG_RUNTIME_DIR/kuan-askpass/`, which the script prints and deletes.
+  Quickshell's own stdout carries log lines, so it cannot carry the reply.
+- sudo calls askpass again from the same process after a wrong password.
+  The script remembers the last parent PID and shows "Wrong password" when
+  it repeats.
+- It is a normal `FloatingWindow` titled `kuan-askpass`, not a layer-shell
+  overlay, so it stays on the workspace it opened on instead of following
+  you. `hyprland/rules.nix` floats and centres it and drops Hyprland's
+  border, rounding, shadow and blur, since `Slab` draws its own.
+- Esc, or closing the popup, exits non-zero, and sudo or ssh fails cleanly.
+- `programs.ssh.enableAskPassword = false` in `system.nix` drops the X11
+  askpass NixOS would otherwise put in `SSH_ASKPASS`.
+- Agents run `sudo -k -A …`: `-k` skips the cached timestamp, so every
+  command gets its own popup.

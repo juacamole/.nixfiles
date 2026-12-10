@@ -23,11 +23,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794619467,
-        "narHash": "sha256-6y7GZNodZvAsNE6nVmgYCKgUGQm4bx8aT2Dq8Y5qyXE=",
+        "lastModified": 1796912369,
+        "narHash": "sha256-5WoVhiusahPhVh4yei8n41+wSKhBFKgLr0kXzzT+zu4=",
         "owner": "juacamole",
         "repo": "allam",
-        "rev": "c44523c99e354b33073f65199053f733263ecc77",
+        "rev": "fb5f552affc56a321fe7246bcc5afe54cb28aa02",
         "type": "github"
       },
       "original": {

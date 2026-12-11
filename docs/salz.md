@@ -7,6 +7,9 @@
   It has no `inputs.nixpkgs.follows`: upstream pins the nixpkgs its prebuilt
   kernel cache was built from, and overriding it means compiling the kernel
   locally for hours.
+- `hardware.asahi.avd.enable = false`: the video-decoder firmware module
+  (added upstream late 2026) expects `avd-fw` from nixpkgs, which the
+  held-back `nixpkgs` does not have yet. Re-enable it when `nixpkgs` moves.
 - Wi-Fi and Bluetooth calibration firmware is per-machine data that the Asahi
   installer left in `/boot/vendorfw`. It is read at build time and never
   committed (the repo is public), so every build needs `--impure`.

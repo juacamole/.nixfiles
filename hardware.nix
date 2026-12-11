@@ -308,6 +308,7 @@ in {
     enable = true;
     extractPeripheralFirmware = true;
     peripheralFirmwareDirectory = /boot/vendorfw;
+    avd.enable = false;
   };
 
   services.udev.extraRules = ''

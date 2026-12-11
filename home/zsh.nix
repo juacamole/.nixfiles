@@ -8,7 +8,6 @@
     shellAliases = {
       nix-switch = "nh os switch ${config.home.homeDirectory}/.nixfiles --impure -H ${osConfig.networking.hostName}";
       nix-init = "printf 'use flake' > .envrc && direnv allow";
-      gemini = "npx https://github.com/google-gemini/gemini-cli";
       e = "nvim";
       vim = "nvim";
       vi = "nvim";
@@ -18,19 +17,9 @@
       impostor = "find . -maxdepth 3 -not -type l";
       logout = "hyprctl dispatch exit";
       kys = "shutdown now";
-      retard = "reboot";
-      ":3" = "echo 'kys'";
-    };
-
-    sessionVariables = {
-      ANDROID_HOME = "/opt/android/sdk";
-      ANDROID_SDK_ROOT = "/opt/android/sdk";
-      CAPACITOR_ANDROID_STUDIO_PATH = "/opt/android-studio/bin/studio.sh";
     };
 
     initContent = ''
-      export PATH=$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools
-
       template() {
         if [ -z "$1" ]; then
           echo "usage: template <rust|c|cpp|java|python|generic> [dir]"; return 1

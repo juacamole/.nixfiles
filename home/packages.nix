@@ -1,4 +1,4 @@
-{ pkgs, lib, inputs, ... }: {
+{ pkgs, inputs, ... }: {
   home.packages = with pkgs; [
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     firefox
@@ -17,7 +17,6 @@
     nwg-look
     nwg-displays
     impala
-    iwd
 
     xf86_input_wacom
     libwacom
@@ -36,16 +35,12 @@
     watchexec
     nix-output-monitor
 
-    git
     git-lfs
     lazygit
     jujutsu
     jjui
-    docker
     mosquitto
     lazysql
-    opencode
-    crush
     nodejs
     rustup
     openjdk
@@ -53,13 +48,11 @@
     gradle
     godot
 
-    (lib.hiPrio gcc)
-    clang_18
+    gcc
     clang-tools
     cmake
     ninja
     gnumake
-    gdb
     lldb
   ];
 }

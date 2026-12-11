@@ -16,7 +16,7 @@ A second look (classic) and the `calm/` folder are in git history.
 - `theme.nix`: the `theme` command (`dark|light|toggle|status`). It
   renders one file set per scheme into the Nix store and points
   `$XDG_STATE_HOME/kuan-theme/current` at one. kitty (SIGUSR1), nvim (over
-  its socket), Hyprland (`hyprctl keyword`), the bar (watches `mode`),
+  its socket), Hyprland (`hyprctl eval`), the bar (watches `mode`),
   gazelle, hyprlock and GTK (dconf) follow it live. Qt stays dark.
 - nvim: zenwritten for the UI with IntelliJ's New UI Dark editor colours on ink, in
   `nvim/theme.nix`. Light mode uses a more saturated set on white, and also colours
@@ -42,7 +42,7 @@ A second look (classic) and the `calm/` folder are in git history.
   cursor` terminal selection and caret; `red green yellow blue magenta cyan`
   status and terminal ANSI. The light scheme swaps `ansiBlack`/`ansiWhite`
   (and the bright pair) so "white on black" output stays legible.
-- `theme` replays the active `hyprland.conf` as `hyprctl keyword` calls
+- `theme` replays the active `hyprland.lua` through `hyprctl eval`
   rather than `hyprctl reload`, which would undo battery-saver's 60 Hz modes.
 - `home.activation.kuanTheme` runs `theme link` between `linkGeneration` and
   `onFilesChange`, so a program reloaded by an onChange hook finds the new

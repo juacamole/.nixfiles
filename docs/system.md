@@ -13,7 +13,7 @@ The hardware notes are in [salz.md](salz.md).
 - `programs.bandwhich` installs a capability wrapper, because bandwhich needs
   raw sockets.
 - The `claude-code` overlay takes that one package from `nixpkgs-claude`, so it
-  can be updated without moving the held-back `nixpkgs`.
+  can be updated without moving `nixpkgs`.
 
 ## Desktop
 
@@ -45,8 +45,14 @@ definitions. When restructuring, compare `drvPath` before and after.
 
 ## Hyprland (`home/hyprland/`)
 
-- `configType = "hyprlang"`: Home Manager's default Hyprland generator is now
-  Lua, and this config is written for hyprlang.
+- `configType = "lua"`: Hyprland 0.57 reads only `hyprland.lua`. Home Manager
+  renders `settings` as `hl.<name>(...)` calls: `config` holds the options,
+  `bind`, `window_rule`, `monitor` and friends are lists of calls, and
+  dispatchers are `lib.generators.mkLuaInline` strings such as
+  `hl.dsp.window.close()`. At runtime, `hyprctl keyword` is gone: scripts use
+  `hyprctl eval 'hl.config({ ... })'`, and `hyprctl dispatch` takes a Lua
+  dispatcher expression. Check a generated config with
+  `Hyprland --verify-config -c <file>`; it rejects unknown keys and fields.
 - The `screenshot` script calls slurp, grim and wl-copy directly. hyprshot
   exits before its background grim has written the file. Shots go to the
   clipboard and `~/Pictures/Screenshots`, which keeps the 5 newest.

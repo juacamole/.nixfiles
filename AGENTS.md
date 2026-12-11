@@ -66,9 +66,9 @@ nix flake update nixpkgs-claude    # bump only claude-code
 
 ## Things that bite
 
-- **Inputs.** `nixpkgs` is deliberately held back (a newer Hyprland release
-  breaks this config), so do not run a blanket
-  `nix flake update`. `nixpkgs-claude` exists only to supply a current
+- **Inputs.** Update one input at a time and build before committing; do
+  not run a blanket `nix flake update`. `home-manager` and `nixvim` follow
+  `nixpkgs` and must move together with it. `nixpkgs-claude` exists only to supply a current
   `claude-code` (overlay in `system.nix`). `apple-silicon`
   must not follow `nixpkgs`: its own pin matches the prebuilt Asahi kernel,
   and overriding it means compiling the kernel for hours.

@@ -49,7 +49,7 @@ let
         fi
         dconf write /org/gnome/desktop/interface/accent-color "'$(cat "$dir/gtk-accent")'" || true
         if [ -n "''${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
-          hyprctl --batch "$(sed -n 's/^\([^ ]*\) = \(.*\)$/keyword \1 \2;/p' "$dir/hyprland.conf")" >/dev/null || true
+          hyprctl eval "$(cat "$dir/hyprland.lua")" >/dev/null || true
           awww clear "$(cat "$dir/wallpaper")" >/dev/null 2>&1 || true
         fi
       }

@@ -36,8 +36,8 @@ nix flake update <input>
 nix flake update nixpkgs-claude    # only bumps claude-code
 ```
 
-Update inputs one at a time. `nixpkgs` is held back on purpose, and
-`apple-silicon` is pinned to match its prebuilt kernel.
+Update inputs one at a time. `home-manager` and `nixvim` move together with
+`nixpkgs`.
 
 ## Dev-shell templates
 

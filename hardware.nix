@@ -308,7 +308,6 @@ in {
     enable = true;
     extractPeripheralFirmware = true;
     peripheralFirmwareDirectory = /boot/vendorfw;
-    avd.enable = false;
   };
 
   services.udev.extraRules = ''
@@ -332,10 +331,20 @@ in {
 
     wayland.windowManager.hyprland.settings = {
       monitor = [
-        "eDP-1, preferred, 0x0, 2"
-        ", preferred, auto, 1"
+        {
+          output = "eDP-1";
+          mode = "preferred";
+          position = "0x0";
+          scale = 2;
+        }
+        {
+          output = "";
+          mode = "preferred";
+          position = "auto";
+          scale = 1;
+        }
       ];
-      xwayland.force_zero_scaling = false;
+      config.xwayland.force_zero_scaling = false;
     };
   };
 

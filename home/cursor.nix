@@ -12,9 +12,9 @@ in {
   };
 
   wayland.windowManager.hyprland.settings.env = [
-    "XCURSOR_THEME,${name}"
-    "XCURSOR_SIZE,${toString size}"
-    "HYPRCURSOR_THEME,${name}"
-    "HYPRCURSOR_SIZE,${toString size}"
+    { _args = [ "XCURSOR_THEME" name ]; }
+    { _args = [ "XCURSOR_SIZE" (toString size) ]; }
+    { _args = [ "HYPRCURSOR_THEME" name ]; }
+    { _args = [ "HYPRCURSOR_SIZE" (toString size) ]; }
   ];
 }

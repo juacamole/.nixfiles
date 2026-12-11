@@ -15,7 +15,7 @@
       ll = "ls -la";
       crun = "cargo run";
       impostor = "find . -maxdepth 3 -not -type l";
-      logout = "hyprctl dispatch exit";
+      logout = "hyprctl dispatch 'hl.dsp.exit()'";
       kys = "shutdown now";
     };
 

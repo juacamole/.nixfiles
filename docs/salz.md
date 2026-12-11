@@ -7,9 +7,6 @@
   It has no `inputs.nixpkgs.follows`: upstream pins the nixpkgs its prebuilt
   kernel cache was built from, and overriding it means compiling the kernel
   locally for hours.
-- `hardware.asahi.avd.enable = false`: the video-decoder firmware module
-  (added upstream late 2026) expects `avd-fw` from nixpkgs, which the
-  held-back `nixpkgs` does not have yet. Re-enable it when `nixpkgs` moves.
 - Wi-Fi and Bluetooth calibration firmware is per-machine data that the Asahi
   installer left in `/boot/vendorfw`. It is read at build time and never
   committed (the repo is public), so every build needs `--impure`.
@@ -60,7 +57,7 @@
 - `input-toggles status` prints one line such as
   `touchpad=1 dwt=1 ctrlclick=0 paste=0` (1 = on), which the panel parses. The
   panel calls the script by name, so it is in `home.packages`.
-  Disable-while-typing and the paste toggle are set with `hyprctl keyword` and
+  Disable-while-typing and the paste toggle are set with `hyprctl eval` and
   last until the next config reload. Fn+F4 has no panel, so it reports with a
   short notification.
 

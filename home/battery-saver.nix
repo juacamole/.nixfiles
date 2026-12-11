@@ -13,9 +13,9 @@ let
           return 0
         fi
         hyprctl monitors -j \
-          | jq -r '.[] | "\(.name),\(.width)x\(.height)@60,\(.x)x\(.y),\(.scale)"' \
+          | jq -r '.[] | "hl.monitor({ output = \"\(.name)\", mode = \"\(.width)x\(.height)@60\", position = \"\(.x)x\(.y)\", scale = \(.scale) })"' \
           | while IFS= read -r spec; do
-              hyprctl keyword monitor "$spec" >/dev/null || true
+              hyprctl eval "$spec" >/dev/null || true
             done
       }
 

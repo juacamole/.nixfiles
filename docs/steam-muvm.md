@@ -76,5 +76,5 @@ not bring the shim back without fresh, reproduced evidence.
 ## Window rules
 
 Steam recreates its main window whenever the web helper crashes, and the new
-window would land on the focused workspace. `modules/home/hyprland/rules.nix`
+window would land on the focused workspace. `home/hyprland/rules.nix`
 pins it to workspace 9.

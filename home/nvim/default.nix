@@ -12,6 +12,7 @@
     ./plugins/terminal.nix
     ./plugins/telescope.nix
     ./plugins/session.nix
+    ./theme.nix
   ];
 
   programs.nixvim = {

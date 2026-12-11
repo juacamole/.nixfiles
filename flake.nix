@@ -41,7 +41,7 @@
               useUserPackages = true;
               backupFileExtension = "backup";
               extraSpecialArgs = { inherit inputs username; };
-              users.${username}.imports = [ ./modules/home ];
+              users.${username}.imports = [ ./home ];
             };
           }
         ];

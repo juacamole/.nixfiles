@@ -322,9 +322,9 @@ in {
 
   home-manager.users.${username} = {
     imports = [
-      ./modules/home/pi
-      ./modules/home/battery-saver.nix
-      ./modules/home/orbitty
+      ./home/pi
+      ./home/battery-saver.nix
+      ./home/orbitty
     ];
 
     services.battery-warn.device = "macsmc-battery";

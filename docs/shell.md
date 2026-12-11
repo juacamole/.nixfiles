@@ -1,4 +1,4 @@
-# The desktop shell (`modules/home/quickshell/`)
+# The desktop shell (`home/quickshell/`)
 
 A Quickshell configuration named `kuan`: bar, launcher, notifications and
 volume/brightness OSD.
@@ -38,7 +38,7 @@ A new component must be added to `qmldir`.
 Flat, square and quiet: solid surfaces, 1px lines, no shadows, rounding,
 blur or translucency. Inter is the text face, and `Glyph.qml` draws the
 icons, so no icon font is needed. `Theme.qml` mirrors
-`modules/home/calm/palette.nix` and follows the `theme` mode file (dark or
+`home/palette.nix` and follows the `theme` mode file (dark or
 light); see [look.md](look.md).
 
 Colour roles in `Theme.qml`: `base` overlay backdrop; `surface` bar, cards,
@@ -95,7 +95,7 @@ login. The QML singleton only calls the script and re-reads `status`, with a
   mode strings, since Hyprland's `preferred` accepts no refresh override.
   Turning it off runs `hyprctl reload`, which restores the configured modes.
   Widgets also poll more slowly while it is on.
-- **idle-lock** (`modules/home/hypridle.nix`) is the coffee cup in the bar.
+- **idle-lock** (`home/hypridle.nix`) is the coffee cup in the bar.
   On: hypridle runs and locks after 10 minutes, and closing the lid
   suspends. Off (the default): hypridle is stopped and the `lid-awake` unit
   holds a lid-switch inhibitor, so closing the lid does nothing. hypridle
@@ -104,7 +104,7 @@ login. The QML singleton only calls the script and re-reads `status`, with a
   only the `idle-lock` script starts and stops them, and enabling either at
   login would bypass the toggle.
 
-## battery-warn (`modules/home/battery.nix`)
+## battery-warn (`home/battery.nix`)
 
 A timer checks the battery every minute and warns at 20, 10 and 5 percent.
 

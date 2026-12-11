@@ -43,8 +43,8 @@
   `hardware.nix`): `systemd-backlight` would otherwise restore the level saved
   at shutdown, so the service runs after it and writes 3 of 255, which
   `brightnessctl` reports as 1%. The toggles and Fn+F4 call `input-toggles`
-  (`modules/home/hyprland/binds.nix`). The panel's QML is
-  `calm/quickshell/InputPanel.qml`.
+  (`home/hyprland/binds.nix`). The panel's QML is
+  `quickshell/InputPanel.qml`.
 - F6 sends `KEY_SLEEP`, which logind would act on by suspending; logind
   ignores it (`HandleSuspendKey`) and Hyprland binds it instead.
   A switch does not restart logind, so a change to its settings takes

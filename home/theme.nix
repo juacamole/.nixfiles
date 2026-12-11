@@ -70,7 +70,17 @@ let
       esac
     '';
   };
+
+  packages = {
+    home.packages = with pkgs; [
+      theme
+      inter
+      maple-mono.NF
+    ];
+  };
 in {
+  imports = [ packages ];
+
   options.kuan.theme = {
     stateDir = lib.mkOption {
       type = lib.types.str;
@@ -90,12 +100,6 @@ in {
   };
 
   config = {
-    home.packages = with pkgs; [
-      theme
-      inter
-      maple-mono.NF
-    ];
-
     kuan.theme.files.wallpaper = p: lib.removePrefix "#" p.base;
     kuan.theme.files.gtk-accent = p: p.gtkAccent;
 

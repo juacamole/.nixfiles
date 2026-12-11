@@ -9,13 +9,13 @@ in {
     example = "abcd1234.Default Profile";
     description = ''
       Zen's profile directory under ~/.config/zen (`Path=` in profiles.ini).
-      The calm look puts its userChrome.css, userContent.css and user.js there.
+      userChrome.css, userContent.css and user.js go there.
     '';
   };
 
   config = lib.mkIf (profile != null) {
-    home.file."${dir}/chrome/userChrome.css".source = ./zen/userChrome.css;
-    home.file."${dir}/chrome/userContent.css".source = ./zen/userContent.css;
+    home.file."${dir}/chrome/userChrome.css".source = ./userChrome.css;
+    home.file."${dir}/chrome/userContent.css".source = ./userContent.css;
 
     home.file."${dir}/user.js".text = ''
       user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);

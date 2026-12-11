@@ -35,11 +35,15 @@ List options (packages, udev rules, tmpfiles) merge in reverse breadth-first
 order of the import tree, so a module's depth decides where its entries land.
 `hardware.nix` and `system.nix` keep the depths of the old `hosts/` layout:
 small modules are `let`-bound and listed in `imports`, and Home Manager gets
-`users.kuan.imports = [ ./modules/home ]`. `pi`, `battery-saver` and
+`users.kuan.imports = [ ./home ]`. `pi`, `battery-saver` and
 `orbitty` are imported from `hardware.nix`, one level above the other home
-modules. When restructuring, compare `drvPath` before and after.
+modules. When `calm/` was dissolved, two pieces kept their old position:
+`theme.nix` puts its packages in a `let`-bound module, and the
+`XF86Sleep` do-not-disturb bind is the first entry in `hyprland/binds.nix`.
+kitty's `extraConfig` keeps the blank line between its two former
+definitions. When restructuring, compare `drvPath` before and after.
 
-## Hyprland (`modules/home/hyprland/`)
+## Hyprland (`home/hyprland/`)
 
 - `configType = "hyprlang"`: Home Manager's default Hyprland generator is now
   Lua, and this config is written for hyprlang.

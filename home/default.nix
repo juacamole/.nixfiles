@@ -18,7 +18,11 @@ in {
     ./quickshell
     ./battery.nix
     ./cursor.nix
-    ./calm
+    ./theme.nix
+    ./hyprlock.nix
+    ./starship.nix
+    ./apps.nix
+    ./zen
   ];
 
   home = {

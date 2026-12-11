@@ -88,6 +88,8 @@ in {
 
   wayland.windowManager.hyprland.settings = {
     bind = [
+      ", XF86Sleep, exec, qsctl notifications dnd"
+
       "${mainMod}, RETURN, exec, ${terminal}"
       "${mainMod}, Q, killactive,"
       "${mainMod} SHIFT, M, exec, hyprlock"

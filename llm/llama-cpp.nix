@@ -20,7 +20,7 @@
   npmDepsHash = "sha256-DTRhawes52okfj8z8F5fhrU7KeAOUoxyAcb1xaaRyiw=";
 
   patches = (old.patches or [ ]) ++ [
-    ./ggml-vulkan-desktop-friendly.patch
-    ./llama-inkling2-ubatch-cap.patch
+    ../patches/ggml-vulkan-desktop-friendly.patch
+    ../patches/llama-inkling2-ubatch-cap.patch
   ];
 })

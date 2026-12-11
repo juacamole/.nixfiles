@@ -168,7 +168,7 @@ earlier.
 
 ## Clients
 
-**Claude Code** (`modules/home/claude.nix`, `claude-local` in `zsh.nix`):
+**Claude Code** (`home/claude.nix`, `claude-local` in `zsh.nix`):
 
 - `CLAUDE_CODE_MAX_OUTPUT_TOKENS=1048576` is a ceiling, not a reservation.
   If requests to Anthropic ever fail with a 400 about `max_tokens`, this is
@@ -198,7 +198,7 @@ earlier.
   again, or run
   `env -u __HM_ZSH_SESS_VARS_SOURCED zsh -c 'source ~/.zshenv; echo $VAR'`.
 
-**pi** (`modules/home/pi/`) talks to the llama.cpp router.
+**pi** (`home/pi/`) talks to the llama.cpp router.
 
 - Its `settings.json` and `models.json` are written by an activation script
   as normal files, not through the Home Manager options. Those would create

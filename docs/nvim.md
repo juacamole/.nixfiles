@@ -1,7 +1,7 @@
-# nvim (`modules/home/nvim/`)
+# nvim (`home/nvim/`)
 
 nixvim, configured in Nix. The look lives in
-`modules/home/calm/nvim.nix`; see [look.md](look.md).
+`home/nvim/theme.nix`; see [look.md](look.md).
 
 ## Setup
 

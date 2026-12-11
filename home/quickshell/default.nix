@@ -1,6 +1,12 @@
 { config, lib, pkgs, ... }:
 let
-  shellDir = ../calm/quickshell;
+  qml = name: builtins.path {
+    inherit name;
+    path = ./.;
+    filter = p: _: p != toString ./default.nix && p != toString ./askpass;
+  };
+
+  shellDir = qml "quickshell";
 
   qsctl = pkgs.writeShellScriptBin "qsctl" ''
     exec ${pkgs.quickshell}/bin/qs -c kuan ipc call "$@"
@@ -58,7 +64,7 @@ in {
     SSH_ASKPASS = "${askpass}/bin/kuan-askpass";
   };
 
-  xdg.configFile."quickshell/kuan".source = shellDir;
+  xdg.configFile."quickshell/kuan".source = qml "hm_quickshell";
 
   systemd.user.services.quickshell = {
     Unit = {

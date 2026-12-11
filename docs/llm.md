@@ -46,7 +46,7 @@ The full measurement log is `~/llm/RESULTS.md`.
 
 ## llama.cpp (router on port 8080)
 
-`llama-cpp.nix` builds llama.cpp at a pinned commit (2026-11-11) with
+`llama-cpp.nix` builds llama.cpp at a pinned commit (release b13119, 2026-12-08) with
 Vulkan and a local patch. Compared with the nixpkgs version it generates
 about 7.5% faster and has `--spec-draft-p-min` and `--reasoning-effort`.
 
@@ -61,6 +61,10 @@ Build details in `llama-cpp.nix`:
   changes with `rev`.
 - `llama-inkling2-ubatch-cap.patch` (2026-11-22) keeps Inkling 2's dense
   attention bias under the 2 GiB Vulkan buffer limit.
+- b13119 (2026-12-09) was the first pin that loads Qwen4 (`unknown pre-tokenizer
+  type: 'qwen4'` before it). The desktop patch was rebased onto it: one
+  server.cpp hunk moved because `server_run_instance` now sets its shutdown
+  handler before the model loads.
 
 The server is not a systemd unit. [allam](https://github.com/juacamole/allam)
 starts and manages it (`~/.config/allam/allam.conf`, presets in
@@ -79,7 +83,16 @@ separate store of plain GGUF files.
 **MTP is a per-model decision.** It wins only when the tokens accepted per
 step exceed the cost of the batched decode. That holds for dense models
 (Qwen3.8-27B: 5.12 to 5.86 tok/s with `spec-draft-n-max = 2` at 73%
-acceptance; 3 is a loss) and not for the MoE ones.
+acceptance; 3 is a loss) and not for the older MoE ones.
+
+Qwen4-35B-A3B is the exception (2026-12-11, `~/llm-fast/qwen4`). It is
+bound by per-op overhead, not bandwidth: a decode step costs about 34 ms
+fixed plus 19 ms per token, so verifying two tokens costs 1.36x one. MTP
+with `spec-draft-n-max = 1` takes code from 19.0 to 22.4 tok/s and edits
+from 18.3 to 22.3; thinking is unchanged and prose drops from 19.1 to 18.2.
+The draft pass itself costs about 20 ms per step, which is why `n-max 2`
+only wins on edits and `spec-draft-p-min` makes things worse: it skips
+the verify token but not the draft.
 
 **Router mode facts.** Starting without `-m` makes llama-server a router
 that loads models on demand, so nothing is in memory until the first request

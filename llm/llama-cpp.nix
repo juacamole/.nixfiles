@@ -6,8 +6,8 @@
   src = pkgs.fetchFromGitHub {
     owner = "ggml-org";
     repo = "llama.cpp";
-    rev = "8d60873dfb8619f2b5ed31adfbab07cccb40db5c";
-    hash = "sha256-Vhdoalgwea8g/06DkrVr/uXjqZ5NvV9nBcnVfe4HQFU=";
+    rev = "d2640767401fd480bd939b18209b460b57a648a4";
+    hash = "sha256-0feJ8EUjAizMQcDmYy3/gTXR7EW5xMyYriW2sD7dW/8=";
     leaveDotGit = true;
     postFetch = ''
       git -C "$out" rev-parse --short HEAD > $out/COMMIT
@@ -17,7 +17,7 @@
 
   npmRoot = "ui/apps/chat";
 
-  npmDepsHash = "sha256-3kJJJGgPvtoRozjjvXJ97ljxzt0tshwi88UUd1D3VsI=";
+  npmDepsHash = "sha256-DTRhawes52okfj8z8F5fhrU7KeAOUoxyAcb1xaaRyiw=";
 
   patches = (old.patches or [ ]) ++ [
     ./ggml-vulkan-desktop-friendly.patch

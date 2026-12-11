@@ -1,8 +1,8 @@
 diff --git a/ggml/src/ggml-vulkan/ggml-vulkan.cpp b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-index 502f733..fcf8316 100644
+index 0cd6fd66e..8b670ec83 100644
 --- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-@@ -4578,6 +4578,22 @@ vk_device ggml_vk_get_device(size_t idx) {
+@@ -5456,6 +5456,22 @@ vk_device ggml_vk_get_device(size_t idx) {
              device_queue_create_infos.push_back({queue_flags, compute_queue_family_index, 1, priorities});
          }
  
@@ -25,7 +25,7 @@ index 502f733..fcf8316 100644
          device->pipeline_executable_properties_support = pipeline_executable_properties_support;
  
          device->fp16 = device->fp16 && vk12_features.shaderFloat16;
-@@ -14534,6 +14550,38 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -16529,6 +16545,38 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
      ggml_vk_submit_transfer_ctx(ctx);
  
      vk_context compute_ctx;
@@ -64,7 +64,7 @@ index 502f733..fcf8316 100644
      if (vk_perf_logger_enabled) {
          // allocate/resize the query pool
          if (ctx->num_queries < cgraph->n_nodes + 1) {
-@@ -14585,6 +14633,11 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -16580,6 +16628,11 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
      uint64_t batch_flops = 0;
      uint64_t total_flops = 0;
      uint64_t flops_cap = 200'000'000'000ULL;
@@ -76,7 +76,7 @@ index 502f733..fcf8316 100644
  
      // On weaker AMD GPUs larger submissions can hit a driver timeout, submit more often to avoid this
      if (ctx->device->vendor_id == VK_VENDOR_ID_AMD && ctx->device->shader_core_count > 0) {
-@@ -14615,6 +14668,15 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -16610,6 +16663,15 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
              }
              ctx->device->device.resetFences({ ctx->fence });
              ctx->submit_pending = false;
@@ -92,7 +92,7 @@ index 502f733..fcf8316 100644
              ctx->device->diag_cgraph = cgraph;
              ctx->device->diag_prev_start = start;
              ctx->device->diag_prev_end = end;
-@@ -14930,6 +14992,10 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -16927,6 +16989,10 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
                  ctx->query_fusion_names[i] = fusion_string;
                  ctx->query_fusion_node_count[i] = ctx->num_additional_fused_ops;
              }
@@ -104,10 +104,10 @@ index 502f733..fcf8316 100644
  
          if (enqueued) {
 diff --git a/tools/server/server-http.cpp b/tools/server/server-http.cpp
-index cf147c7..ee28c16 100644
+index 41bf26a4b..a9df98871 100644
 --- a/tools/server/server-http.cpp
 +++ b/tools/server/server-http.cpp
-@@ -673,9 +673,17 @@ static void process_handler_response(server_http_req_ptr && request, server_http
+@@ -806,9 +806,17 @@ static void process_handler_response(server_http_req_ptr && request, server_http
      }
  }
  
@@ -125,7 +125,7 @@ index cf147c7..ee28c16 100644
          server_http_req_ptr request = std::make_unique<server_http_req>(server_http_req{
              get_params(req),
              get_headers(req),
-@@ -697,6 +705,7 @@ void server_http_context::get(const std::string & path, const server_http_contex
+@@ -830,6 +838,7 @@ void server_http_context::get(const std::string & path, const server_http_contex
  void server_http_context::post(const std::string & path, const server_http_context::handler_t & handler) const {
      handlers.emplace(path, handler);
      auto callback = [handler](const httplib::Request & req, httplib::Response & res) {
@@ -133,7 +133,7 @@ index cf147c7..ee28c16 100644
          std::string body = req.body;
          std::map<std::string, uploaded_file> files;
  
-@@ -798,6 +807,7 @@ void server_http_context::ws(const std::string & path, const server_http_context
+@@ -931,6 +940,7 @@ void server_http_context::ws(const std::string & path, const server_http_context
  void server_http_context::del(const std::string & path, const server_http_context::handler_t & handler) const {
      handlers.emplace(path, handler);
      auto callback = [handler](const httplib::Request & req, httplib::Response & res) {
@@ -142,7 +142,7 @@ index cf147c7..ee28c16 100644
              get_params(req),
              get_headers(req),
 diff --git a/tools/server/server-http.h b/tools/server/server-http.h
-index d123535..9db7c92 100644
+index d123535e8..9db7c928e 100644
 --- a/tools/server/server-http.h
 +++ b/tools/server/server-http.h
 @@ -46,6 +46,11 @@ struct uploaded_file {
@@ -158,10 +158,10 @@ index d123535..9db7c92 100644
      std::map<std::string, std::string> params; // path_params + query_params
      std::map<std::string, std::string> headers; // used by MCP proxy
 diff --git a/tools/server/server.cpp b/tools/server/server.cpp
-index 4e838cb..a5ed3f5 100644
+index 4adb45bd5..c07207acb 100644
 --- a/tools/server/server.cpp
 +++ b/tools/server/server.cpp
-@@ -565,6 +565,7 @@ static int server_run_router(common_params & params, int argc, char ** argv, con
+@@ -643,6 +643,7 @@ static int server_run_router(common_params & params, int argc, char ** argv, con
      ctx_http.is_ready.store(true);
  
      shutdown_handler = [&](int) {
@@ -169,11 +169,11 @@ index 4e838cb..a5ed3f5 100644
          if (models_routes.has_value()) {
              // important to disconnect any SSE clients
              models_routes->stopping.store(true);
-@@ -685,6 +686,7 @@ static int server_run_instance(common_params & params, server_role & role, commo
-     SRV_INF("%s", "model loaded\n");
+@@ -751,6 +752,7 @@ static int server_run_instance(common_params & params, server_role & role, commo
  
+     // set before the model loads: a stop request during loading makes start_loop() return at once
      shutdown_handler = [&](int) {
 +        g_server_shutting_down.store(true); // local patch (salz): cancel in-flight requests
+         sse_stopping.store(true);
          mcp_mgr.shutdown();
          // this will unblock start_loop()
-         ctx_server.terminate();

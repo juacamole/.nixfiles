@@ -5,10 +5,11 @@ volume/brightness OSD.
 
 ## How it runs
 
-- The QML in `config/` is copied into the store, so there is no hot reload.
-  Edit, then `nix-switch`.
+- The QML next to `default.nix` is copied into the store (`askpass/` and
+  `default.nix` filtered out, `Colors.qml` added), so there is no hot
+  reload. Edit, then `nix-switch`.
 - It runs as the systemd user unit `quickshell`, not as a Hyprland
-  `exec-once`. The unit restarts on a switch whenever `config/` changed.
+  `exec-once`. The unit restarts on a switch whenever the QML changed.
 - Widgets call `nmcli`, `wpctl`, `allam`, `idle-lock`, `battery-saver` and
   `kitty`. The unit sets `PATH` itself, because the user manager's PATH does
   not include the profiles.
@@ -37,15 +38,18 @@ A new component must be added to `qmldir`.
 
 Flat, square and quiet: solid surfaces, 1px lines, no shadows, rounding,
 blur or translucency. Inter is the text face, and `Glyph.qml` draws the
-icons, so no icon font is needed. `Theme.qml` reads its colours from
-`Colors.qml`, which `quickshell/default.nix` generates from
-`home/palette.nix` (every `#` value of both schemes, as `darkBase`,
-`lightBase` and so on), and follows the `theme` mode file (dark or light);
-see [look.md](look.md). The singleton is not called `Palette` because
-QtQuick has a `Palette` type, and an explicit import wins over the
-directory: inside `Theme.qml` every `Palette.x` was `undefined`. The bar
-uses its own green and red in light mode (`shellGreen`, `shellRed`); the
-terminal ones are darker.
+icons (filled means on, a slash means off), so no icon font is needed.
+Do-not-disturb (`Dnd.qml`) holds back all but critical notifications and
+counts them.
+
+Colours come from `home/palette.nix` ([look.md](look.md)).
+`quickshell/default.nix` generates `Colors.qml` from every `#` value of both
+schemes (`darkBase`, `lightBase`, ...), and `Theme.qml` picks one set with
+`dark ? a : b`. It is not called `Palette`: QtQuick has a `Palette` type,
+an explicit import beats the directory, and every `Palette.x` was
+`undefined`. The bar has its own green and red (`shellGreen`, `shellRed`);
+the terminal's light ones are darker. `Theme.qml` accepts only `dark` or
+`light` from the mode file, since `theme` may be caught mid-write.
 
 Colour roles in `Theme.qml`: `base` overlay backdrop; `surface` bar, cards,
 panels; `raised` workspace dots, chips, highlight; `track` and `sep` slider
@@ -97,8 +101,9 @@ These fix real glitches and apply to every bar widget.
 A oneshot user unit (`<name>-apply`) runs `apply` at login. `theme` uses the
 same helper with `dark|light` as its commands and writes its state before
 acting, because nvim reads the mode file while it reloads; it is applied by
-Hyprland's `exec-once` instead of the unit. The QML singleton only calls the script and re-reads `status`, with a
-30 second poll for changes made elsewhere.
+Hyprland's `exec-once` instead of the unit.
+The QML singleton only calls the script and re-reads `status`, with a 30
+second poll for changes made elsewhere.
 
 - **battery-saver** (salz only) forces every monitor to 60 Hz with explicit
   mode strings, since Hyprland's `preferred` accepts no refresh override.

@@ -1,4 +1,4 @@
-# The look: calm
+# The look
 
 One look, with runtime light and dark. `home/palette.nix` and
 `home/theme.nix` are the only shared look files; each program's module
@@ -6,12 +6,9 @@ One look, with runtime light and dark. `home/palette.nix` and
 `nvim/theme.nix`, `starship.nix`, `apps.nix`, `zen/`) holds its own styling
 and registers its themed files with `kuan.theme.files`.
 
-There used to be a second look, classic (the Fredoka bar, ink & cream,
-wallpaper), built as the base system with calm as a NixOS specialisation and
-`rice-swap` to switch between them. It was removed, and `calm/` was later
-dissolved into the program modules; git history has both.
+A second look (classic) and the `calm/` folder are in git history.
 
-## calm
+## Pieces
 
 - `palette.nix`: `dark` (ink: blue-black, bone text) and `light`
   (IntelliJ's default Light, New UI). The bar reads it through the
@@ -21,9 +18,6 @@ dissolved into the program modules; git history has both.
   `$XDG_STATE_HOME/kuan-theme/current` at one. kitty (SIGUSR1), nvim (over
   its socket), Hyprland (`hyprctl keyword`), the bar (watches `mode`),
   gazelle, hyprlock and GTK (dconf) follow it live. Qt stays dark.
-- The bar draws its icons (`Glyph.qml`) instead of using an icon font:
-  filled means on, a slash means off. Do-not-disturb (`Dnd.qml`) holds
-  back all but critical notifications and counts them.
 - nvim: zenwritten for the UI with IntelliJ's New UI Dark editor colours on ink, in
   `nvim/theme.nix`. Light mode uses a more saturated set on white, and also colours
   types, constructors and calls.
@@ -36,6 +30,7 @@ dissolved into the program modules; git history has both.
   motion) in the profile named by `kuan.zenProfile` (set in hardware.nix).
   userContent.css cancels the "Dark Mode" extension (force-dark-mode@stuff7)
   while the system is light, so its per-site list only applies in dark.
+- The bar: see [shell.md](shell.md).
 - Light/dark: the toggle in the bar (no key bind). Fn+F6 is do-not-disturb
   (docs/salz.md).
 
@@ -56,9 +51,6 @@ dissolved into the program modules; git history has both.
   browsers, Electron, portals) and `gtk-theme` (GTK3). `gtk.gtk4.theme` is
   `null` because Home Manager imports a GTK4 theme as user CSS, which would
   pin libadwaita to dark.
-- `quickshell/Theme.qml` accepts only `dark` or `light` from the mode
-  file: `theme` may be caught mid-write. The drawn glyphs share one stroke
-  weight, are authored for 20px and scaled by `Theme.glyphScale`.
 - nvim clears the background of its UI groups so kitty's background shows
   through and follows `theme`. Directories and file names use the
   terminal's text colour; git state is only a dimmer tone.

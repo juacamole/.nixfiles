@@ -2,7 +2,6 @@
 
 Everything here was measured on this machine (M1 Max, 64 GB, Mesa Honeykrisp).
 The code in `llm/` carries the values; this file carries the reasons.
-The full measurement log is `~/llm/RESULTS.md`.
 
 ## Constraints
 

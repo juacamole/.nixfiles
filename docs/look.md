@@ -14,7 +14,8 @@ dissolved into the program modules; git history has both.
 ## calm
 
 - `palette.nix`: `dark` (ink: blue-black, bone text) and `light`
-  (IntelliJ's default Light, New UI). Mirrored in `quickshell/Theme.qml`.
+  (IntelliJ's default Light, New UI). The bar reads it through the
+  generated `Colors.qml`.
 - `theme.nix`: the `theme` command (`dark|light|toggle|status`). It
   renders one file set per scheme into the Nix store and points
   `$XDG_STATE_HOME/kuan-theme/current` at one. kitty (SIGUSR1), nvim (over

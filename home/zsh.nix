@@ -1,15 +1,4 @@
-{ config, lib, osConfig, ... }:
-let
-  claudeLocal = lib.concatStringsSep " " [
-    "BUN_CONFIG_HTTP_IDLE_TIMEOUT=3600"
-    "CLAUDE_CODE_MAX_OUTPUT_TOKENS=16384"
-    "ANTHROPIC_BASE_URL=http://localhost:11434"
-    "ANTHROPIC_AUTH_TOKEN=ollama"
-    "ANTHROPIC_MODEL=qwen3-coder-next"
-    "ANTHROPIC_SMALL_FAST_MODEL=qwen3-coder-next"
-    "claude"
-  ];
-in {
+{ config, osConfig, ... }: {
   programs.zsh = {
     enable = true;
     enableCompletion = true;
@@ -19,7 +8,6 @@ in {
     shellAliases = {
       nix-switch = "nh os switch ${config.home.homeDirectory}/.nixfiles --impure -H ${osConfig.networking.hostName}";
       nix-init = "printf 'use flake' > .envrc && direnv allow";
-      claude-local = claudeLocal;
       gemini = "npx https://github.com/google-gemini/gemini-cli";
       e = "nvim";
       vim = "nvim";

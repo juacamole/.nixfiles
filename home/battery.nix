@@ -1,6 +1,5 @@
-{ config, lib, pkgs, ... }:
+{ pkgs, ... }:
 let
-  cfg = config.services.battery-warn;
   lowThreshold = 20;
   criticalThreshold = 10;
   emptyThreshold = 5;
@@ -9,7 +8,7 @@ let
     set -eu
     gdbus=${pkgs.glib.bin}/bin/gdbus
 
-    BAT=/sys/class/power_supply/${cfg.device}
+    BAT=/sys/class/power_supply/macsmc-battery
     [ -d "$BAT" ] || exit 0
 
     capacity=$(cat "$BAT/capacity")
@@ -75,31 +74,21 @@ let
     fi
   '';
 in {
-  options.services.battery-warn = {
-    device = lib.mkOption {
-      type = lib.types.str;
-      default = "BAT1";
-      description = "Battery name under /sys/class/power_supply.";
+  systemd.user.services.battery-warn = {
+    Unit.Description = "Battery low warning notification";
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${checkScript}";
     };
   };
 
-  config = {
-    systemd.user.services.battery-warn = {
-      Unit.Description = "Battery low warning notification";
-      Service = {
-        Type = "oneshot";
-        ExecStart = "${checkScript}";
-      };
+  systemd.user.timers.battery-warn = {
+    Unit.Description = "Periodic battery check";
+    Timer = {
+      OnBootSec = "1min";
+      OnUnitActiveSec = "1min";
+      AccuracySec = "15s";
     };
-
-    systemd.user.timers.battery-warn = {
-      Unit.Description = "Periodic battery check";
-      Timer = {
-        OnBootSec = "1min";
-        OnUnitActiveSec = "1min";
-        AccuracySec = "15s";
-      };
-      Install.WantedBy = [ "timers.target" ];
-    };
+    Install.WantedBy = [ "timers.target" ];
   };
 }

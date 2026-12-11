@@ -168,7 +168,7 @@ earlier.
 
 ## Clients
 
-**Claude Code** (`home/claude.nix`, `claude-local` in `zsh.nix`):
+**Claude Code** (`home/claude.nix`, with the `claude-local` alias):
 
 - `CLAUDE_CODE_MAX_OUTPUT_TOKENS=1048576` is a ceiling, not a reservation.
   If requests to Anthropic ever fail with a 400 about `max_tokens`, this is
@@ -187,7 +187,8 @@ earlier.
   - The small/fast model is the same model on purpose. A different one would
     evict and reload 23 GB for every background task.
   - The output cap is low (16384) here, because the local model can run
-    away: one generation produced 65464 tokens over 20 minutes.
+    away: one generation produced 65464 tokens over 20 minutes. The alias
+    sets only this value; the timeouts come from the session variables.
 - `CLAUDE_CODE_OAUTH_TOKEN` must never be exported globally. It is a
   headless credential, and when present the CLI uses it instead of the
   logged-in session, which silently drops the Max subscription. Pass it per

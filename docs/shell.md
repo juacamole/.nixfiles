@@ -37,9 +37,15 @@ A new component must be added to `qmldir`.
 
 Flat, square and quiet: solid surfaces, 1px lines, no shadows, rounding,
 blur or translucency. Inter is the text face, and `Glyph.qml` draws the
-icons, so no icon font is needed. `Theme.qml` mirrors
-`home/palette.nix` and follows the `theme` mode file (dark or
-light); see [look.md](look.md).
+icons, so no icon font is needed. `Theme.qml` reads its colours from
+`Colors.qml`, which `quickshell/default.nix` generates from
+`home/palette.nix` (every `#` value of both schemes, as `darkBase`,
+`lightBase` and so on), and follows the `theme` mode file (dark or light);
+see [look.md](look.md). The singleton is not called `Palette` because
+QtQuick has a `Palette` type, and an explicit import wins over the
+directory: inside `Theme.qml` every `Palette.x` was `undefined`. The bar
+uses its own green and red in light mode (`shellGreen`, `shellRed`); the
+terminal ones are darker.
 
 Colour roles in `Theme.qml`: `base` overlay backdrop; `surface` bar, cards,
 panels; `raised` workspace dots, chips, highlight; `track` and `sep` slider
@@ -85,10 +91,13 @@ These fix real glitches and apply to every bar widget.
 
 ## State scripts
 
-`battery-saver` and `idle-lock` follow the same pattern. A shell script owns
-a state file under `$XDG_STATE_HOME/quickshell/` and offers
-`enable|disable|toggle|status|apply`. A oneshot user unit runs `apply` at
-login. The QML singleton only calls the script and re-reads `status`, with a
+`battery-saver` and `idle-lock` are built by `home/lib/mkToggle.nix`, as is
+`theme`. A shell script owns a state file under
+`$XDG_STATE_HOME/quickshell/` and offers `enable|disable|toggle|status|apply`.
+A oneshot user unit (`<name>-apply`) runs `apply` at login. `theme` uses the
+same helper with `dark|light` as its commands and writes its state before
+acting, because nvim reads the mode file while it reloads; it is applied by
+Hyprland's `exec-once` instead of the unit. The QML singleton only calls the script and re-reads `status`, with a
 30 second poll for changes made elsewhere.
 
 - **battery-saver** (salz only) forces every monitor to 60 Hz with explicit
@@ -115,8 +124,7 @@ A timer checks the battery every minute and warns at 20, 10 and 5 percent.
 - The 20% warning waits while a window is fullscreen. The critical ones
   always show.
 - When battery-saver exists and is off, the toast offers a button for it.
-- The battery's sysfs name differs per machine, so each host sets
-  `services.battery-warn.device` (default `BAT1`, salz `macsmc-battery`).
+- It reads `/sys/class/power_supply/macsmc-battery`, the Asahi name.
 
 ## Allam and the OSD
 
@@ -138,8 +146,8 @@ ssh key passphrases ask through a popup in the active look.
 
 - It is a separate Quickshell config run once per prompt (`qs -p`), not part
   of the bar, so a prompt works even when the bar is down. Its store
-  directory copies `Theme.qml` and `Slab.qml` from the bar, so the popup
-  follows light and dark without a QML tree of its own.
+  directory copies `Theme.qml`, `Colors.qml` and `Slab.qml` from the bar,
+  so the popup follows light and dark without a QML tree of its own.
 - The script's parent is the program asking (sudo, ssh, ssh-add). Its
   `/proc/$PPID/cmdline` is shown in the popup, so you see exactly which
   command the password approves.

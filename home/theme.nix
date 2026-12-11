@@ -17,14 +17,14 @@ let
   dark = schemeDir "dark";
   light = schemeDir "light";
 
-  theme = pkgs.writeShellApplication {
+  theme = import ./lib/mkToggle.nix pkgs {
     name = "theme";
-    runtimeInputs = with pkgs; [ coreutils gnused procps dconf awww hyprland neovim ];
-    text = ''
+    stateFile = ''"${cfg.stateDir}/mode"'';
+    default = "dark";
+    writeFirst = true;
+    runtimeInputs = with pkgs; [ gnused procps dconf awww hyprland neovim ];
+    preamble = ''
       STATE="${cfg.stateDir}"
-      mkdir -p "$STATE"
-
-      read_mode() { if [ -f "$STATE/mode" ]; then cat "$STATE/mode"; else echo dark; fi; }
 
       link() {
         case "$1" in
@@ -53,27 +53,25 @@ let
           awww clear "$(cat "$dir/wallpaper")" >/dev/null 2>&1 || true
         fi
       }
-
-      set_mode() {
-        printf '%s\n' "$1" > "$STATE/mode"
-        link "$1"
-        reload "$1"
-      }
-
-      case "''${1:-}" in
-        dark|light) set_mode "$1" ;;
-        toggle)     if [ "$(read_mode)" = light ]; then set_mode dark; else set_mode light; fi ;;
-        status)     read_mode ;;
-        link)       [ -f "$STATE/mode" ] || printf 'dark\n' > "$STATE/mode"; link "$(read_mode)" ;;
-        apply)      link "$(read_mode)"; reload "$(read_mode)" ;;
-        *) echo "usage: theme {dark|light|toggle|status|link|apply}" >&2; exit 2 ;;
-      esac
     '';
+    states = [
+      {
+        state = "dark";
+        command = "dark";
+        set = "link dark; reload dark";
+      }
+      {
+        state = "light";
+        command = "light";
+        set = "link light; reload light";
+      }
+    ];
+    extraCommands.link = ''[ -f "$STATE_FILE" ] || write_state dark; link "$(read_state)"'';
   };
 
   packages = {
     home.packages = with pkgs; [
-      theme
+      theme.package
       inter
       maple-mono.NF
     ];
@@ -104,7 +102,7 @@ in {
     kuan.theme.files.gtk-accent = p: p.gtkAccent;
 
     home.activation.kuanTheme = lib.hm.dag.entryBetween [ "onFilesChange" ] [ "linkGeneration" ] ''
-      run ${theme}/bin/theme link
+      run ${theme.package}/bin/theme link
     '';
 
     xdg.desktopEntries.theme-toggle = {

@@ -1,21 +1,12 @@
 { pkgs, ... }:
 let
-  batterySaver = pkgs.writeShellApplication {
+  batterySaver = import ./lib/mkToggle.nix pkgs {
     name = "battery-saver";
-    runtimeInputs = with pkgs; [ jq coreutils ];
-    text = ''
-      STATE_DIR="''${XDG_STATE_HOME:-$HOME/.local/state}/quickshell"
-      STATE_FILE="$STATE_DIR/battery-saver"
-      mkdir -p "$STATE_DIR"
-
-      read_state() {
-        if [ -f "$STATE_FILE" ]; then cat "$STATE_FILE"; else echo off; fi
-      }
-
-      write_state() {
-        printf '%s\n' "$1" > "$STATE_FILE"
-      }
-
+    stateFile = ''"''${XDG_STATE_HOME:-$HOME/.local/state}/quickshell/battery-saver"'';
+    default = "off";
+    serviceDescription = "Re-apply battery saver mode on session start";
+    runtimeInputs = [ pkgs.jq ];
+    preamble = ''
       apply_saver() {
         if ! command -v hyprctl >/dev/null 2>&1; then
           echo "battery-saver: hyprctl not on PATH; nothing to apply" >&2
@@ -32,54 +23,23 @@ let
         if ! command -v hyprctl >/dev/null 2>&1; then return 0; fi
         hyprctl reload >/dev/null || true
       }
-
-      cmd="''${1:-}"
-      case "$cmd" in
-        enable)
-          apply_saver
-          write_state on
-          ;;
-        disable)
-          restore_normal
-          write_state off
-          ;;
-        toggle)
-          if [ "$(read_state)" = "on" ]; then
-            restore_normal
-            write_state off
-          else
-            apply_saver
-            write_state on
-          fi
-          ;;
-        status)
-          read_state
-          ;;
-        apply)
-          if [ "$(read_state)" = "on" ]; then
-            apply_saver
-          fi
-          ;;
-        *)
-          echo "usage: battery-saver {enable|disable|toggle|status|apply}" >&2
-          exit 2
-          ;;
-      esac
     '';
+    states = [
+      {
+        state = "on";
+        command = "enable";
+        set = "apply_saver";
+      }
+      {
+        state = "off";
+        command = "disable";
+        set = "restore_normal";
+        apply = ":";
+      }
+    ];
   };
 in {
-  home.packages = [ batterySaver ];
+  home.packages = [ batterySaver.package ];
 
-  systemd.user.services.battery-saver-apply = {
-    Unit = {
-      Description = "Re-apply battery saver mode on session start";
-      After = [ "graphical-session.target" ];
-      PartOf = [ "graphical-session.target" ];
-    };
-    Service = {
-      Type = "oneshot";
-      ExecStart = "${batterySaver}/bin/battery-saver apply";
-    };
-    Install.WantedBy = [ "graphical-session.target" ];
-  };
+  systemd.user.services.battery-saver-apply = batterySaver.service;
 }

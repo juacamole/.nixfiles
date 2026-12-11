@@ -21,6 +21,7 @@ home/                        Home Manager modules, one file or folder per progra
   default.nix                user entry point
   palette.nix                the dark and light colour schemes
   theme.nix                  the `theme` command (light/dark) and the themed-file mechanism
+  lib/mkToggle.nix           state-file toggles: theme, battery-saver, idle-lock
   quickshell/                the desktop shell (bar, launcher, notifications, askpass)
 patches/                     patches to nixpkgs packages (llama.cpp, jocalsend)
 templates/                   `nix flake init` dev shells (rust, c, cpp, java, python, generic)
@@ -78,9 +79,9 @@ nix flake update nixpkgs-claude    # bump only claude-code
 - **Quickshell has no hot reload.** The QML is copied into the store; edit,
   then switch. The shell is a systemd user unit, not a Hyprland `exec-once`,
   and so is hypridle.
-- **One palette, mirrored.** `palette.nix` holds the dark and light
-  schemes. They are duplicated in `quickshell/Theme.qml`, which cannot
-  import Nix; change both.
+- **One palette.** `palette.nix` holds the dark and light schemes. The bar
+  gets them through `Colors.qml`, generated at build time; no hex value
+  lives in the QML.
 - **Machine-specific Hyprland settings** (monitors, `monitors.conf`)
   are set in `hardware.nix`, not in `home/hyprland/`.
 - **Module order is load-bearing.** List options merge in a fixed order based

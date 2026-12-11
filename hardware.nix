@@ -327,7 +327,6 @@ in {
       ./home/orbitty
     ];
 
-    services.battery-warn.device = "macsmc-battery";
     kuan.zenProfile = "zaxr8uqr.Default Profile";
 
     wayland.windowManager.hyprland.settings = {

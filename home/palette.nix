@@ -20,6 +20,8 @@
     blue = "#8a9fb6";
     magenta = "#a895ae";
     cyan = "#88a8a8";
+    shellGreen = "#95a88c";
+    shellRed = "#c48b82";
 
     ansiBlack = "#222529";
     ansiBrightBlack = "#4e5258";
@@ -48,6 +50,8 @@
     blue = "#0033b3";
     magenta = "#871094";
     cyan = "#00627a";
+    shellGreen = "#208a3c";
+    shellRed = "#db3b4b";
 
     ansiBlack = "#dfe1e5";
     ansiBrightBlack = "#8c8c8c";

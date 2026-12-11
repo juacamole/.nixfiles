@@ -27,22 +27,22 @@ Item {
 
     Process { id: toggleProc; command: ["theme", "toggle"] }
 
-    readonly property color base:    dark ? "#131518" : "#ffffff"
-    readonly property color surface: dark ? "#17191d" : "#f7f8fa"
-    readonly property color raised:  dark ? "#222529" : "#dfe1e5"
-    readonly property color line:    dark ? "#2c3035" : "#ebecf0"
+    readonly property color base:    dark ? Colors.darkBase : Colors.lightBase
+    readonly property color surface: dark ? Colors.darkSurface : Colors.lightSurface
+    readonly property color raised:  dark ? Colors.darkRaised : Colors.lightRaised
+    readonly property color line:    dark ? Colors.darkLine : Colors.lightLine
     readonly property color track:   line
     readonly property color sep:     line
     readonly property color hover:   raised
     readonly property color ink:     line
 
-    readonly property color text:   dark ? "#9c988f" : "#6c707e"
-    readonly property color bright: dark ? "#ddd6c6" : "#080808"
-    readonly property color muted:  dark ? "#5c5f65" : "#a8adbd"
+    readonly property color text:   dark ? Colors.darkText : Colors.lightText
+    readonly property color bright: dark ? Colors.darkBright : Colors.lightBright
+    readonly property color muted:  dark ? Colors.darkMuted : Colors.lightMuted
 
-    readonly property color accent: dark ? "#8ea5a6" : "#3574f0"
-    readonly property color green:  dark ? "#95a88c" : "#208a3c"
-    readonly property color red:    dark ? "#c48b82" : "#db3b4b"
+    readonly property color accent: dark ? Colors.darkAccent : Colors.lightAccent
+    readonly property color green:  dark ? Colors.darkShellGreen : Colors.lightShellGreen
+    readonly property color red:    dark ? Colors.darkShellRed : Colors.lightShellRed
 
     readonly property int barHeight:  30
     readonly property int pillHeight: barHeight

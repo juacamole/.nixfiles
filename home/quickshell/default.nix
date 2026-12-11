@@ -1,12 +1,32 @@
 { config, lib, pkgs, ... }:
 let
-  qml = name: builtins.path {
-    inherit name;
+  palettes = import ../palette.nix;
+
+  capitalize = s: lib.toUpper (lib.substring 0 1 s) + lib.substring 1 (-1) s;
+
+  colorsQml = pkgs.writeText "Colors.qml" ''
+    pragma Singleton
+    import QtQuick
+
+    QtObject {
+    ${lib.concatStrings (lib.concatMap (mode:
+      lib.mapAttrsToList (key: value:
+        "    readonly property color ${mode}${capitalize key}: \"${value}\"\n"
+      ) (lib.filterAttrs (_: lib.hasPrefix "#") palettes.${mode})
+    ) [ "dark" "light" ])}}
+  '';
+
+  qmlSource = builtins.path {
+    name = "quickshell-source";
     path = ./.;
     filter = p: _: p != toString ./default.nix && p != toString ./askpass;
   };
 
-  shellDir = qml "quickshell";
+  shellDir = pkgs.runCommand "quickshell" { } ''
+    mkdir $out
+    cp ${qmlSource}/* $out/
+    cp ${colorsQml} $out/Colors.qml
+  '';
 
   qsctl = pkgs.writeShellScriptBin "qsctl" ''
     exec ${pkgs.quickshell}/bin/qs -c kuan ipc call "$@"
@@ -15,7 +35,7 @@ let
   askpassDir = pkgs.runCommand "kuan-askpass-shell" { } ''
     mkdir $out
     cp ${./askpass}/* $out/
-    cp ${shellDir}/Theme.qml ${shellDir}/Slab.qml $out/
+    cp ${shellDir}/Theme.qml ${shellDir}/Colors.qml ${shellDir}/Slab.qml $out/
   '';
 
   askpass = pkgs.writeShellScriptBin "kuan-askpass" ''
@@ -64,7 +84,7 @@ in {
     SSH_ASKPASS = "${askpass}/bin/kuan-askpass";
   };
 
-  xdg.configFile."quickshell/kuan".source = qml "hm_quickshell";
+  xdg.configFile."quickshell/kuan".source = shellDir;
 
   systemd.user.services.quickshell = {
     Unit = {

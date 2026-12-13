@@ -23,13 +23,11 @@ Row {
             clip: true
             Behavior on width { NumberAnimation { duration: Theme.durMed; easing.type: Theme.easeOut } }
 
-            Text {
+            Label {
+                mono: true
                 anchors.centerIn: parent
                 text: slot.wsId === 10 ? "0" : slot.wsId.toString()
                 color: slot.focused || mouse.containsMouse ? Theme.bright : Theme.muted
-                font.family: Theme.fontMono
-                font.pixelSize: Theme.barFontSize
-                renderType: Text.NativeRendering
                 Behavior on color { ColorAnimation { duration: Theme.durFast } }
             }
 

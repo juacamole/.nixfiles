@@ -18,8 +18,7 @@ Item {
 
     TextMetrics {
         id: metrics
-        font.family: Theme.fontMono
-        font.pixelSize: Theme.barFontSize
+        font: value.font
         text: root.sample
     }
     readonly property real labelWidth: label.length === 0 ? 0
@@ -35,8 +34,9 @@ Item {
         height: parent.height
     }
 
-    Text {
+    Label {
         id: value
+        mono: true
         x: root.glyphWidth + 6
         width: root.labelWidth
         anchors.verticalCenter: parent.verticalCenter
@@ -44,9 +44,6 @@ Item {
         text: root.label
         elide: Text.ElideRight
         color: root.labelColor
-        font.family: Theme.fontMono
-        font.pixelSize: Theme.barFontSize
-        renderType: Text.NativeRendering
         Behavior on color { ColorAnimation { duration: Theme.durFast } }
     }
 

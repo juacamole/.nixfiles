@@ -12,7 +12,6 @@ ShellRoot {
     readonly property string command: Quickshell.env("KUAN_ASKPASS_COMMAND") || ""
     readonly property bool retry:     Quickshell.env("KUAN_ASKPASS_RETRY") === "1"
     readonly property string out:     Quickshell.env("KUAN_ASKPASS_OUT") || ""
-    readonly property bool round:     Theme.cardRadius > 0
     property bool shown: false
 
     function submit(): void {
@@ -34,20 +33,16 @@ ShellRoot {
         id: win
         title: "kuan-askpass"
         color: "transparent"
-        implicitWidth: panel.width + Theme.cardShadow
-        implicitHeight: panel.height + Theme.cardShadow
+        implicitWidth: panel.width
+        implicitHeight: panel.height
         minimumSize: Qt.size(implicitWidth, implicitHeight)
         maximumSize: Qt.size(implicitWidth, implicitHeight)
         onClosed: Qt.quit()
 
         Slab {
             id: panel
-            x: 0
-            y: 0
             width: 460
             height: body.implicitHeight + 36
-            radius: Theme.cardRadius
-            shadow: Theme.cardShadow
             opacity: root.shown ? 1 : 0
             scale: root.shown ? 1 : 0.96
             Behavior on opacity { NumberAnimation { duration: Theme.durMed; easing.type: Theme.easeInOut } }
@@ -59,21 +54,17 @@ ShellRoot {
                 anchors.margins: 18
                 spacing: 12
 
-                Text {
+                Label {
                     text: root.title
-                    color: Theme.bright
-                    font.family: Theme.font
                     font.pixelSize: Theme.fontSize + 4
                     font.weight: Font.Medium
                 }
 
-                Text {
+                Label {
                     Layout.fillWidth: true
                     visible: root.prompt.length > 0
                     text: root.prompt
                     color: Theme.text
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fontSize
                     wrapMode: Text.WrapAnywhere
                 }
 
@@ -81,12 +72,11 @@ ShellRoot {
                     Layout.fillWidth: true
                     visible: root.command.length > 0
                     implicitHeight: commandText.implicitHeight + 16
-                    radius: root.round ? 10 : 0
                     color: Theme.base
                     border.width: Theme.stroke
-                    border.color: Theme.ink
+                    border.color: Theme.line
 
-                    Text {
+                    Label {
                         id: commandText
                         anchors.fill: parent
                         anchors.margins: 8
@@ -94,8 +84,6 @@ ShellRoot {
                         anchors.rightMargin: 12
                         verticalAlignment: Text.AlignVCenter
                         text: root.command
-                        color: Theme.bright
-                        font.family: Theme.font
                         font.pixelSize: Theme.fontSizeSm
                         wrapMode: Text.WrapAnywhere
                         maximumLineCount: 6
@@ -103,21 +91,19 @@ ShellRoot {
                     }
                 }
 
-                Text {
+                Label {
                     visible: root.retry
                     text: "Wrong password, try again."
                     color: Theme.red
-                    font.family: Theme.font
                     font.pixelSize: Theme.fontSizeSm
                 }
 
                 Rectangle {
                     Layout.fillWidth: true
                     implicitHeight: 40
-                    radius: root.round ? height / 2 : 0
                     color: Theme.base
                     border.width: Theme.stroke
-                    border.color: entry.activeFocus ? Theme.accent : Theme.ink
+                    border.color: entry.activeFocus ? Theme.accent : Theme.line
                     Behavior on border.color { ColorAnimation { duration: Theme.durMed } }
 
                     TextInput {
@@ -140,23 +126,21 @@ ShellRoot {
                         Keys.onEnterPressed:  root.submit()
                     }
 
-                    Text {
+                    Label {
                         anchors.fill: parent
                         anchors.leftMargin: 16
                         verticalAlignment: Text.AlignVCenter
                         text: "Password"
                         color: Theme.muted
-                        font.family: Theme.font
                         font.pixelSize: 14
                         visible: entry.text.length === 0
                     }
                 }
 
-                Text {
+                Label {
                     Layout.alignment: Qt.AlignRight
                     text: "enter  confirm     esc  cancel"
                     color: Theme.muted
-                    font.family: Theme.font
                     font.pixelSize: Theme.fontSizeSm
                 }
             }

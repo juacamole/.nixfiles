@@ -26,8 +26,16 @@ export default function (pi: ExtensionAPI) {
 				get state() {
 					return { model: ctx.model, thinkingLevel: pi.getThinkingLevel() };
 				},
+				get model() {
+					return ctx.model;
+				},
+				routedModel: undefined,
 				sessionManager: ctx.sessionManager,
 				modelRegistry: ctx.modelRegistry,
+				modelRuntime: {
+					isUsingSubscription: (p: string) =>
+						(ctx.modelRegistry as any)?.isUsingSubscription?.(p) ?? false,
+				},
 				getContextUsage: () => ctx.getContextUsage(),
 			};
 			const inner = new FooterComponent(session as any, footerData);

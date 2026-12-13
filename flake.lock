@@ -271,6 +271,22 @@
         "type": "github"
       }
     },
+    "quire": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797104399,
+        "narHash": "sha256-CfgPvECxW9r23DoCUH1vbpTaND7eQ3TiejlwgtEUTNE=",
+        "owner": "juacamole",
+        "repo": "quire",
+        "rev": "4937aba82ec431df73efaf232a216db1818d1294",
+        "type": "github"
+      },
+      "original": {
+        "owner": "juacamole",
+        "repo": "quire",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "actions-preview": "actions-preview",
@@ -281,6 +297,8 @@
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-claude": "nixpkgs-claude",
         "nixvim": "nixvim",
+        "quire": "quire",
+        "workbench": "workbench",
         "zen-browser": "zen-browser"
       }
     },
@@ -313,6 +331,27 @@
         "owner": "nix-systems",
         "ref": "future-26.11",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "workbench": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797168495,
+        "narHash": "sha256-IJ82IBD+qhZhPcKb/woef2pVpKhRWtrZzYtWHDd83ic=",
+        "owner": "juacamole",
+        "repo": "workbench",
+        "rev": "d948d3778c72b2b3bad622d5e0c3a7b15fe4bcf1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "juacamole",
+        "ref": "v1.3.0",
+        "repo": "workbench",
         "type": "github"
       }
     },

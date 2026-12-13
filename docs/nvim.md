@@ -23,7 +23,12 @@ nixvim, configured in Nix. The look lives in
   `--query-driver` lets clangd ask the Nix compiler wrapper for the include
   paths it injects. Without `compile_commands.json`, `fallbackFlags` take the
   dev shell's flags; `CMAKE_EXPORT_COMPILE_COMMANDS=1` makes every CMake
-  configure write that file. clangd never notices a header created after it
+  configure write that file. In that case clangd compiles with a driver named
+  `clang`, and `--query-driver` turns off the include paths the clang-tools
+  wrapper would add, so with no `clang` on PATH not even `stdio.h` was found
+  and every line was an error (seen in `~/c/quire`, 2026-12-11). `cmd_env`
+  therefore appends the clang wrapper to the end of clangd's PATH: a
+  project's own compiler still comes first. clangd never notices a header created after it
   cached a file's includes, so on file creation every buffer clangd is
   attached to is reopened. Its keymaps are set only in those buffers, since
   the commands exist nowhere else.

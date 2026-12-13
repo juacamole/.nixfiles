@@ -6,11 +6,13 @@ in {
     inputs.nixvim.homeModules.nixvim
     ./packages.nix
     ./zsh.nix
+    ./less.nix
     ./kitty.nix
     ./ssh.nix
     ./pass.nix
     ./claude.nix
     ./gazelle.nix
+    ./quire.nix
     ./fastfetch
     ./nvim
     ./hyprland

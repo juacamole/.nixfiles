@@ -2,3 +2,4 @@ module kuan
 singleton Theme 1.0 Theme.qml
 singleton Colors 1.0 Colors.qml
 Slab 1.0 Slab.qml
+Label 1.0 Label.qml

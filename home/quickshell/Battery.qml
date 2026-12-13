@@ -1,5 +1,4 @@
 import QtQuick
-import Quickshell.Io
 import "."
 
 StatusItem {
@@ -59,32 +58,16 @@ StatusItem {
         Behavior on opacity { NumberAnimation { duration: Theme.durMed; easing.type: Theme.easeInOut } }
     }
 
-    Timer {
-        interval: BatterySaver.active ? 60000 : 10000
-        repeat: true
-        running: true
-        triggeredOnStart: true
-        onTriggered: { capP.running = true; statusP.running = true }
-    }
-
-    Process {
-        id: capP
-        command: ["sh", "-c", "cat /sys/class/power_supply/*/capacity 2>/dev/null | head -n1"]
-        stdout: SplitParser {
-            onRead: line => {
-                const n = parseInt(line, 10)
-                if (!isNaN(n) && n !== root.capacity) root.capacity = n
-            }
-        }
-    }
-    Process {
-        id: statusP
-        command: ["sh", "-c", "cat /sys/class/power_supply/*/status 2>/dev/null | head -n1"]
-        stdout: SplitParser {
-            onRead: line => {
-                const s = line.trim()
-                if (s !== root.state) root.state = s
-            }
+    Poll {
+        interval: 10000
+        slow: root.saver
+        slowInterval: 60000
+        command: ["sh", "-c", "for d in /sys/class/power_supply/*; do [ -f $d/capacity ] && cat $d/capacity $d/status && break; done"]
+        onLine: l => {
+            const s = l.trim()
+            const n = parseInt(s, 10)
+            if (!isNaN(n)) { if (n !== root.capacity) root.capacity = n }
+            else if (s !== root.state) root.state = s
         }
     }
 }

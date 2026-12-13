@@ -6,20 +6,32 @@
     syntaxHighlighting.enable = true;
 
     shellAliases = {
-      nix-switch = "nh os switch ${config.home.homeDirectory}/.nixfiles --impure -H ${osConfig.networking.hostName}";
       nix-init = "printf 'use flake' > .envrc && direnv allow";
       e = "nvim";
       vim = "nvim";
       vi = "nvim";
       ff = "fastfetch";
       ll = "ls -la";
+      lg = "lazygit";
       crun = "cargo run";
       impostor = "find . -maxdepth 3 -not -type l";
       logout = "hyprctl dispatch 'hl.dsp.exit()'";
       kys = "shutdown now";
+      temp-claude = "CLAUDE_CODE_SKIP_PROMPT_HISTORY=1 claude";
     };
 
     initContent = ''
+      nix-switch() {
+        sudo -v || return
+        ( while sleep 60; do sudo -n -v || exit; done ) &!
+        local keep=$!
+        {
+          nh os switch ${config.home.homeDirectory}/.nixfiles --impure -H ${osConfig.networking.hostName} "$@"
+        } always {
+          kill $keep 2>/dev/null
+        }
+      }
+
       template() {
         if [ -z "$1" ]; then
           echo "usage: template <rust|c|cpp|java|python|generic> [dir]"; return 1

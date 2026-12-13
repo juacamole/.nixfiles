@@ -25,6 +25,7 @@
   environment.systemPackages = [
     (import ./llama-cpp.nix { inherit pkgs; })
     inputs.allam.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.workbench.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   boot.kernelParams = [ "asahi.debug_flags=0x1000000000000" ];

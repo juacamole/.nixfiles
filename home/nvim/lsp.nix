@@ -33,6 +33,9 @@
         extraOptions.init_options.fallbackFlags.__raw = ''
           vim.split(vim.env.NIX_CFLAGS_COMPILE or "", "%s+", { trimempty = true })
         '';
+        extraOptions.cmd_env.__raw = ''
+          { PATH = vim.env.PATH .. ":${pkgs.clang}/bin" }
+        '';
       };
     };
   };

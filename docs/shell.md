@@ -26,10 +26,13 @@ volume/brightness OSD.
 | `shell.qml` | Entry point and IPC handlers. |
 | `Theme.qml` | Colours (dark and light), sizes, fonts, animation timings. |
 | `Slab.qml` | The one surface style: flat face with a 1px line. |
+| `Label.qml` | The one text style: Inter (or Maple Mono with `mono`), native rendering. |
+| `Poll.qml`, `ToggleState.qml` | A command run on a timer, read line by line; a script with `status`/`toggle` mirrored as a bool. |
+| `Overlay.qml` | Full-screen overlay window with keyboard focus and a `fade` for its content. |
 | `StatusItem.qml`, `Glyph.qml` | Building blocks for the status row; `Glyph` draws the icons. |
 | `Bar.qml` | Three clusters: workspaces + allam, clock, status row. |
-| `Workspaces`, `Clock`, `Memory`, `Volume`, `Network`, `Battery`, `IdleLockToggle`, `DndToggle`, `ThemeToggle`, `AllamWidget` | Bar widgets. |
-| `BatterySaver`, `IdleLock`, `Allam`, `Dnd` | Singletons that mirror state owned by a script, daemon or the bar. |
+| `Workspaces`, `Clock`, `Memory`, `Volume`, `Network`, `Battery`, `AllamWidget` | Bar widgets. The DND, idle-lock and theme toggles live inline in `Bar.qml`. |
+| `Audio`, `BatterySaver`, `IdleLock`, `Allam`, `Dnd` | Singletons that mirror state owned by a script, daemon or the bar. |
 | `Launcher`, `Notifications`, `OSD`, `InputPanel` | Overlays. |
 
 A new component must be added to `qmldir`.

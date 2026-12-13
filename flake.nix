@@ -18,8 +18,16 @@
       url = "github:juacamole/allam";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    workbench = {
+      url = "github:juacamole/workbench/v1.3.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     actions-preview = {
       url = "github:aznhe21/actions-preview.nvim";
+      flake = false;
+    };
+    quire = {
+      url = "github:juacamole/quire";
       flake = false;
     };
     zen-browser.url = "github:0xc000022070/zen-browser-flake";

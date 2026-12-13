@@ -46,9 +46,31 @@ PanelWindow {
             height: parent.height
             spacing: Theme.pillGap
 
-            DndToggle {}
-            IdleLockToggle {}
-            ThemeToggle {}
+            StatusItem {
+                label: Dnd.active && Dnd.held > 0 ? Dnd.held.toString() : ""
+                labelColor: Theme.accent
+                onClicked: Dnd.toggle()
+                onRightClicked: Dnd.historyRequested()
+                Glyph {
+                    anchors.centerIn: parent
+                    kind: "bell"
+                    slashed: Dnd.active
+                    color: Dnd.active ? Theme.accent : Theme.text
+                }
+            }
+            StatusItem {
+                onClicked: IdleLock.toggle()
+                Glyph {
+                    anchors.centerIn: parent
+                    kind: "cup"
+                    on: !IdleLock.active
+                    color: IdleLock.active ? Theme.muted : Theme.bright
+                }
+            }
+            StatusItem {
+                onClicked: Theme.toggle()
+                Glyph { anchors.centerIn: parent; kind: "contrast"; on: true }
+            }
             Rule {}
             Memory {}
             Volume {}

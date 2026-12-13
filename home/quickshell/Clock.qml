@@ -4,17 +4,7 @@ import "."
 Item {
     id: root
     property bool detailed: false
-
-    readonly property var days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-    property var _now: new Date()
-    readonly property string dayText: days[_now.getDay()] + " " + Qt.formatDateTime(_now, "dd")
-    readonly property string timeText: Qt.formatDateTime(_now, "HH:mm")
-    readonly property string dateText: Qt.formatDateTime(_now, "dd.MM.yyyy")
-    readonly property string secText: Qt.formatDateTime(_now, "HH:mm:ss")
-
-    readonly property int gap: 10
-    readonly property string leftText: detailed ? dateText : dayText
-    readonly property string rightText: detailed ? secText : timeText
+    property var now: new Date()
 
     implicitWidth: row.implicitWidth
     implicitHeight: Theme.barHeight
@@ -24,27 +14,29 @@ Item {
         repeat: true
         running: true
         triggeredOnStart: true
-        onTriggered: root._now = new Date()
+        onTriggered: root.now = new Date()
     }
-    onDetailedChanged: _now = new Date()
+    onDetailedChanged: now = new Date()
 
     Row {
         id: row
         anchors.centerIn: parent
-        spacing: root.gap
-        ClockText { text: root.leftText; color: Theme.text }
-        ClockText { text: root.rightText; color: Theme.bright }
+        spacing: 10
+        Label {
+            mono: true
+            color: Theme.text
+            text: root.detailed ? Qt.formatDateTime(root.now, "dd.MM.yyyy")
+                : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][root.now.getDay()] + " " + Qt.formatDateTime(root.now, "dd")
+        }
+        Label {
+            mono: true
+            text: Qt.formatDateTime(root.now, root.detailed ? "HH:mm:ss" : "HH:mm")
+        }
     }
 
     MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
         onClicked: root.detailed = !root.detailed
-    }
-
-    component ClockText: Text {
-        font.family: Theme.fontMono
-        font.pixelSize: Theme.barFontSize
-        renderType: Text.NativeRendering
     }
 }

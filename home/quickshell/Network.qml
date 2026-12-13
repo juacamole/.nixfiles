@@ -15,7 +15,7 @@ StatusItem {
         kind: "wifi"
         on: root.state !== "disconnected"
         slashed: !on
-        color: root.state === "disconnected" ? Theme.muted : Theme.text
+        color: on ? Theme.text : Theme.muted
     }
 
     Process {
@@ -23,35 +23,24 @@ StatusItem {
         command: ["kitty", "--class", "net-picker", "-e", "gazelle"]
     }
 
-    Timer {
-        interval: BatterySaver.active ? 15000 : 4000
-        repeat: true
-        running: true
-        triggeredOnStart: true
-        onTriggered: poll.running = true
-    }
-
-    Process {
+    Poll {
         id: poll
+        interval: 4000
+        slow: BatterySaver.active
+        slowInterval: 15000
         command: ["nmcli", "-t", "-f", "TYPE,STATE,CONNECTION", "device"]
-        property string _pendingState: "disconnected"
-        property string _pendingSsid: ""
-        stdout: SplitParser {
-            onRead: line => {
-                const parts = line.split(":")
-                if (parts.length < 3 || parts[1] !== "connected") return
-                if (parts[0] === "wifi") {
-                    poll._pendingState = "wifi:" + parts[2]
-                    poll._pendingSsid = parts[2]
-                } else if (parts[0] === "ethernet" && poll._pendingState === "disconnected") {
-                    poll._pendingState = "wired"
-                }
-            }
+        property string nextState
+        property string nextSsid
+        onStarted: { nextState = "disconnected"; nextSsid = "" }
+        onLine: l => {
+            const [type, state, conn] = l.split(":")
+            if (state !== "connected") return
+            if (type === "wifi") { nextState = "wifi:" + conn; nextSsid = conn }
+            else if (type === "ethernet" && nextState === "disconnected") nextState = "wired"
         }
-        onStarted: { _pendingState = "disconnected"; _pendingSsid = "" }
         onExited: {
-            if (root.state !== _pendingState) root.state = _pendingState
-            if (root.ssid !== _pendingSsid) root.ssid = _pendingSsid
+            if (root.state !== nextState) root.state = nextState
+            if (root.ssid !== nextSsid) root.ssid = nextSsid
         }
     }
 }

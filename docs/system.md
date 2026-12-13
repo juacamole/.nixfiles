@@ -53,6 +53,9 @@ definitions. When restructuring, compare `drvPath` before and after.
   `hyprctl eval 'hl.config({ ... })'`, and `hyprctl dispatch` takes a Lua
   dispatcher expression. Check a generated config with
   `Hyprland --verify-config -c <file>`; it rejects unknown keys and fields.
+- `suppress-maximize` ignores every app's maximize request. Since 0.57,
+  Hyprland honours them, so a second kitty on a workspace opened maximized
+  over the first instead of tiling.
 - The `screenshot` script calls slurp, grim and wl-copy directly. hyprshot
   exits before its background grim has written the file. Shots go to the
   clipboard and `~/Pictures/Screenshots`, which keeps the 5 newest.

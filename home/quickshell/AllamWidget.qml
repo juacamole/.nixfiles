@@ -7,16 +7,16 @@ import "."
 Item {
     id: root
     implicitWidth: pill.width
-    implicitHeight: Theme.pillHeight
+    implicitHeight: Theme.barHeight
 
     readonly property bool busyPhase: Allam.phase === "starting" || Allam.phase === "restarting" || Allam.phase === "stopping"
 
     Slab {
         id: pill
         width: row.implicitWidth + 12
-        height: Theme.pillHeight
-        color: mouse.containsMouse || popup.open ? Theme.hover : "transparent"
-        borderColor: "transparent"
+        height: Theme.barHeight
+        color: mouse.containsMouse || popup.open ? Theme.raised : "transparent"
+        border.color: "transparent"
 
         Item {
             id: row
@@ -54,7 +54,7 @@ Item {
         anchor.gravity: Edges.Bottom | Edges.Right
 
         implicitWidth: 264
-        implicitHeight: card.height + Theme.cardShadow + 2
+        implicitHeight: card.height + 2
         color: "transparent"
         visible: open || card.opacity > 0
 
@@ -68,8 +68,6 @@ Item {
             id: card
             width: 260
             height: body.implicitHeight + 28
-            radius: Theme.cardRadius
-            shadow: Theme.cardShadow
             opacity: popup.open ? 1 : 0
             transform: Translate {
                 y: popup.open ? 0 : -8
@@ -86,7 +84,7 @@ Item {
                 RowLayout {
                     visible: Allam.phase === "off"
                     Layout.fillWidth: true
-                    PText { text: "allam is off"; color: Theme.text; Layout.fillWidth: true }
+                    Label { text: "allam is off"; color: Theme.text; Layout.fillWidth: true }
                     IconButton { glyph: "play"; onClicked: Allam.start() }
                 }
 
@@ -97,14 +95,14 @@ Item {
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 1
-                        PText {
+                        Label {
                             Layout.fillWidth: true
                             text: Allam.model
                             color: Theme.bright
                             font.pixelSize: Theme.fontSize + 1
                             elide: Text.ElideRight
                         }
-                        PText {
+                        Label {
                             text: Allam.modelState === "loading" ? "loading…"
                                 : (Allam.modelState === "sleeping" ? "sleeping · " : "")
                                   + "KV reserve " + (Allam.kvMib >= 0 ? (Allam.kvMib / 1024).toFixed(1) + " GB" : "—")
@@ -119,7 +117,7 @@ Item {
                     }
                 }
 
-                PText {
+                Label {
                     visible: root.busyPhase && !Allam.hasModel
                     Layout.bottomMargin: 10
                     text: Allam.phase + "…"
@@ -167,9 +165,9 @@ Item {
                                 anchors.top: parent.top
                                 width: parent.width
                                 height: 1
-                                color: Theme.sep
+                                color: Theme.line
                             }
-                            PText {
+                            Label {
                                 anchors.left: parent.left
                                 anchors.right: play.left
                                 anchors.rightMargin: 8
@@ -199,13 +197,6 @@ Item {
                 }
             }
         }
-    }
-
-    component PText: Text {
-        color: Theme.bright
-        font.family: Theme.font
-        font.pixelSize: Theme.fontSize
-        renderType: Text.NativeRendering
     }
 
     component IconButton: Item {
@@ -243,8 +234,8 @@ Item {
 
         RowLayout {
             Layout.fillWidth: true
-            PText { text: bs.name; color: Theme.text; font.pixelSize: Theme.fontSizeSm; Layout.fillWidth: true }
-            PText {
+            Label { text: bs.name; color: Theme.text; font.pixelSize: Theme.fontSizeSm; Layout.fillWidth: true }
+            Label {
                 text: bs.shown
                 font.pixelSize: Theme.fontSizeSm
                 color: bs.dragValue < 0 && bs.pending > 0 ? Theme.accent : Theme.bright
@@ -262,7 +253,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width
                 height: 3
-                color: Theme.track
+                color: Theme.line
 
                 Rectangle {
                     height: parent.height
@@ -317,7 +308,7 @@ Item {
             opacity: fr.on ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: Theme.durFast } }
 
-            PText {
+            Label {
                 id: forceText
                 anchors.centerIn: parent
                 text: "force"

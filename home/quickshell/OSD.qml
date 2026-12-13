@@ -1,114 +1,94 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import Quickshell.Services.Pipewire
 import Quickshell.Io
 import "."
 
-Scope {
-    id: root
+PanelWindow {
+    id: view
+    property string label: ""
+    property real value: 0
+    property bool bright: false
+    property bool shown: false
+    readonly property bool muted: !bright && Audio.muted
 
+    function appear(): void { shown = true; hideTimer.restart() }
     function showVolume(): void {
-        view.label = root.muted ? "muted"
-            : Math.round(root.volume * 100) + "%"
-        view.value = root.muted ? 0 : root.volume
-        view.kind = "vol"
-        view.appear()
+        bright = false
+        value = Audio.muted ? 0 : Audio.volume
+        label = Audio.muted ? "muted" : Math.round(Audio.volume * 100) + "%"
+        appear()
     }
     function showBrightness(): void {
+        bright = true
         brightnessQuery.running = true
-        view.kind = "bright"
-        view.appear()
+        appear()
     }
 
-    readonly property var sink: Pipewire.defaultAudioSink
-    readonly property real volume: sink && sink.audio ? sink.audio.volume : 0
-    readonly property bool muted:  sink && sink.audio ? sink.audio.muted  : false
+    anchors { bottom: true }
+    margins { bottom: 64 }
+    implicitWidth: 240
+    implicitHeight: 40
+    color: "transparent"
+    visible: shown || card.opacity > 0
 
-    PwObjectTracker { objects: [ root.sink ] }
+    WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.exclusionMode: ExclusionMode.Ignore
 
-    PanelWindow {
-        id: view
-        property string label: ""
-        property real value: 0
-        property string kind: "vol"
-        property bool shown: false
-
-        function appear(): void {
-            shown = true
-            hideTimer.restart()
+    Slab {
+        id: card
+        anchors.fill: parent
+        opacity: view.shown ? 1 : 0
+        Behavior on opacity { NumberAnimation { duration: Theme.durMed; easing.type: Theme.easeInOut } }
+        transform: Translate {
+            y: view.shown ? 0 : 4
+            Behavior on y { NumberAnimation { duration: Theme.durMed; easing.type: Theme.easeOut } }
         }
 
-        anchors { bottom: true }
-        margins { bottom: 64 }
-        implicitWidth: 240
-        implicitHeight: 40
-        color: "transparent"
-        visible: shown || card.opacity > 0
+        Glyph {
+            id: icon
+            anchors.left: parent.left
+            anchors.leftMargin: 14
+            anchors.verticalCenter: parent.verticalCenter
+            kind: view.bright ? "sun" : "speaker"
+            on: !view.muted
+            slashed: view.muted
+            color: view.muted ? Theme.red : Theme.text
+        }
 
-        WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.exclusionMode: ExclusionMode.Ignore
+        Label {
+            id: pct
+            mono: true
+            anchors.right: parent.right
+            anchors.rightMargin: 14
+            anchors.verticalCenter: parent.verticalCenter
+            width: 44
+            horizontalAlignment: Text.AlignRight
+            text: view.label
+        }
 
-        Slab {
-            id: card
-            width: parent.width - shadow
-            height: parent.height - shadow
-            shadow: Theme.cardShadow
-            opacity: view.shown ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: Theme.durMed; easing.type: Theme.easeInOut } }
-            transform: Translate {
-                y: view.shown ? 0 : 4
-                Behavior on y { NumberAnimation { duration: Theme.durMed; easing.type: Theme.easeOut } }
-            }
-
-            Glyph {
-                id: icon
-                anchors.left: parent.left
-                anchors.leftMargin: 14
-                anchors.verticalCenter: parent.verticalCenter
-                kind: view.kind === "bright" ? "sun" : "speaker"
-                on: !(view.kind === "vol" && root.muted)
-                slashed: view.kind === "vol" && root.muted
-                color: view.kind === "vol" && root.muted ? Theme.red : Theme.text
-            }
-
-            Text {
-                id: pct
-                anchors.right: parent.right
-                anchors.rightMargin: 14
-                anchors.verticalCenter: parent.verticalCenter
-                width: 44
-                horizontalAlignment: Text.AlignRight
-                text: view.label
-                color: Theme.bright
-                font.family: Theme.fontMono
-                renderType: Text.NativeRendering
-                font.pixelSize: Theme.fontSize
-            }
+        Rectangle {
+            anchors.left: icon.right
+            anchors.leftMargin: 12
+            anchors.right: pct.left
+            anchors.rightMargin: 12
+            anchors.verticalCenter: parent.verticalCenter
+            height: 3
+            color: Theme.line
 
             Rectangle {
-                anchors.left: icon.right
-                anchors.leftMargin: 12
-                anchors.right: pct.left
-                anchors.rightMargin: 12
-                anchors.verticalCenter: parent.verticalCenter
-                height: 3
-                color: Theme.track
-
-                Rectangle {
-                    width: parent.width * Math.max(0, Math.min(1, view.value))
-                    height: parent.height
-                    color: Theme.accent
-                    Behavior on width { NumberAnimation { duration: Theme.durMed; easing.type: Theme.easeOut } }
-                }
+                width: parent.width * Math.max(0, Math.min(1, view.value))
+                height: parent.height
+                color: Theme.accent
+                Behavior on width { NumberAnimation { duration: Theme.durMed; easing.type: Theme.easeOut } }
             }
         }
+    }
 
-        Timer {
-            id: hideTimer
-            interval: 1600
-            onTriggered: view.shown = false
-        }
+    Timer {
+        id: hideTimer
+        interval: 1600
+        onTriggered: view.shown = false
     }
 
     Process {
@@ -118,10 +98,8 @@ Scope {
             onRead: line => {
                 const parts = line.split(",")
                 if (parts.length < 4) return
-                const pctStr = parts[3].replace("%", "")
-                const pct = parseInt(pctStr, 10) / 100
-                view.value = pct
-                view.label = Math.round(pct * 100) + "%"
+                view.value = parseInt(parts[3], 10) / 100
+                view.label = Math.round(view.value * 100) + "%"
             }
         }
     }

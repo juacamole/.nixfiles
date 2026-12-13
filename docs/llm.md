@@ -84,7 +84,7 @@ step exceed the cost of the batched decode. That holds for dense models
 (Qwen3.8-27B: 5.12 to 5.86 tok/s with `spec-draft-n-max = 2` at 73%
 acceptance; 3 is a loss) and not for the older MoE ones.
 
-Qwen4-35B-A3B is the exception (2026-12-11, `~/llm-fast/qwen4`). It is
+Qwen4-35B-A3B is the exception (2026-12-11, `~/lab/llm/qwen4`). It is
 bound by per-op overhead, not bandwidth: a decode step costs about 34 ms
 fixed plus 19 ms per token, so verifying two tokens costs 1.36x one. MTP
 with `spec-draft-n-max = 1` takes code from 19.0 to 22.4 tok/s and edits

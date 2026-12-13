@@ -24,14 +24,9 @@ Item {
         stop:     "M3 3 H11 V11 H3 Z"
     })
     readonly property var fills: ({
-        speaker:  "M2 5.5 H5 L9 2.5 V11.5 L5 8.5 H2 Z",
-        wifi:     "M7 12 L0.5 6.5 A8.5 8.5 0 0 1 13.5 6.5 Z",
         cup:      "M2 7 H9.5 V9.5 A2.5 2.5 0 0 1 7 12 H4.5 A2.5 2.5 0 0 1 2 9.5 Z",
         contrast: "M7 1.5 A5.5 5.5 0 0 1 7 12.5 Z",
-        chip:     "M5 5 H9 V9 H5 Z",
-        sun:      "M7 3.5 A3.5 3.5 0 0 1 7 10.5 A3.5 3.5 0 0 1 7 3.5 Z",
-        play:     "M4 2.5 L11.5 7 L4 11.5 Z",
-        stop:     "M3 3 H11 V11 H3 Z"
+        chip:     "M5 5 H9 V9 H5 Z"
     })
 
     Shape {
@@ -43,7 +38,7 @@ Item {
         ShapePath {
             strokeWidth: -1
             fillColor: root.on ? root.color : "transparent"
-            PathSvg { path: root.fills[root.kind] || "" }
+            PathSvg { path: root.fills[root.kind] || root.outlines[root.kind] || "" }
         }
         ShapePath {
             strokeColor: root.color

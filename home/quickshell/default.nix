@@ -35,7 +35,7 @@ let
   askpassDir = pkgs.runCommand "kuan-askpass-shell" { } ''
     mkdir $out
     cp ${./askpass}/* $out/
-    cp ${shellDir}/Theme.qml ${shellDir}/Colors.qml ${shellDir}/Slab.qml $out/
+    cp ${shellDir}/Theme.qml ${shellDir}/Colors.qml ${shellDir}/Slab.qml ${shellDir}/Label.qml $out/
   '';
 
   askpass = pkgs.writeShellScriptBin "kuan-askpass" ''

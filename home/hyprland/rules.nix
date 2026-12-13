@@ -13,6 +13,11 @@ in {
 
     window_rule = [
       {
+        name = "suppress-maximize";
+        match.class = ".*";
+        suppress_event = "maximize";
+      }
+      {
         match = { class = "^steam$"; title = "^Steam$"; };
         workspace = "9 silent";
       }

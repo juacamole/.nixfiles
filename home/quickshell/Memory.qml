@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Shapes
-import Quickshell.Io
 import "."
 
 StatusItem {
@@ -18,7 +17,7 @@ StatusItem {
         preferredRendererType: Shape.CurveRenderer
 
         ShapePath {
-            strokeColor: Theme.track
+            strokeColor: Theme.line
             strokeWidth: 2.8
             fillColor: "transparent"
             PathAngleArc { centerX: 9.5; centerY: 9.5; radiusX: 7.2; radiusY: 7.2; startAngle: 0; sweepAngle: 360 }
@@ -38,22 +37,13 @@ StatusItem {
         }
     }
 
-    Timer {
-        interval: BatterySaver.active ? 15000 : 5000
-        repeat: true
-        running: true
-        triggeredOnStart: true
-        onTriggered: poll.running = true
-    }
-
-    Process {
-        id: poll
+    Poll {
+        slow: BatterySaver.active
+        slowInterval: 15000
         command: ["awk", "/^MemTotal:/{t=$2} /^MemAvailable:/{a=$2} END{if(t) print int((t-a)*100/t+0.5)}", "/proc/meminfo"]
-        stdout: SplitParser {
-            onRead: line => {
-                const n = parseInt(line, 10)
-                if (!isNaN(n) && n !== root.percent) root.percent = n
-            }
+        onLine: l => {
+            const n = parseInt(l, 10)
+            if (!isNaN(n) && n !== root.percent) root.percent = n
         }
     }
 }

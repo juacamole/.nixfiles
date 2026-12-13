@@ -17,6 +17,8 @@ let
     set -g history-limit 50000
     set -g default-terminal "tmux-256color"
     set -as terminal-features ",xterm-256color:RGB"
+    set -g extended-keys on
+    set -as terminal-features 'xterm-kitty:extkeys'
   '';
 in {
   programs.nixvim = {

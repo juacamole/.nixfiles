@@ -12,7 +12,7 @@
       OLLAMA_LOAD_TIMEOUT = "15m";
       OLLAMA_CONTEXT_LENGTH = "262144";
       HK_SYSMEM = "59055800320";
-    };
+    } // inputs.honeypatch.lib.env pkgs;
   };
 
   systemd.services.ollama.serviceConfig.DynamicUser = lib.mkForce false;

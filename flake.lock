@@ -176,11 +176,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797358307,
-        "narHash": "sha256-oWxs1KheWDCDsbrNrlRkNAvC0h1qX5fD29a4jSCeRl4=",
+        "lastModified": 1797366924,
+        "narHash": "sha256-KbUyuyGh4GP0Fuh8XLCXNejrKC3DdLmThTBJ+/Cnh1M=",
         "ref": "refs/heads/main",
-        "rev": "f61f5437e8aaee823a64e73f21d327492b74805b",
-        "revCount": 1,
+        "rev": "9da4ab373d3a6df3f7da5245d383a304c66be81b",
+        "revCount": 3,
         "type": "git",
         "url": "file:///home/kuan/honeypatch"
       },

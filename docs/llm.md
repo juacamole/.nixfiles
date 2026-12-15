@@ -44,6 +44,7 @@ The code in `llm/` carries the values; this file carries the reasons.
 | `OLLAMA_LOAD_TIMEOUT=15m`       | A full-offload load copies the whole file into a Vulkan buffer and takes about 4 minutes. With the 5 minute default ollama sometimes kills its own runner ("timed out waiting"). |
 | `OLLAMA_CONTEXT_LENGTH=262144`  | Window size does not slow anything down; cost follows the tokens actually present (64k window: 136/18.0 tok/s; 262k window: 146/18.8). The price is 4 GB more KV cache on every load. If KV allocation starts failing, lower this first. |
 | 16 GiB swapfile                 | Gives idle desktop memory somewhere to go, so a large model causes a slowdown instead of an OOM kill. Weights are file-backed and are never swapped.                               |
+| `honeypatch.lib.env`            | The patched Honeykrisp and its two barrier variables (see "Decode speed"). ollama bundles its own ggml, so only the driver half applies: qwen3:4b went from 26–27 to 29–33 tok/s, with byte-identical greedy output. |
 
 ## llama.cpp (router on port 8080)
 
@@ -125,17 +126,19 @@ applies to it.
 ## Decode speed (honeypatch)
 
 `~/honeypatch` is a separate flake (input `honeypatch`, `git+file`). It holds
-a patched Honeykrisp and four ggml-vulkan patches. `llama-cpp.nix` passes its
+a patched Honeykrisp and five ggml-vulkan patches. `llama-cpp.nix` passes its
 derivation through `honeypatch.lib.llama`, which adds the patches. It also
 wraps `bin/llama-*` with `VK_ICD_FILENAMES`, `HK_CDM_SKIP=1` and
-`HK_CDM_MASK=178`, all `--set-default`, so only llama.cpp uses the patched
-driver. ollama and the desktop keep the system Mesa.
+`HK_CDM_MASK=178`, all `--set-default`. ollama gets the same three variables
+from `honeypatch.lib.env`. The desktop keeps the system Mesa.
 
 Qwen4-35B-A3B Q4_0, llama-bench tg128 (2026-12-15):
 
 - before: 20.0 tok/s
 - patched driver: 23.5
 - llama patches on top: 26.3
+- small-m and small-k mat-vecs, two delta-net fusions from upstream issue
+  #34187: 28.6
 
 In the server with MTP, generation went from 19–23 tok/s to 25–31.
 Qwen3.8-27B with MTP n-max 3 verifies 4 tokens per step; that step went from
@@ -145,7 +148,7 @@ bench scripts.
 - A change in `~/honeypatch` reaches this flake only after a commit there and
   `nix flake update honeypatch` here.
 - Its llama patches are made against b13119. Bumping `rev` here may need a
-  rebase there (`~/lab/llm/llama-patch/src`, branch `hk-kernels`).
+  rebase there (`~/lab/llm/llama-patch/src`, branch `ship`).
 - To compare against stock in one run, set `HK_CDM_SKIP=0 HK_CDM_MASK=0`, or
   `VK_ICD_FILENAMES=/run/opengl-driver/share/vulkan/icd.d/asahi_icd.aarch64.json`
   for the system driver.

@@ -19,9 +19,11 @@ The code in `llm/` carries the values; this file carries the reasons.
 - **The heap is shared, not additive.** ollama and llama.cpp each believe
   they own all 55 GiB, and the driver only counts its own usage. Two large
   models loaded at once end in the OOM killer, not in a Vulkan error.
-- **Generation is memory-bandwidth-bound** (about 48 GB/s effective), so
-  speed follows the number of *active* parameters, not model size. Prefer
-  MoE models with about 3B active parameters:
+- **Generation speed follows the number of *active* parameters**, not model
+  size. The limit is not memory bandwidth: a read shader reaches 300 GB/s,
+  while llama.cpp decode reached about 48 GB/s effective. Most of the rest was
+  per-dispatch cost in Honeykrisp (see "Decode speed" below). Prefer MoE
+  models with about 3B active parameters:
 
   | Model           | Size          | Generation |
   | --------------- | ------------- | ---------- |
@@ -119,6 +121,34 @@ variables, all off by default:
 `version` in the derivation must stay numeric: nixpkgs compiles it into
 `LLAMA_BUILD_NUMBER`. ollama bundles its own ggml, so none of the patch
 applies to it.
+
+## Decode speed (honeypatch)
+
+`~/honeypatch` is a separate flake (input `honeypatch`, `git+file`). It holds
+a patched Honeykrisp and four ggml-vulkan patches. `llama-cpp.nix` passes its
+derivation through `honeypatch.lib.llama`, which adds the patches. It also
+wraps `bin/llama-*` with `VK_ICD_FILENAMES`, `HK_CDM_SKIP=1` and
+`HK_CDM_MASK=178`, all `--set-default`, so only llama.cpp uses the patched
+driver. ollama and the desktop keep the system Mesa.
+
+Qwen4-35B-A3B Q4_0, llama-bench tg128 (2026-12-15):
+
+- before: 20.0 tok/s
+- patched driver: 23.5
+- llama patches on top: 26.3
+
+In the server with MTP, generation went from 19–23 tok/s to 25–31.
+Qwen3.8-27B with MTP n-max 3 verifies 4 tokens per step; that step went from
+14.2 to 18.9 tok/s. The honeypatch README has the reasons, the checks and the
+bench scripts.
+
+- A change in `~/honeypatch` reaches this flake only after a commit there and
+  `nix flake update honeypatch` here.
+- Its llama patches are made against b13119. Bumping `rev` here may need a
+  rebase there (`~/lab/llm/llama-patch/src`, branch `hk-kernels`).
+- To compare against stock in one run, set `HK_CDM_SKIP=0 HK_CDM_MASK=0`, or
+  `VK_ICD_FILENAMES=/run/opengl-driver/share/vulkan/icd.d/asahi_icd.aarch64.json`
+  for the system driver.
 
 ## Desktop lag during inference
 

@@ -169,6 +169,26 @@
         "type": "github"
       }
     },
+    "honeypatch": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797358307,
+        "narHash": "sha256-oWxs1KheWDCDsbrNrlRkNAvC0h1qX5fD29a4jSCeRl4=",
+        "ref": "refs/heads/main",
+        "rev": "f61f5437e8aaee823a64e73f21d327492b74805b",
+        "revCount": 1,
+        "type": "git",
+        "url": "file:///home/kuan/honeypatch"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/kuan/honeypatch"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796087880,
@@ -294,6 +314,7 @@
         "apple-silicon": "apple-silicon",
         "gazelle": "gazelle",
         "home-manager": "home-manager",
+        "honeypatch": "honeypatch",
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-claude": "nixpkgs-claude",
         "nixvim": "nixvim",

@@ -18,6 +18,10 @@
       url = "github:juacamole/allam";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    honeypatch = {
+      url = "git+file:///home/kuan/honeypatch";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     workbench = {
       url = "github:juacamole/workbench/v1.3.0";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -23,7 +23,7 @@
   }];
 
   environment.systemPackages = [
-    (import ./llama-cpp.nix { inherit pkgs; })
+    (import ./llama-cpp.nix { inherit pkgs inputs; })
     inputs.allam.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.workbench.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];

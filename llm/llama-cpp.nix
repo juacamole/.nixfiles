@@ -1,6 +1,6 @@
-{ pkgs }:
+{ pkgs, inputs }:
 
-(pkgs.llama-cpp.override { vulkanSupport = true; }).overrideAttrs (old: {
+inputs.honeypatch.lib.llama pkgs ((pkgs.llama-cpp.override { vulkanSupport = true; }).overrideAttrs (old: {
   version = "200";
 
   src = pkgs.fetchFromGitHub {
@@ -23,4 +23,4 @@
     ../patches/ggml-vulkan-desktop-friendly.patch
     ../patches/llama-inkling2-ubatch-cap.patch
   ];
-})
+}))

@@ -74,8 +74,11 @@ nix flake update nixpkgs-claude    # bump only claude-code
   and overriding it means compiling the kernel for hours.
 - **salz kernel and boot.** The apple-silicon module sets the kernel; never
   set `boot.kernelPackages` there. No GRUB, and EFI variables stay untouched.
-- **llama.cpp rebuilds.** Changing `llm/llama-cpp.nix` or its
-  patch triggers a long compile.
+- **llama.cpp rebuilds.** Changing `llm/llama-cpp.nix`, its patches or
+  the `honeypatch` input triggers a long compile. honeypatch
+  (`~/honeypatch`, a local flake) carries the Honeykrisp speed patches; they
+  target the pinned llama.cpp, so a bump may need a rebase there
+  (docs/llm.md).
 - **Quickshell has no hot reload.** The QML is copied into the store; edit,
   then switch. The shell is a systemd user unit, not a Hyprland `exec-once`,
   and so is hypridle.

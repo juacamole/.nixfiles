@@ -126,19 +126,26 @@ applies to it.
 ## Decode speed (honeypatch)
 
 `~/honeypatch` is a separate flake (input `honeypatch`, `git+file`). It holds
-a patched Honeykrisp and five ggml-vulkan patches. `llama-cpp.nix` passes its
+a patched Honeykrisp and eight ggml-vulkan patches. `llama-cpp.nix` passes its
 derivation through `honeypatch.lib.llama`, which adds the patches. It also
-wraps `bin/llama-*` with `VK_ICD_FILENAMES`, `HK_CDM_SKIP=1` and
-`HK_CDM_MASK=178`, all `--set-default`. ollama gets the same three variables
-from `honeypatch.lib.env`. The desktop keeps the system Mesa.
+wraps `bin/llama-*` with `VK_ICD_FILENAMES`, `HK_CDM_SKIP=1`,
+`HK_CDM_MASK=178` and `HK_INSTREAM=1`, all `--set-default`. ollama gets the
+same four variables from `honeypatch.lib.env`. The desktop keeps the system Mesa.
 
-Qwen4-35B-A3B Q4_0, llama-bench tg128 (2026-12-15):
+Qwen4-35B-A3B Q4_0, llama-bench tg128 (2026-12-15 and 16):
 
 - before: 20.0 tok/s
 - patched driver: 23.5
 - llama patches on top: 26.3
 - small-m and small-k mat-vecs, two delta-net fusions from upstream issue
   #34187: 28.6
+- Q6_K head, subgroup RMS norm, fused MoE mat-vecs: 30.0
+- barriers kept inside the control stream, hyper-connection fusions, Q4_0
+  16-bit loads: 33.8
+
+The rest of the gap to Metal (50 tok/s) is not barriers: a barrier inside the
+stream costs about 2.5 µs. Each kernel is slow on cold weights. The mat-vecs in
+the model run at 30–50% of the 310 GB/s a plain read reaches.
 
 In the server with MTP, generation went from 19–23 tok/s to 25–31.
 Qwen3.8-27B with MTP n-max 3 verifies 4 tokens per step; that step went from

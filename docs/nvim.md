@@ -52,3 +52,13 @@ nixvim, configured in Nix. The look lives in
   float with a single border. The calm look clears float backgrounds, and
   Snacks skips its dimming backdrop when the background is transparent, so
   without a border the diff runs into the windows behind it.
+
+## Markdown
+
+- render-markdown has `debounce = 0`. Its debounce is not a trailing one: the
+  first event renders, every event inside the window is dropped and restarts
+  the timer. A touchpad scroll is a steady stream of events, so lines scrolled
+  into view stayed raw until the scroll stopped and the next cursor event came,
+  then jumped as fences and markup were hidden. Each event now schedules a
+  render of the visible range (measured 2026-12-13: 6 of 6 mid-scroll
+  snapshots raw at 100 ms, 0 of 6 at 0).

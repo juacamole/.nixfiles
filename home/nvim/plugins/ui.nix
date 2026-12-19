@@ -12,7 +12,10 @@
         indent.enable = true;
       };
 
-      render-markdown.enable = true;
+      render-markdown = {
+        enable = true;
+        settings.debounce = 0;
+      };
 
       snacks.settings = {
         indent.enabled = true;

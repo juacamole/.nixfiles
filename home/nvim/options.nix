@@ -16,6 +16,8 @@
       relativenumber = true;
       cursorline = true;
       scrolloff = 10;
+      winborder = "single";
+      fillchars.eob = " ";
 
       clipboard = "unnamedplus";
 

@@ -4,6 +4,7 @@
       enable = true;
       settings = {
         enable_git_status = true;
+        popup_border_style = "";
         filesystem.follow_current_file.enabled = true;
         event_handlers = [{
           event = "file_added";

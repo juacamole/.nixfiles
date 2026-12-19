@@ -8,6 +8,22 @@ in {
     plugins.telescope = {
       enable = true;
       extensions.fzf-native.enable = true;
+      settings.defaults = {
+        borderchars = [
+          "─"
+          "│"
+          "─"
+          "│"
+          "┌"
+          "┐"
+          "┘"
+          "└"
+        ];
+        results_title = false;
+        dynamic_preview_title = true;
+        sorting_strategy = "ascending";
+        layout_config.prompt_position = "top";
+      };
       keymaps = {
         "<leader>ff" = f "find_files" "Find Files";
         "<leader>fg" = f "live_grep" "Grep";

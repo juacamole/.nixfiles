@@ -2,6 +2,7 @@
   programs.nixvim.plugins.which-key = {
     enable = true;
     settings.delay = 0;
+    settings.win.border = "single";
     settings.spec = [
       { __unkeyed-1 = "<leader>c"; group = "Code"; }
       { __unkeyed-1 = "<leader>u"; group = "UI/Utils"; }

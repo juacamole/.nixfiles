@@ -106,10 +106,13 @@
         local dim = vim.api.nvim_get_hl(0, { name = "Comment" }).fg
         vim.api.nvim_set_hl(0, "Directory", { bold = true })
         for _, g in ipairs({
-          "NeoTreeDirectoryName", "NeoTreeDirectoryIcon", "NeoTreeRootName",
-          "NeoTreeFileName", "NeoTreeFileIcon", "NeoTreeFileNameOpened",
+          "NeoTreeDirectoryName", "NeoTreeRootName",
+          "NeoTreeFileName", "NeoTreeFileNameOpened",
         }) do
           vim.api.nvim_set_hl(0, g, {})
+        end
+        for _, g in ipairs({ "NeoTreeDirectoryIcon", "NeoTreeFileIcon", "DevIconDefault" }) do
+          vim.api.nvim_set_hl(0, g, { link = "Normal" })
         end
         for _, g in ipairs({
           "NeoTreeGitAdded", "NeoTreeGitModified", "NeoTreeGitUntracked",
@@ -121,9 +124,9 @@
           vim.api.nvim_set_hl(0, g, { fg = dim })
         end
         IntelliJ(vim.o.background)
+        local has_lualine, lualine = pcall(require, "lualine")
+        if has_lualine then lualine.setup() end
       end
-      local ok, devicons = pcall(require, "nvim-web-devicons")
-      if ok then devicons.setup({ color_icons = false }) end
       KuanTheme()
 
       local has_telescope, _ = pcall(require, "telescope")
@@ -136,15 +139,43 @@
           telescope = require("telescope.themes").get_dropdown {
             winblend = 10,
             previewer = false,
+            borderchars = {
+              prompt = { "─", "│", " ", "│", "┌", "┐", "│", "│" },
+              results = { "─", "│", "─", "│", "├", "┤", "┘", "└" },
+              preview = { "─", "│", "─", "│", "┌", "┐", "┘", "└" },
+            },
           },
         }
       end
     '';
 
+    plugins.web-devicons.settings.color_icons = false;
+
     plugins.lualine.settings.options = {
-      theme = "auto";
+      globalstatus = true;
       section_separators = "";
       component_separators = "";
+      theme.__raw = ''
+        function()
+          local function fg(group)
+            local c = vim.api.nvim_get_hl(0, { name = group, link = false }).fg
+            return c and string.format("#%06x", c) or "NONE"
+          end
+          local quiet = { fg = fg("Comment"), bg = "NONE" }
+          local text = { fg = fg("Normal"), bg = "NONE" }
+          local function mode(group)
+            return { a = { fg = fg(group), bg = "NONE", gui = "bold" }, b = quiet, c = text, z = quiet }
+          end
+          return {
+            normal = mode("Normal"),
+            insert = mode("Function"),
+            visual = mode("Keyword"),
+            replace = mode("DiagnosticError"),
+            command = mode("Normal"),
+            inactive = mode("Comment"),
+          }
+        end
+      '';
     };
   };
 }

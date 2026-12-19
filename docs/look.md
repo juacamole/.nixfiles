@@ -54,6 +54,20 @@ A second look (classic) and the `calm/` folder are in git history.
 - nvim clears the background of its UI groups so kitty's background shows
   through and follows `theme`. Directories and file names use the
   terminal's text colour; git state is only a dimmer tone.
+- nvim's neo-tree icon groups link to `Normal` instead of being cleared:
+  neo-tree fills an empty `NeoTreeDirectoryIcon` with its own blue, and
+  file icons link to it. File icons come from web-devicons with
+  `color_icons = false`; without the plugin every file showed `*`.
+- Because floats have no background, every nvim float gets a square
+  frame: `winborder = "single"` for native floats, blink, which-key and
+  neo-tree popups, and explicit `single` for noice's views and telescope,
+  whose defaults are rounded.
+- lualine is one flat statusline with no background. Its theme is a
+  function that reads `Normal`, `Comment`, `Function`, `Keyword` and
+  `DiagnosticError`. lualine reloads it on `ColorScheme`, but the IntelliJ
+  colours are set after that event, so `KuanTheme()` calls
+  `lualine.setup()` once more at its end. `lualine_y.__empty = null` hides
+  progress: nixvim drops an empty list, and lualine then keeps its default.
 - btop's `calm.conf` repeats your two settings (`shown_boxes`,
   `show_disks`) because `btop --config` replaces `btop.conf` rather than
   layering on it. delta detects light or dark itself, and `syntax-theme =
